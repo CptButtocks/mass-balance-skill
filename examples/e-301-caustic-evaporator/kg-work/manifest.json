@@ -1,0 +1,38 @@
+{
+ "source_pdf": "E-301_PFD.pdf",
+ "plant_id": "e-301-caustic-soda-evaporator",
+ "plant_name": "E-301 Caustic Soda Evaporator",
+ "pages": [
+  {
+   "page": 1,
+   "width_pt": 1275.1,
+   "height_pt": 750.0,
+   "pdf_rotation": 0,
+   "text_chars": 1052,
+   "path_objects": 220,
+   "text_objects": 178,
+   "image_objects": 0,
+   "max_image_coverage": 0.0,
+   "image_px": null,
+   "effective_image_dpi": null,
+   "page_class": "vector_text",
+   "route": "Vector drawing with a text layer: render from vectors, take exact text and positions from the text layer as hints, then read visually.",
+   "rotation": 0,
+   "notes": [],
+   "rotation_source": "ocr",
+   "rotation_scores": {
+    "0": 930.1,
+    "90": 0,
+    "180": 97.5,
+    "270": 1.2
+   },
+   "text_box_fraction": 0.00795,
+   "rendered": {
+    "width": 4025,
+    "height": 2368,
+    "tiles": 8,
+    "non_blank_tiles": 8
+   }
+  }
+ ]
+}

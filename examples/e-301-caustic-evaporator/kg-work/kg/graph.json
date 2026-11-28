@@ -1,0 +1,3745 @@
+{
+ "schema_version": "1.0",
+ "generator": "pid-to-kg 0.1.0",
+ "generated_at": "2026-11-27T22:00:19+00:00",
+ "plant": {
+  "id": "e-301-caustic-soda-evaporator",
+  "name": "E-301 Caustic Soda Evaporator",
+  "source_file": "E-301_PFD.pdf",
+  "sheets": [
+   "SHEET:P01"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "SHEET:P01",
+   "type": "Sheet",
+   "label": "Page 1",
+   "name": "E-301 CAUSTIC SODA EVAPORATOR",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 1.0,
+   "attributes": {
+    "page": 1,
+    "drawing_number": null,
+    "title": "E-301 CAUSTIC SODA EVAPORATOR",
+    "revision": "A",
+    "drawing_type": "pfd",
+    "issue_status": "NOT FOR CONSTRUCTION",
+    "notes": [
+     "Single-effect forced-circulation vacuum evaporator, 32 to 50 wt% NaOH | Product density cascaded onto steam flow",
+     "Design basis: feed 10.0 m3/h (13.2 t/h, 32 wt%) | product 8.46 t/h at 50 wt% | evaporation 4.76 t/h | steam 5.23 t/h at 3.0 bar abs chest | body 7.8 kPa abs, 76 degC",
+     "Conceptual drawing: relief devices, isolation and drain valves, vents, line numbers, insulation and equipment sizing are not shown."
+    ],
+    "tiles_reviewed": [
+     "r1c1",
+     "r1c2",
+     "r1c3",
+     "r1c4",
+     "r2c1",
+     "r2c2",
+     "r2c3",
+     "r2c4"
+    ],
+    "unreadable": []
+   },
+   "provenance": []
+  },
+  {
+   "id": "E-301",
+   "type": "Equipment",
+   "label": "E-301",
+   "tag": "E-301",
+   "kind": "vessel",
+   "name": "EVAPORATOR BODY",
+   "dexpi_class": "Vessel",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "note": "2.0 m dia, 7.8 kPa abs"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.3882,
+      0.27,
+      0.5059,
+      0.72
+     ],
+     "source": "vision",
+     "local_id": "E-301"
+    }
+   ]
+  },
+  {
+   "id": "E-301H",
+   "type": "Equipment",
+   "label": "E-301H",
+   "tag": "E-301H",
+   "kind": "heater",
+   "name": "HEATER",
+   "dexpi_class": "HeatExchanger",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {},
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.5941,
+      0.34,
+      0.6412,
+      0.66
+     ],
+     "source": "vision",
+     "local_id": "E-301H"
+    }
+   ]
+  },
+  {
+   "id": "E-302",
+   "type": "Equipment",
+   "label": "E-302",
+   "tag": "E-302",
+   "kind": "heat_exchanger",
+   "name": "SURFACE CONDENSER",
+   "dexpi_class": "HeatExchanger",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {},
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.1,
+      0.15,
+      0.2529,
+      0.214
+     ],
+     "source": "vision",
+     "local_id": "E-302"
+    }
+   ]
+  },
+  {
+   "id": "D-302",
+   "type": "Equipment",
+   "label": "D-302",
+   "tag": "D-302",
+   "kind": "vessel",
+   "name": "RECEIVER",
+   "dexpi_class": "Vessel",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {},
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.1882,
+      0.3,
+      0.2706,
+      0.42
+     ],
+     "source": "vision",
+     "local_id": "D-302"
+    }
+   ]
+  },
+  {
+   "id": "P-301",
+   "type": "Equipment",
+   "label": "P-301",
+   "tag": "P-301",
+   "kind": "centrifugal_pump",
+   "dexpi_class": "CentrifugalPump",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {},
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.5318,
+      0.734,
+      0.5506,
+      0.766
+     ],
+     "source": "vision",
+     "local_id": "P-301"
+    }
+   ]
+  },
+  {
+   "id": "P-302",
+   "type": "Equipment",
+   "label": "P-302",
+   "tag": "P-302",
+   "kind": "centrifugal_pump",
+   "dexpi_class": "CentrifugalPump",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {},
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.4612,
+      0.794,
+      0.48,
+      0.826
+     ],
+     "source": "vision",
+     "local_id": "P-302"
+    }
+   ]
+  },
+  {
+   "id": "P-303",
+   "type": "Equipment",
+   "label": "P-303",
+   "tag": "P-303",
+   "kind": "centrifugal_pump",
+   "dexpi_class": "CentrifugalPump",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {},
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.1847,
+      0.464,
+      0.2035,
+      0.496
+     ],
+     "source": "vision",
+     "local_id": "P-303"
+    }
+   ]
+  },
+  {
+   "id": "FV-201",
+   "type": "Component",
+   "label": "FV-201",
+   "tag": "FV-201",
+   "kind": "control_valve",
+   "dexpi_class": "OperatedValve",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FC",
+    "isa_letters": "FV",
+    "variable": "flow",
+    "role": "final_element",
+    "loop_key": "F-201"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.2129,
+      0.6,
+      0.2341,
+      0.68
+     ],
+     "source": "vision",
+     "local_id": "FV-201"
+    }
+   ]
+  },
+  {
+   "id": "LV-302",
+   "type": "Component",
+   "label": "LV-302",
+   "tag": "LV-302",
+   "kind": "control_valve",
+   "dexpi_class": "OperatedValve",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FO",
+    "isa_letters": "LV",
+    "variable": "level",
+    "role": "final_element",
+    "loop_key": "L-302"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.1453,
+      0.44,
+      0.1665,
+      0.52
+     ],
+     "source": "vision",
+     "local_id": "LV-302"
+    }
+   ]
+  },
+  {
+   "id": "LV-203",
+   "type": "Component",
+   "label": "LV-203",
+   "tag": "LV-203",
+   "kind": "control_valve",
+   "dexpi_class": "OperatedValve",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FC",
+    "isa_letters": "LV",
+    "variable": "level",
+    "role": "final_element",
+    "loop_key": "L-203"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.6659,
+      0.77,
+      0.6871,
+      0.85
+     ],
+     "source": "vision",
+     "local_id": "LV-203"
+    }
+   ]
+  },
+  {
+   "id": "FV-401",
+   "type": "Component",
+   "label": "FV-401",
+   "tag": "FV-401",
+   "kind": "control_valve",
+   "dexpi_class": "OperatedValve",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FC",
+    "isa_letters": "FV",
+    "variable": "flow",
+    "role": "final_element",
+    "loop_key": "F-401"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.7247,
+      0.35,
+      0.7459,
+      0.43
+     ],
+     "source": "vision",
+     "local_id": "FV-401"
+    }
+   ]
+  },
+  {
+   "id": "P01.ST1",
+   "type": "Component",
+   "label": "steam trap",
+   "kind": "steam_trap",
+   "dexpi_class": "SteamTrap",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {},
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.6859,
+      0.606,
+      0.7024,
+      0.634
+     ],
+     "source": "vision",
+     "local_id": "ST1"
+    }
+   ]
+  },
+  {
+   "id": "AI-201",
+   "type": "Instrument",
+   "label": "AI-201",
+   "tag": "AI-201",
+   "kind": "indicator",
+   "name": "NaOH wt%",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "AI",
+    "variable": "analysis",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "A-201"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.0506,
+      0.566,
+      0.0788,
+      0.614
+     ],
+     "source": "vision",
+     "local_id": "AI-201"
+    }
+   ]
+  },
+  {
+   "id": "DI-201",
+   "type": "Instrument",
+   "label": "DI-201",
+   "tag": "DI-201",
+   "kind": "indicator",
+   "name": "density",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "DI",
+    "variable": "density",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "D-201"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.0947,
+      0.566,
+      0.1229,
+      0.614
+     ],
+     "source": "vision",
+     "local_id": "DI-201"
+    }
+   ]
+  },
+  {
+   "id": "TI-201",
+   "type": "Instrument",
+   "label": "TI-201",
+   "tag": "TI-201",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "TI",
+    "variable": "temperature",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "T-201"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.1388,
+      0.566,
+      0.1671,
+      0.614
+     ],
+     "source": "vision",
+     "local_id": "TI-201"
+    }
+   ]
+  },
+  {
+   "id": "FT-201",
+   "type": "Instrument",
+   "label": "FT-201",
+   "tag": "FT-201",
+   "kind": "transmitter",
+   "name": "magnetic",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "field",
+    "isa_letters": "FT",
+    "variable": "flow",
+    "functions": [
+     "transmit"
+    ],
+    "role": "transmitter",
+    "loop_key": "F-201",
+    "inline": true
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.2741,
+      0.616,
+      0.3024,
+      0.664
+     ],
+     "source": "vision",
+     "local_id": "FT-201"
+    }
+   ]
+  },
+  {
+   "id": "FIC-201",
+   "type": "Instrument",
+   "label": "FIC-201",
+   "tag": "FIC-201",
+   "kind": "controller",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "FIC",
+    "variable": "flow",
+    "functions": [
+     "indicate",
+     "control"
+    ],
+    "role": "controller",
+    "loop_key": "F-201"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.2741,
+      0.541,
+      0.3024,
+      0.589
+     ],
+     "source": "vision",
+     "local_id": "FIC-201"
+    }
+   ]
+  },
+  {
+   "id": "PI-202",
+   "type": "Instrument",
+   "label": "PI-202",
+   "tag": "PI-202",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "PI",
+    "variable": "pressure",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "P-202"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.3976,
+      0.206,
+      0.4259,
+      0.254
+     ],
+     "source": "vision",
+     "local_id": "PI-202"
+    }
+   ]
+  },
+  {
+   "id": "TI-202",
+   "type": "Instrument",
+   "label": "TI-202",
+   "tag": "TI-202",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "TI",
+    "variable": "temperature",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "T-202"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.3447,
+      0.536,
+      0.3729,
+      0.584
+     ],
+     "source": "vision",
+     "local_id": "TI-202"
+    }
+   ]
+  },
+  {
+   "id": "LT-201",
+   "type": "Instrument",
+   "label": "LT-201",
+   "tag": "LT-201",
+   "kind": "transmitter",
+   "name": "radar",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "field",
+    "isa_letters": "LT",
+    "variable": "level",
+    "functions": [
+     "transmit"
+    ],
+    "role": "transmitter",
+    "loop_key": "L-201"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.5212,
+      0.536,
+      0.5494,
+      0.584
+     ],
+     "source": "vision",
+     "local_id": "LT-201"
+    }
+   ]
+  },
+  {
+   "id": "LIC-201",
+   "type": "Instrument",
+   "label": "LIC-201",
+   "tag": "LIC-201",
+   "kind": "controller",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "LIC",
+    "variable": "level",
+    "functions": [
+     "indicate",
+     "control"
+    ],
+    "role": "controller",
+    "loop_key": "L-201"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.5359,
+      0.446,
+      0.5641,
+      0.494
+     ],
+     "source": "vision",
+     "local_id": "LIC-201"
+    }
+   ]
+  },
+  {
+   "id": "FT-203",
+   "type": "Instrument",
+   "label": "FT-203",
+   "tag": "FT-203",
+   "kind": "transmitter",
+   "name": "Coriolis: kg/h + kg/m3",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "field",
+    "isa_letters": "FT",
+    "variable": "flow",
+    "functions": [
+     "transmit"
+    ],
+    "role": "transmitter",
+    "loop_key": "F-203",
+    "inline": true
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.7329,
+      0.786,
+      0.7612,
+      0.834
+     ],
+     "source": "vision",
+     "local_id": "FT-203"
+    }
+   ]
+  },
+  {
+   "id": "FI-203",
+   "type": "Instrument",
+   "label": "FI-203",
+   "tag": "FI-203",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "FI",
+    "variable": "flow",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "F-203"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.7094,
+      0.716,
+      0.7376,
+      0.764
+     ],
+     "source": "vision",
+     "local_id": "FI-203"
+    }
+   ]
+  },
+  {
+   "id": "TI-203",
+   "type": "Instrument",
+   "label": "TI-203",
+   "tag": "TI-203",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "TI",
+    "variable": "temperature",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "T-203"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.8035,
+      0.84,
+      0.8318,
+      0.888
+     ],
+     "source": "vision",
+     "local_id": "TI-203"
+    }
+   ]
+  },
+  {
+   "id": "AI-203",
+   "type": "Instrument",
+   "label": "AI-203",
+   "tag": "AI-203",
+   "kind": "indicator",
+   "name": "NaOH wt%",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "AI",
+    "variable": "analysis",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "A-203"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.8506,
+      0.84,
+      0.8788,
+      0.888
+     ],
+     "source": "vision",
+     "local_id": "AI-203"
+    }
+   ]
+  },
+  {
+   "id": "DIC-203",
+   "type": "Instrument",
+   "label": "DIC-203",
+   "tag": "DIC-203",
+   "kind": "controller",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "DIC",
+    "variable": "density",
+    "functions": [
+     "indicate",
+     "control"
+    ],
+    "role": "controller",
+    "loop_key": "D-203"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.8859,
+      0.196,
+      0.9141,
+      0.244
+     ],
+     "source": "vision",
+     "local_id": "DIC-203"
+    }
+   ]
+  },
+  {
+   "id": "FT-401",
+   "type": "Instrument",
+   "label": "FT-401",
+   "tag": "FT-401",
+   "kind": "transmitter",
+   "name": "vortex",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "field",
+    "isa_letters": "FT",
+    "variable": "flow",
+    "functions": [
+     "transmit"
+    ],
+    "role": "transmitter",
+    "loop_key": "F-401",
+    "inline": true
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.8094,
+      0.366,
+      0.8376,
+      0.414
+     ],
+     "source": "vision",
+     "local_id": "FT-401"
+    }
+   ]
+  },
+  {
+   "id": "FIC-401",
+   "type": "Instrument",
+   "label": "FIC-401",
+   "tag": "FIC-401",
+   "kind": "controller",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "FIC",
+    "variable": "flow",
+    "functions": [
+     "indicate",
+     "control"
+    ],
+    "role": "controller",
+    "loop_key": "F-401"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.8094,
+      0.276,
+      0.8376,
+      0.324
+     ],
+     "source": "vision",
+     "local_id": "FIC-401"
+    }
+   ]
+  },
+  {
+   "id": "PI-402",
+   "type": "Instrument",
+   "label": "PI-402",
+   "tag": "PI-402",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "PI",
+    "variable": "pressure",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "P-402"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.9271,
+      0.416,
+      0.9553,
+      0.464
+     ],
+     "source": "vision",
+     "local_id": "PI-402"
+    }
+   ]
+  },
+  {
+   "id": "PI-401",
+   "type": "Instrument",
+   "label": "PI-401",
+   "tag": "PI-401",
+   "kind": "indicator",
+   "name": "steam chest",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "PI",
+    "variable": "pressure",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "P-401"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.6565,
+      0.446,
+      0.6847,
+      0.494
+     ],
+     "source": "vision",
+     "local_id": "PI-401"
+    }
+   ]
+  },
+  {
+   "id": "AI-402",
+   "type": "Instrument",
+   "label": "AI-402",
+   "tag": "AI-402",
+   "kind": "indicator",
+   "name": "pH",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "AI",
+    "variable": "analysis",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "A-402"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.7506,
+      0.646,
+      0.7788,
+      0.694
+     ],
+     "source": "vision",
+     "local_id": "AI-402"
+    }
+   ]
+  },
+  {
+   "id": "TI-501",
+   "type": "Instrument",
+   "label": "TI-501",
+   "tag": "TI-501",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "TI",
+    "variable": "temperature",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "T-501"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.0506,
+      0.208,
+      0.0788,
+      0.256
+     ],
+     "source": "vision",
+     "local_id": "TI-501"
+    }
+   ]
+  },
+  {
+   "id": "LT-302",
+   "type": "Instrument",
+   "label": "LT-302",
+   "tag": "LT-302",
+   "kind": "transmitter",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "field",
+    "isa_letters": "LT",
+    "variable": "level",
+    "functions": [
+     "transmit"
+    ],
+    "role": "transmitter",
+    "loop_key": "L-302"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.2859,
+      0.306,
+      0.3141,
+      0.354
+     ],
+     "source": "vision",
+     "local_id": "LT-302"
+    }
+   ]
+  },
+  {
+   "id": "LIC-302",
+   "type": "Instrument",
+   "label": "LIC-302",
+   "tag": "LIC-302",
+   "kind": "controller",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "LIC",
+    "variable": "level",
+    "functions": [
+     "indicate",
+     "control"
+    ],
+    "role": "controller",
+    "loop_key": "L-302"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.33,
+      0.306,
+      0.3582,
+      0.354
+     ],
+     "source": "vision",
+     "local_id": "LIC-302"
+    }
+   ]
+  },
+  {
+   "id": "FT-302",
+   "type": "Instrument",
+   "label": "FT-302",
+   "tag": "FT-302",
+   "kind": "transmitter",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "field",
+    "isa_letters": "FT",
+    "variable": "flow",
+    "functions": [
+     "transmit"
+    ],
+    "role": "transmitter",
+    "loop_key": "F-302",
+    "inline": true
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.08,
+      0.456,
+      0.1082,
+      0.504
+     ],
+     "source": "vision",
+     "local_id": "FT-302"
+    }
+   ]
+  },
+  {
+   "id": "FI-302",
+   "type": "Instrument",
+   "label": "FI-302",
+   "tag": "FI-302",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "FI",
+    "variable": "flow",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "F-302"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.08,
+      0.376,
+      0.1082,
+      0.424
+     ],
+     "source": "vision",
+     "local_id": "FI-302"
+    }
+   ]
+  },
+  {
+   "id": "TI-302",
+   "type": "Instrument",
+   "label": "TI-302",
+   "tag": "TI-302",
+   "kind": "indicator",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "TI",
+    "variable": "temperature",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "T-302"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.1106,
+      0.346,
+      0.1388,
+      0.394
+     ],
+     "source": "vision",
+     "local_id": "TI-302"
+    }
+   ]
+  },
+  {
+   "id": "AI-302",
+   "type": "Instrument",
+   "label": "AI-302",
+   "tag": "AI-302",
+   "kind": "indicator",
+   "name": "conductivity",
+   "dexpi_class": "ProcessInstrumentationFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "location": "dcs",
+    "isa_letters": "AI",
+    "variable": "analysis",
+    "functions": [
+     "indicate"
+    ],
+    "role": "indicator",
+    "loop_key": "A-302"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "bbox": [
+      0.0271,
+      0.406,
+      0.0553,
+      0.454
+     ],
+     "source": "vision",
+     "local_id": "AI-302"
+    }
+   ]
+  },
+  {
+   "id": "BOUNDARY:CELL LIQUOR 32 NAOH FROM P-201",
+   "type": "Boundary",
+   "label": "cell liquor 32 % NaOH from P-201",
+   "name": "cell liquor 32 % NaOH from P-201",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "source"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "B1"
+    }
+   ]
+  },
+  {
+   "id": "BOUNDARY:TO VACUUM PACKAGE NON-CONDENSABLES",
+   "type": "Boundary",
+   "label": "to vacuum package (non-condensables)",
+   "name": "to vacuum package (non-condensables)",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "sink"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "B2"
+    }
+   ]
+  },
+  {
+   "id": "BOUNDARY:CW SUPPLY",
+   "type": "Boundary",
+   "label": "CW supply",
+   "name": "CW supply",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "source"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "B3"
+    }
+   ]
+  },
+  {
+   "id": "BOUNDARY:CW RETURN",
+   "type": "Boundary",
+   "label": "CW return",
+   "name": "CW return",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "sink"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "B4"
+    }
+   ]
+  },
+  {
+   "id": "BOUNDARY:PROCESS CONDENSATE TO CELL ROOM",
+   "type": "Boundary",
+   "label": "process condensate to cell room",
+   "name": "process condensate to cell room",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "sink"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "B5"
+    }
+   ]
+  },
+  {
+   "id": "BOUNDARY:50 CAUSTIC TO STORAGE",
+   "type": "Boundary",
+   "label": "50 % caustic to storage",
+   "name": "50 % caustic to storage",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "sink"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "B6"
+    }
+   ]
+  },
+  {
+   "id": "BOUNDARY:STEAM HEADER",
+   "type": "Boundary",
+   "label": "steam header",
+   "name": "steam header",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "source"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "B7"
+    }
+   ]
+  },
+  {
+   "id": "BOUNDARY:STEAM CONDENSATE TO BOILER HOUSE",
+   "type": "Boundary",
+   "label": "steam condensate to boiler house",
+   "name": "steam condensate to boiler house",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "direction": "sink"
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "B8"
+    }
+   ]
+  },
+  {
+   "id": "P01.L1.1",
+   "type": "PipeSegment",
+   "label": "L1 [1/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L1",
+    "service": "cell liquor 32 % NaOH",
+    "segment": 1,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L1"
+    }
+   ]
+  },
+  {
+   "id": "P01.L1.2",
+   "type": "PipeSegment",
+   "label": "L1 [2/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L1",
+    "service": "cell liquor 32 % NaOH",
+    "segment": 2,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L1"
+    }
+   ]
+  },
+  {
+   "id": "P01.L1.3",
+   "type": "PipeSegment",
+   "label": "L1 [3/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L1",
+    "service": "cell liquor 32 % NaOH",
+    "segment": 3,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L1"
+    }
+   ]
+  },
+  {
+   "id": "P01.L2.1",
+   "type": "PipeSegment",
+   "label": "L2",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L2",
+    "service": "water vapour",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L2"
+    }
+   ]
+  },
+  {
+   "id": "P01.L3.1",
+   "type": "PipeSegment",
+   "label": "L3",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L3",
+    "service": "non-condensables",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L3"
+    }
+   ]
+  },
+  {
+   "id": "P01.L4.1",
+   "type": "PipeSegment",
+   "label": "L4",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L4",
+    "service": "cooling water supply",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L4"
+    }
+   ]
+  },
+  {
+   "id": "P01.L5.1",
+   "type": "PipeSegment",
+   "label": "L5",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L5",
+    "service": "cooling water return",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L5"
+    }
+   ]
+  },
+  {
+   "id": "P01.L6.1",
+   "type": "PipeSegment",
+   "label": "L6",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L6",
+    "service": "process condensate",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L6"
+    }
+   ]
+  },
+  {
+   "id": "P01.L7.1",
+   "type": "PipeSegment",
+   "label": "L7",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L7",
+    "service": "process condensate",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L7"
+    }
+   ]
+  },
+  {
+   "id": "P01.L8.1",
+   "type": "PipeSegment",
+   "label": "L8 [1/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L8",
+    "service": "process condensate",
+    "segment": 1,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L8"
+    }
+   ]
+  },
+  {
+   "id": "P01.L8.2",
+   "type": "PipeSegment",
+   "label": "L8 [2/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L8",
+    "service": "process condensate",
+    "segment": 2,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L8"
+    }
+   ]
+  },
+  {
+   "id": "P01.L8.3",
+   "type": "PipeSegment",
+   "label": "L8 [3/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L8",
+    "service": "process condensate",
+    "segment": 3,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L8"
+    }
+   ]
+  },
+  {
+   "id": "P01.L9.1",
+   "type": "PipeSegment",
+   "label": "L9",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L9",
+    "service": "circulating liquor",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L9"
+    }
+   ]
+  },
+  {
+   "id": "P01.L10.1",
+   "type": "PipeSegment",
+   "label": "L10",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L10",
+    "service": "circulating liquor",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L10"
+    }
+   ]
+  },
+  {
+   "id": "P01.L11.1",
+   "type": "PipeSegment",
+   "label": "L11",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L11",
+    "service": "circulating liquor",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L11"
+    }
+   ]
+  },
+  {
+   "id": "P01.L12.1",
+   "type": "PipeSegment",
+   "label": "L12",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L12",
+    "service": "50 % caustic",
+    "segment": 1,
+    "segments": 1
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L12"
+    }
+   ]
+  },
+  {
+   "id": "P01.L13.1",
+   "type": "PipeSegment",
+   "label": "L13 [1/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L13",
+    "service": "50 % caustic",
+    "segment": 1,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L13"
+    }
+   ]
+  },
+  {
+   "id": "P01.L13.2",
+   "type": "PipeSegment",
+   "label": "L13 [2/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L13",
+    "service": "50 % caustic",
+    "segment": 2,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L13"
+    }
+   ]
+  },
+  {
+   "id": "P01.L13.3",
+   "type": "PipeSegment",
+   "label": "L13 [3/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L13",
+    "service": "50 % caustic",
+    "segment": 3,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L13"
+    }
+   ]
+  },
+  {
+   "id": "P01.L14.1",
+   "type": "PipeSegment",
+   "label": "L14 [1/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L14",
+    "service": "steam",
+    "segment": 1,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L14"
+    }
+   ]
+  },
+  {
+   "id": "P01.L14.2",
+   "type": "PipeSegment",
+   "label": "L14 [2/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L14",
+    "service": "steam",
+    "segment": 2,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L14"
+    }
+   ]
+  },
+  {
+   "id": "P01.L14.3",
+   "type": "PipeSegment",
+   "label": "L14 [3/3]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L14",
+    "service": "steam",
+    "segment": 3,
+    "segments": 3
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L14"
+    }
+   ]
+  },
+  {
+   "id": "P01.L15.1",
+   "type": "PipeSegment",
+   "label": "L15 [1/2]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L15",
+    "service": "steam condensate",
+    "segment": 1,
+    "segments": 2
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L15"
+    }
+   ]
+  },
+  {
+   "id": "P01.L15.2",
+   "type": "PipeSegment",
+   "label": "L15 [2/2]",
+   "dexpi_class": "PipingNetworkSegment",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.85,
+   "attributes": {
+    "line_id": "L15",
+    "service": "steam condensate",
+    "segment": 2,
+    "segments": 2
+   },
+   "provenance": [
+    {
+     "sheet": "SHEET:P01",
+     "page": 1,
+     "source": "vision",
+     "local_id": "L15"
+    }
+   ]
+  },
+  {
+   "id": "LOOP:D-203",
+   "type": "ControlLoop",
+   "label": "D-203",
+   "kind": "control",
+   "dexpi_class": "InstrumentationLoopFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "variable": "density",
+    "loop_type": "control",
+    "sensors": [
+     "FT-203"
+    ],
+    "controllers": [
+     "DIC-203"
+    ],
+    "measured_at": [
+     "in-line on line (LV-203 -> 50 % caustic to storage)"
+    ],
+    "description": "Control loop D-203 (density). Sensed by FT-203 (in-line on line (LV-203 -> 50 % caustic to storage)). Controlled by DIC-203 (dcs). Cascade master: sets the setpoint of F-401.",
+    "cascade_slaves": [
+     "LOOP:F-401"
+    ]
+   },
+   "provenance": []
+  },
+  {
+   "id": "LOOP:F-201",
+   "type": "ControlLoop",
+   "label": "F-201",
+   "kind": "control",
+   "dexpi_class": "InstrumentationLoopFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "variable": "flow",
+    "loop_type": "control",
+    "sensors": [
+     "FT-201"
+    ],
+    "controllers": [
+     "FIC-201"
+    ],
+    "final_elements": [
+     "FV-201"
+    ],
+    "measured_at": [
+     "in-line on line (FV-201 -> E-301)"
+    ],
+    "description": "Control loop F-201 (flow). Sensed by FT-201 (in-line on line (FV-201 -> E-301)). Controlled by FIC-201 (dcs). Acts on FV-201."
+   },
+   "provenance": []
+  },
+  {
+   "id": "LOOP:F-203",
+   "type": "ControlLoop",
+   "label": "F-203",
+   "kind": "monitoring",
+   "dexpi_class": "InstrumentationLoopFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "variable": "flow",
+    "loop_type": "monitoring",
+    "sensors": [
+     "FT-203"
+    ],
+    "readouts": [
+     "FI-203"
+    ],
+    "measured_at": [
+     "in-line on line (LV-203 -> 50 % caustic to storage)"
+    ],
+    "description": "Monitoring loop F-203 (flow). Sensed by FT-203 (in-line on line (LV-203 -> 50 % caustic to storage))."
+   },
+   "provenance": []
+  },
+  {
+   "id": "LOOP:F-302",
+   "type": "ControlLoop",
+   "label": "F-302",
+   "kind": "monitoring",
+   "dexpi_class": "InstrumentationLoopFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.95,
+   "attributes": {
+    "variable": "flow",
+    "loop_type": "monitoring",
+    "sensors": [
+     "FT-302"
+    ],
+    "readouts": [
+     "FI-302"
+    ],
+    "measured_at": [
+     "in-line on line (LV-302 -> process condensate to cell room)"
+    ],
+    "description": "Monitoring loop F-302 (flow). Sensed by FT-302 (in-line on line (LV-302 -> process condensate to cell room))."
+   },
+   "provenance": []
+  },
+  {
+   "id": "LOOP:F-401",
+   "type": "ControlLoop",
+   "label": "F-401",
+   "kind": "control",
+   "dexpi_class": "InstrumentationLoopFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "variable": "flow",
+    "loop_type": "control",
+    "sensors": [
+     "FT-401"
+    ],
+    "controllers": [
+     "FIC-401"
+    ],
+    "final_elements": [
+     "FV-401"
+    ],
+    "measured_at": [
+     "in-line on line (steam header -> FV-401)"
+    ],
+    "description": "Control loop F-401 (flow). Sensed by FT-401 (in-line on line (steam header -> FV-401)). Controlled by FIC-401 (dcs). Acts on FV-401. Cascade slave of D-203.",
+    "cascade_master": "LOOP:D-203"
+   },
+   "provenance": []
+  },
+  {
+   "id": "LOOP:L-201",
+   "type": "ControlLoop",
+   "label": "L-201",
+   "kind": "control",
+   "dexpi_class": "InstrumentationLoopFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "variable": "level",
+    "loop_type": "control",
+    "sensors": [
+     "LT-201"
+    ],
+    "controllers": [
+     "LIC-201"
+    ],
+    "final_elements": [
+     "LV-203"
+    ],
+    "measured_at": [
+     "E-301"
+    ],
+    "description": "Control loop L-201 (level). Sensed by LT-201 (E-301). Controlled by LIC-201 (dcs). Acts on LV-203."
+   },
+   "provenance": []
+  },
+  {
+   "id": "LOOP:L-302",
+   "type": "ControlLoop",
+   "label": "L-302",
+   "kind": "control",
+   "dexpi_class": "InstrumentationLoopFunction",
+   "sheets": [
+    "SHEET:P01"
+   ],
+   "confidence": 0.9,
+   "attributes": {
+    "variable": "level",
+    "loop_type": "control",
+    "sensors": [
+     "LT-302"
+    ],
+    "controllers": [
+     "LIC-302"
+    ],
+    "final_elements": [
+     "LV-302"
+    ],
+    "measured_at": [
+     "D-302"
+    ],
+    "description": "Control loop L-302 (level). Sensed by LT-302 (D-302). Controlled by LIC-302 (dcs). Acts on LV-302."
+   },
+   "provenance": []
+  },
+  {
+   "id": "PLANT:e-301-caustic-soda-evaporator",
+   "type": "Plant",
+   "label": "E-301 Caustic Soda Evaporator",
+   "name": "E-301 Caustic Soda Evaporator",
+   "sheets": [],
+   "confidence": 1.0,
+   "attributes": {
+    "source_file": "E-301_PFD.pdf"
+   },
+   "provenance": []
+  }
+ ],
+ "edges": [
+  {
+   "id": "E00001",
+   "source": "P01.L1.1",
+   "target": "FV-201",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00002",
+   "source": "FV-201",
+   "target": "P01.L1.2",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00003",
+   "source": "P01.L1.2",
+   "target": "FT-201",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00004",
+   "source": "FT-201",
+   "target": "P01.L1.3",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00005",
+   "source": "P01.L8.1",
+   "target": "LV-302",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00006",
+   "source": "LV-302",
+   "target": "P01.L8.2",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00007",
+   "source": "P01.L8.2",
+   "target": "FT-302",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00008",
+   "source": "FT-302",
+   "target": "P01.L8.3",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00009",
+   "source": "P01.L13.1",
+   "target": "LV-203",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00010",
+   "source": "LV-203",
+   "target": "P01.L13.2",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00011",
+   "source": "P01.L13.2",
+   "target": "FT-203",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00012",
+   "source": "FT-203",
+   "target": "P01.L13.3",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00013",
+   "source": "P01.L14.1",
+   "target": "FT-401",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00014",
+   "source": "FT-401",
+   "target": "P01.L14.2",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00015",
+   "source": "P01.L14.2",
+   "target": "FV-401",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00016",
+   "source": "FV-401",
+   "target": "P01.L14.3",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00017",
+   "source": "P01.L15.1",
+   "target": "P01.ST1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00018",
+   "source": "P01.ST1",
+   "target": "P01.L15.2",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00019",
+   "source": "BOUNDARY:CELL LIQUOR 32 NAOH FROM P-201",
+   "target": "P01.L1.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00020",
+   "source": "P01.L1.3",
+   "target": "E-301",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00021",
+   "source": "E-301",
+   "target": "P01.L2.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00022",
+   "source": "P01.L2.1",
+   "target": "E-302",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00023",
+   "source": "E-302",
+   "target": "P01.L3.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00024",
+   "source": "P01.L3.1",
+   "target": "BOUNDARY:TO VACUUM PACKAGE NON-CONDENSABLES",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00025",
+   "source": "BOUNDARY:CW SUPPLY",
+   "target": "P01.L4.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00026",
+   "source": "P01.L4.1",
+   "target": "E-302",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00027",
+   "source": "E-302",
+   "target": "P01.L5.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00028",
+   "source": "P01.L5.1",
+   "target": "BOUNDARY:CW RETURN",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00029",
+   "source": "E-302",
+   "target": "P01.L6.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00030",
+   "source": "P01.L6.1",
+   "target": "D-302",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00031",
+   "source": "D-302",
+   "target": "P01.L7.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "inferred",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00032",
+   "source": "P01.L7.1",
+   "target": "P-303",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "inferred",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00033",
+   "source": "P-303",
+   "target": "P01.L8.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00034",
+   "source": "P01.L8.3",
+   "target": "BOUNDARY:PROCESS CONDENSATE TO CELL ROOM",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00035",
+   "source": "E-301",
+   "target": "P01.L9.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "inferred",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00036",
+   "source": "P01.L9.1",
+   "target": "P-301",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "inferred",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00037",
+   "source": "P-301",
+   "target": "P01.L10.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00038",
+   "source": "P01.L10.1",
+   "target": "E-301H",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00039",
+   "source": "E-301H",
+   "target": "P01.L11.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00040",
+   "source": "P01.L11.1",
+   "target": "E-301",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00041",
+   "source": "E-301",
+   "target": "P01.L12.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "inferred",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00042",
+   "source": "P01.L12.1",
+   "target": "P-302",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "inferred",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00043",
+   "source": "P-302",
+   "target": "P01.L13.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00044",
+   "source": "P01.L13.3",
+   "target": "BOUNDARY:50 CAUSTIC TO STORAGE",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00045",
+   "source": "BOUNDARY:STEAM HEADER",
+   "target": "P01.L14.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00046",
+   "source": "P01.L14.3",
+   "target": "E-301H",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00047",
+   "source": "E-301H",
+   "target": "P01.L15.1",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00048",
+   "source": "P01.L15.2",
+   "target": "BOUNDARY:STEAM CONDENSATE TO BOILER HOUSE",
+   "type": "FLOWS_TO",
+   "confidence": 0.85,
+   "derived": false,
+   "attributes": {
+    "flow_direction": "shown",
+    "drawing_type": "pfd"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00049",
+   "source": "AI-201",
+   "target": "P01.L1.1",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00050",
+   "source": "DI-201",
+   "target": "P01.L1.1",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00051",
+   "source": "TI-201",
+   "target": "P01.L1.1",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00052",
+   "source": "FT-201",
+   "target": "P01.L1.2",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "inline": true
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00053",
+   "source": "PI-202",
+   "target": "E-301",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00054",
+   "source": "TI-202",
+   "target": "E-301",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00055",
+   "source": "LT-201",
+   "target": "E-301",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00056",
+   "source": "FT-203",
+   "target": "P01.L13.2",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "inline": true
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00057",
+   "source": "TI-203",
+   "target": "P01.L13.3",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00058",
+   "source": "AI-203",
+   "target": "P01.L13.3",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00059",
+   "source": "FT-401",
+   "target": "P01.L14.1",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "inline": true
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00060",
+   "source": "PI-402",
+   "target": "P01.L14.1",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00061",
+   "source": "PI-401",
+   "target": "E-301H",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00062",
+   "source": "AI-402",
+   "target": "P01.L15.2",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00063",
+   "source": "TI-501",
+   "target": "P01.L4.1",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00064",
+   "source": "LT-302",
+   "target": "D-302",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00065",
+   "source": "FT-302",
+   "target": "P01.L8.2",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "inline": true
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00066",
+   "source": "TI-302",
+   "target": "P01.L8.2",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00067",
+   "source": "AI-302",
+   "target": "P01.L8.3",
+   "type": "MEASURES",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {},
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00068",
+   "source": "FT-201",
+   "target": "FIC-201",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "measurement"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00069",
+   "source": "FIC-201",
+   "target": "FV-201",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "control"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00070",
+   "source": "LT-201",
+   "target": "LIC-201",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "measurement"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00071",
+   "source": "LIC-201",
+   "target": "LV-203",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "control"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00072",
+   "source": "LT-302",
+   "target": "LIC-302",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "measurement"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00073",
+   "source": "LIC-302",
+   "target": "LV-302",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "control"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00074",
+   "source": "FT-302",
+   "target": "FI-302",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "measurement"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00075",
+   "source": "FT-203",
+   "target": "FI-203",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "measurement"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00076",
+   "source": "FT-203",
+   "target": "DIC-203",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "measurement"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00077",
+   "source": "DIC-203",
+   "target": "FIC-401",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "control"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00078",
+   "source": "FT-401",
+   "target": "FIC-401",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "measurement"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00079",
+   "source": "FIC-401",
+   "target": "FV-401",
+   "type": "SIGNAL_TO",
+   "confidence": 0.95,
+   "derived": false,
+   "attributes": {
+    "signal_type": "electrical",
+    "purpose": "control"
+   },
+   "sheet": "SHEET:P01"
+  },
+  {
+   "id": "E00080",
+   "source": "FIC-201",
+   "target": "FV-201",
+   "type": "ACTUATES",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00081",
+   "source": "LIC-302",
+   "target": "LV-302",
+   "type": "ACTUATES",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00082",
+   "source": "FIC-401",
+   "target": "FV-401",
+   "type": "ACTUATES",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00083",
+   "source": "LIC-201",
+   "target": "LV-203",
+   "type": "ACTUATES",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00084",
+   "source": "DIC-203",
+   "target": "LOOP:D-203",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "controller"
+   }
+  },
+  {
+   "id": "E00085",
+   "source": "FT-203",
+   "target": "LOOP:D-203",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "sensor_input"
+   }
+  },
+  {
+   "id": "E00086",
+   "source": "FV-201",
+   "target": "LOOP:F-201",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "final_element"
+   }
+  },
+  {
+   "id": "E00087",
+   "source": "FT-201",
+   "target": "LOOP:F-201",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "transmitter"
+   }
+  },
+  {
+   "id": "E00088",
+   "source": "FIC-201",
+   "target": "LOOP:F-201",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "controller"
+   }
+  },
+  {
+   "id": "E00089",
+   "source": "FT-203",
+   "target": "LOOP:F-203",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "transmitter"
+   }
+  },
+  {
+   "id": "E00090",
+   "source": "FI-203",
+   "target": "LOOP:F-203",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "readout"
+   }
+  },
+  {
+   "id": "E00091",
+   "source": "FT-302",
+   "target": "LOOP:F-302",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "transmitter"
+   }
+  },
+  {
+   "id": "E00092",
+   "source": "FI-302",
+   "target": "LOOP:F-302",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "readout"
+   }
+  },
+  {
+   "id": "E00093",
+   "source": "FV-401",
+   "target": "LOOP:F-401",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "final_element"
+   }
+  },
+  {
+   "id": "E00094",
+   "source": "FT-401",
+   "target": "LOOP:F-401",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "transmitter"
+   }
+  },
+  {
+   "id": "E00095",
+   "source": "FIC-401",
+   "target": "LOOP:F-401",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "controller"
+   }
+  },
+  {
+   "id": "E00096",
+   "source": "LT-201",
+   "target": "LOOP:L-201",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "transmitter"
+   }
+  },
+  {
+   "id": "E00097",
+   "source": "LIC-201",
+   "target": "LOOP:L-201",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "controller"
+   }
+  },
+  {
+   "id": "E00098",
+   "source": "LV-203",
+   "target": "LOOP:L-201",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "final_element"
+   }
+  },
+  {
+   "id": "E00099",
+   "source": "LV-302",
+   "target": "LOOP:L-302",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "final_element"
+   }
+  },
+  {
+   "id": "E00100",
+   "source": "LT-302",
+   "target": "LOOP:L-302",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "transmitter"
+   }
+  },
+  {
+   "id": "E00101",
+   "source": "LIC-302",
+   "target": "LOOP:L-302",
+   "type": "MEMBER_OF",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "role": "controller"
+   }
+  },
+  {
+   "id": "E00102",
+   "source": "LOOP:D-203",
+   "target": "LOOP:F-401",
+   "type": "CASCADES_TO",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00103",
+   "source": "E-301",
+   "target": "P-302",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00104",
+   "source": "E-301",
+   "target": "P-301",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00105",
+   "source": "E-301",
+   "target": "E-302",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00106",
+   "source": "E-301H",
+   "target": "BOUNDARY:STEAM CONDENSATE TO BOILER HOUSE",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "via_items": [
+     "steam trap"
+    ]
+   }
+  },
+  {
+   "id": "E00107",
+   "source": "E-301H",
+   "target": "E-301",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00108",
+   "source": "E-302",
+   "target": "D-302",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00109",
+   "source": "E-302",
+   "target": "BOUNDARY:CW RETURN",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00110",
+   "source": "E-302",
+   "target": "BOUNDARY:TO VACUUM PACKAGE NON-CONDENSABLES",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00111",
+   "source": "D-302",
+   "target": "P-303",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00112",
+   "source": "P-301",
+   "target": "E-301H",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00113",
+   "source": "P-302",
+   "target": "BOUNDARY:50 CAUSTIC TO STORAGE",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "via_items": [
+     "LV-203",
+     "FT-203"
+    ]
+   }
+  },
+  {
+   "id": "E00114",
+   "source": "P-303",
+   "target": "BOUNDARY:PROCESS CONDENSATE TO CELL ROOM",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "via_items": [
+     "LV-302",
+     "FT-302"
+    ]
+   }
+  },
+  {
+   "id": "E00115",
+   "source": "BOUNDARY:CELL LIQUOR 32 NAOH FROM P-201",
+   "target": "E-301",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "via_items": [
+     "FV-201",
+     "FT-201"
+    ]
+   }
+  },
+  {
+   "id": "E00116",
+   "source": "BOUNDARY:CW SUPPLY",
+   "target": "E-302",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {}
+  },
+  {
+   "id": "E00117",
+   "source": "BOUNDARY:STEAM HEADER",
+   "target": "E-301H",
+   "type": "FEEDS",
+   "confidence": 1.0,
+   "derived": true,
+   "attributes": {
+    "via_items": [
+     "FT-401",
+     "FV-401"
+    ]
+   }
+  },
+  {
+   "id": "E00118",
+   "source": "SHEET:P01",
+   "target": "PLANT:e-301-caustic-soda-evaporator",
+   "type": "PART_OF",
+   "confidence": 1.0,
+   "derived": false,
+   "attributes": {}
+  }
+ ],
+ "stats": {
+  "nodes": 79,
+  "edges": 118,
+  "nodes_by_type": {
+   "Boundary": 8,
+   "Component": 5,
+   "ControlLoop": 7,
+   "Equipment": 7,
+   "Instrument": 26,
+   "PipeSegment": 24,
+   "Plant": 1,
+   "Sheet": 1
+  },
+  "edges_by_type": {
+   "ACTUATES": 4,
+   "CASCADES_TO": 1,
+   "FEEDS": 15,
+   "FLOWS_TO": 48,
+   "MEASURES": 19,
+   "MEMBER_OF": 18,
+   "PART_OF": 1,
+   "SIGNAL_TO": 12
+  },
+  "loops_by_type": {
+   "control": 5,
+   "monitoring": 2
+  },
+  "issues_by_severity": {
+   "info": 1
+  }
+ },
+ "issues": [
+  {
+   "severity": "info",
+   "code": "inferred_flow_direction",
+   "message": "6 flow edges have inferred (not drawn) direction"
+  }
+ ]
+}

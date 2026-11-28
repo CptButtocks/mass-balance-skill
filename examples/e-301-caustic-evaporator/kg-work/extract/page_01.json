@@ -1,0 +1,805 @@
+{
+ "schema_version": "1.0",
+ "page": 1,
+ "sheet": {
+  "title": "E-301 CAUSTIC SODA EVAPORATOR",
+  "revision": "A",
+  "drawing_type": "pfd",
+  "issue_status": "NOT FOR CONSTRUCTION",
+  "legend_notes": [
+   "Single-effect forced-circulation vacuum evaporator, 32 to 50 wt% NaOH | Product density cascaded onto steam flow",
+   "Design basis: feed 10.0 m3/h (13.2 t/h, 32 wt%) | product 8.46 t/h at 50 wt% | evaporation 4.76 t/h | steam 5.23 t/h at 3.0 bar abs chest | body 7.8 kPa abs, 76 degC",
+   "Conceptual drawing: relief devices, isolation and drain valves, vents, line numbers, insulation and equipment sizing are not shown."
+  ]
+ },
+ "equipment": [
+  {
+   "id": "E-301",
+   "tag": "E-301",
+   "kind": "vessel",
+   "name": "EVAPORATOR BODY",
+   "attributes": {
+    "note": "2.0 m dia, 7.8 kPa abs"
+   },
+   "bbox": [
+    0.3882,
+    0.27,
+    0.5059,
+    0.72
+   ]
+  },
+  {
+   "id": "E-301H",
+   "tag": "E-301H",
+   "kind": "heater",
+   "name": "HEATER",
+   "notes": "vertical shell-and-tube; liquor in tubes, steam on shell",
+   "bbox": [
+    0.5941,
+    0.34,
+    0.6412,
+    0.66
+   ]
+  },
+  {
+   "id": "E-302",
+   "tag": "E-302",
+   "kind": "heat_exchanger",
+   "name": "SURFACE CONDENSER",
+   "bbox": [
+    0.1,
+    0.15,
+    0.2529,
+    0.214
+   ]
+  },
+  {
+   "id": "D-302",
+   "tag": "D-302",
+   "kind": "vessel",
+   "name": "RECEIVER",
+   "bbox": [
+    0.1882,
+    0.3,
+    0.2706,
+    0.42
+   ]
+  },
+  {
+   "id": "P-301",
+   "tag": "P-301",
+   "kind": "centrifugal_pump",
+   "bbox": [
+    0.5318,
+    0.734,
+    0.5506,
+    0.766
+   ]
+  },
+  {
+   "id": "P-302",
+   "tag": "P-302",
+   "kind": "centrifugal_pump",
+   "bbox": [
+    0.4612,
+    0.794,
+    0.48,
+    0.826
+   ]
+  },
+  {
+   "id": "P-303",
+   "tag": "P-303",
+   "kind": "centrifugal_pump",
+   "bbox": [
+    0.1847,
+    0.464,
+    0.2035,
+    0.496
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "FV-201",
+   "tag": "FV-201",
+   "kind": "control_valve",
+   "actuator": "pneumatic",
+   "fail_position": "FC",
+   "bbox": [
+    0.2129,
+    0.6,
+    0.2341,
+    0.68
+   ]
+  },
+  {
+   "id": "LV-302",
+   "tag": "LV-302",
+   "kind": "control_valve",
+   "actuator": "pneumatic",
+   "fail_position": "FO",
+   "bbox": [
+    0.1453,
+    0.44,
+    0.1665,
+    0.52
+   ]
+  },
+  {
+   "id": "LV-203",
+   "tag": "LV-203",
+   "kind": "control_valve",
+   "actuator": "pneumatic",
+   "fail_position": "FC",
+   "bbox": [
+    0.6659,
+    0.77,
+    0.6871,
+    0.85
+   ]
+  },
+  {
+   "id": "FV-401",
+   "tag": "FV-401",
+   "kind": "control_valve",
+   "actuator": "pneumatic",
+   "fail_position": "FC",
+   "bbox": [
+    0.7247,
+    0.35,
+    0.7459,
+    0.43
+   ]
+  },
+  {
+   "id": "ST1",
+   "kind": "steam_trap",
+   "bbox": [
+    0.6859,
+    0.606,
+    0.7024,
+    0.634
+   ]
+  }
+ ],
+ "instruments": [
+  {
+   "id": "AI-201",
+   "tag": "AI-201",
+   "location": "dcs",
+   "bbox": [
+    0.0506,
+    0.566,
+    0.0788,
+    0.614
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L1"
+   },
+   "name": "NaOH wt%"
+  },
+  {
+   "id": "DI-201",
+   "tag": "DI-201",
+   "location": "dcs",
+   "bbox": [
+    0.0947,
+    0.566,
+    0.1229,
+    0.614
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L1"
+   },
+   "name": "density"
+  },
+  {
+   "id": "TI-201",
+   "tag": "TI-201",
+   "location": "dcs",
+   "bbox": [
+    0.1388,
+    0.566,
+    0.1671,
+    0.614
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L1"
+   }
+  },
+  {
+   "id": "FT-201",
+   "tag": "FT-201",
+   "location": "field",
+   "bbox": [
+    0.2741,
+    0.616,
+    0.3024,
+    0.664
+   ],
+   "confidence": 0.95,
+   "name": "magnetic"
+  },
+  {
+   "id": "FIC-201",
+   "tag": "FIC-201",
+   "location": "dcs",
+   "bbox": [
+    0.2741,
+    0.541,
+    0.3024,
+    0.589
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "PI-202",
+   "tag": "PI-202",
+   "location": "dcs",
+   "bbox": [
+    0.3976,
+    0.206,
+    0.4259,
+    0.254
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "item": "E-301"
+   }
+  },
+  {
+   "id": "TI-202",
+   "tag": "TI-202",
+   "location": "dcs",
+   "bbox": [
+    0.3447,
+    0.536,
+    0.3729,
+    0.584
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "item": "E-301"
+   }
+  },
+  {
+   "id": "LT-201",
+   "tag": "LT-201",
+   "location": "field",
+   "bbox": [
+    0.5212,
+    0.536,
+    0.5494,
+    0.584
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "item": "E-301"
+   },
+   "name": "radar"
+  },
+  {
+   "id": "LIC-201",
+   "tag": "LIC-201",
+   "location": "dcs",
+   "bbox": [
+    0.5359,
+    0.446,
+    0.5641,
+    0.494
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "FT-203",
+   "tag": "FT-203",
+   "location": "field",
+   "bbox": [
+    0.7329,
+    0.786,
+    0.7612,
+    0.834
+   ],
+   "confidence": 0.95,
+   "name": "Coriolis: kg/h + kg/m3"
+  },
+  {
+   "id": "FI-203",
+   "tag": "FI-203",
+   "location": "dcs",
+   "bbox": [
+    0.7094,
+    0.716,
+    0.7376,
+    0.764
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "TI-203",
+   "tag": "TI-203",
+   "location": "dcs",
+   "bbox": [
+    0.8035,
+    0.84,
+    0.8318,
+    0.888
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L13",
+    "after": "FT-203"
+   }
+  },
+  {
+   "id": "AI-203",
+   "tag": "AI-203",
+   "location": "dcs",
+   "bbox": [
+    0.8506,
+    0.84,
+    0.8788,
+    0.888
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L13",
+    "after": "FT-203"
+   },
+   "name": "NaOH wt%"
+  },
+  {
+   "id": "DIC-203",
+   "tag": "DIC-203",
+   "location": "dcs",
+   "bbox": [
+    0.8859,
+    0.196,
+    0.9141,
+    0.244
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "FT-401",
+   "tag": "FT-401",
+   "location": "field",
+   "bbox": [
+    0.8094,
+    0.366,
+    0.8376,
+    0.414
+   ],
+   "confidence": 0.95,
+   "name": "vortex"
+  },
+  {
+   "id": "FIC-401",
+   "tag": "FIC-401",
+   "location": "dcs",
+   "bbox": [
+    0.8094,
+    0.276,
+    0.8376,
+    0.324
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "PI-402",
+   "tag": "PI-402",
+   "location": "dcs",
+   "bbox": [
+    0.9271,
+    0.416,
+    0.9553,
+    0.464
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L14"
+   }
+  },
+  {
+   "id": "PI-401",
+   "tag": "PI-401",
+   "location": "dcs",
+   "bbox": [
+    0.6565,
+    0.446,
+    0.6847,
+    0.494
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "item": "E-301H"
+   },
+   "name": "steam chest"
+  },
+  {
+   "id": "AI-402",
+   "tag": "AI-402",
+   "location": "dcs",
+   "bbox": [
+    0.7506,
+    0.646,
+    0.7788,
+    0.694
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L15",
+    "after": "ST1"
+   },
+   "name": "pH"
+  },
+  {
+   "id": "TI-501",
+   "tag": "TI-501",
+   "location": "dcs",
+   "bbox": [
+    0.0506,
+    0.208,
+    0.0788,
+    0.256
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L4"
+   }
+  },
+  {
+   "id": "LT-302",
+   "tag": "LT-302",
+   "location": "field",
+   "bbox": [
+    0.2859,
+    0.306,
+    0.3141,
+    0.354
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "item": "D-302"
+   }
+  },
+  {
+   "id": "LIC-302",
+   "tag": "LIC-302",
+   "location": "dcs",
+   "bbox": [
+    0.33,
+    0.306,
+    0.3582,
+    0.354
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "FT-302",
+   "tag": "FT-302",
+   "location": "field",
+   "bbox": [
+    0.08,
+    0.456,
+    0.1082,
+    0.504
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "FI-302",
+   "tag": "FI-302",
+   "location": "dcs",
+   "bbox": [
+    0.08,
+    0.376,
+    0.1082,
+    0.424
+   ],
+   "confidence": 0.95
+  },
+  {
+   "id": "TI-302",
+   "tag": "TI-302",
+   "location": "dcs",
+   "bbox": [
+    0.1106,
+    0.346,
+    0.1388,
+    0.394
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L8",
+    "after": "LV-302"
+   }
+  },
+  {
+   "id": "AI-302",
+   "tag": "AI-302",
+   "location": "dcs",
+   "bbox": [
+    0.0271,
+    0.406,
+    0.0553,
+    0.454
+   ],
+   "confidence": 0.95,
+   "measures": {
+    "line": "L8",
+    "after": "FT-302"
+   },
+   "name": "conductivity"
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1",
+   "service": "cell liquor 32 % NaOH",
+   "from": "B1",
+   "to": "E-301",
+   "path": [
+    "FV-201",
+    "FT-201"
+   ]
+  },
+  {
+   "id": "L2",
+   "service": "water vapour",
+   "from": "E-301",
+   "to": "E-302",
+   "path": []
+  },
+  {
+   "id": "L3",
+   "service": "non-condensables",
+   "from": "E-302",
+   "to": "B2",
+   "path": []
+  },
+  {
+   "id": "L4",
+   "service": "cooling water supply",
+   "from": "B3",
+   "to": "E-302",
+   "path": []
+  },
+  {
+   "id": "L5",
+   "service": "cooling water return",
+   "from": "E-302",
+   "to": "B4",
+   "path": []
+  },
+  {
+   "id": "L6",
+   "service": "process condensate",
+   "from": "E-302",
+   "to": "D-302",
+   "path": []
+  },
+  {
+   "id": "L7",
+   "service": "process condensate",
+   "from": "D-302",
+   "to": "P-303",
+   "path": [],
+   "flow_direction": "inferred"
+  },
+  {
+   "id": "L8",
+   "service": "process condensate",
+   "from": "P-303",
+   "to": "B5",
+   "path": [
+    "LV-302",
+    "FT-302"
+   ]
+  },
+  {
+   "id": "L9",
+   "service": "circulating liquor",
+   "from": "E-301",
+   "to": "P-301",
+   "path": [],
+   "flow_direction": "inferred"
+  },
+  {
+   "id": "L10",
+   "service": "circulating liquor",
+   "from": "P-301",
+   "to": "E-301H",
+   "path": []
+  },
+  {
+   "id": "L11",
+   "service": "circulating liquor",
+   "from": "E-301H",
+   "to": "E-301",
+   "path": []
+  },
+  {
+   "id": "L12",
+   "service": "50 % caustic",
+   "from": "E-301",
+   "to": "P-302",
+   "path": [],
+   "flow_direction": "inferred"
+  },
+  {
+   "id": "L13",
+   "service": "50 % caustic",
+   "from": "P-302",
+   "to": "B6",
+   "path": [
+    "LV-203",
+    "FT-203"
+   ]
+  },
+  {
+   "id": "L14",
+   "service": "steam",
+   "from": "B7",
+   "to": "E-301H",
+   "path": [
+    "FT-401",
+    "FV-401"
+   ]
+  },
+  {
+   "id": "L15",
+   "service": "steam condensate",
+   "from": "E-301H",
+   "to": "B8",
+   "path": [
+    "ST1"
+   ]
+  }
+ ],
+ "signals": [
+  {
+   "from": "FT-201",
+   "to": "FIC-201",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.95
+  },
+  {
+   "from": "FIC-201",
+   "to": "FV-201",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.95
+  },
+  {
+   "from": "LT-201",
+   "to": "LIC-201",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.95
+  },
+  {
+   "from": "LIC-201",
+   "to": "LV-203",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.95
+  },
+  {
+   "from": "LT-302",
+   "to": "LIC-302",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.95
+  },
+  {
+   "from": "LIC-302",
+   "to": "LV-302",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.95
+  },
+  {
+   "from": "FT-302",
+   "to": "FI-302",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.95
+  },
+  {
+   "from": "FT-203",
+   "to": "FI-203",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.95
+  },
+  {
+   "from": "FT-203",
+   "to": "DIC-203",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.95
+  },
+  {
+   "from": "DIC-203",
+   "to": "FIC-401",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.95,
+   "notes": "remote SP (cascade)"
+  },
+  {
+   "from": "FT-401",
+   "to": "FIC-401",
+   "type": "electrical",
+   "purpose": "measurement",
+   "confidence": 0.95
+  },
+  {
+   "from": "FIC-401",
+   "to": "FV-401",
+   "type": "electrical",
+   "purpose": "control",
+   "confidence": 0.95
+  }
+ ],
+ "off_page_connectors": [],
+ "boundaries": [
+  {
+   "id": "B1",
+   "name": "cell liquor 32 % NaOH from P-201",
+   "direction": "source"
+  },
+  {
+   "id": "B2",
+   "name": "to vacuum package (non-condensables)",
+   "direction": "sink"
+  },
+  {
+   "id": "B3",
+   "name": "CW supply",
+   "direction": "source"
+  },
+  {
+   "id": "B4",
+   "name": "CW return",
+   "direction": "sink"
+  },
+  {
+   "id": "B5",
+   "name": "process condensate to cell room",
+   "direction": "sink"
+  },
+  {
+   "id": "B6",
+   "name": "50 % caustic to storage",
+   "direction": "sink"
+  },
+  {
+   "id": "B7",
+   "name": "steam header",
+   "direction": "source"
+  },
+  {
+   "id": "B8",
+   "name": "steam condensate to boiler house",
+   "direction": "sink"
+  }
+ ],
+ "tiles_reviewed": [
+  "r1c1",
+  "r1c2",
+  "r1c3",
+  "r1c4",
+  "r2c1",
+  "r2c2",
+  "r2c3",
+  "r2c4"
+ ],
+ "unreadable": []
+}

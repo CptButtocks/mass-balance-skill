@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker></defs>
+<rect width="1200" height="430" fill="#ffffff"/>
+<rect x="30" y="40" width="230" height="118" rx="10" fill="#eef3fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="44" y="66" font-size="15" font-weight="600" fill="#1f2933">Your P&amp;ID or PFD (PDF)</text>
+<text x="44" y="90" font-size="12.5" fill="#5a6472">vector or scanned</text>
+<text x="44" y="109" font-size="12.5" fill="#5a6472">or an existing knowledge graph</text>
+<text x="44" y="128" font-size="12.5" fill="#5a6472">or a short topology file</text>
+<rect x="30" y="186" width="230" height="118" rx="10" fill="#eef3fa" stroke="#2f6db5" stroke-width="1.5"/>
+<text x="44" y="212" font-size="15" font-weight="600" fill="#1f2933">Your historian export</text>
+<text x="44" y="236" font-size="12.5" fill="#5a6472">CSV, Excel or Parquet</text>
+<text x="44" y="255" font-size="12.5" fill="#5a6472">long or wide, compressed is fine</text>
+<text x="44" y="274" font-size="12.5" fill="#5a6472">plus the tag list and units</text>
+<rect x="310" y="40" width="250" height="118" rx="10" fill="#fdf1e9" stroke="#c2571a" stroke-width="1.5"/>
+<text x="324" y="66" font-size="15" font-weight="600" fill="#1f2933">1. Knowledge graph</text>
+<text x="324" y="90" font-size="12.5" fill="#5a6472">bundled pid-to-kg skill:</text>
+<text x="324" y="109" font-size="12.5" fill="#5a6472">Claude reads the drawing,</text>
+<text x="324" y="128" font-size="12.5" fill="#5a6472">scripts build and check the graph</text>
+<rect x="310" y="186" width="250" height="118" rx="10" fill="#fdf1e9" stroke="#c2571a" stroke-width="1.5"/>
+<text x="324" y="212" font-size="15" font-weight="600" fill="#1f2933">2. Balance model</text>
+<text x="324" y="236" font-size="12.5" fill="#5a6472">streams, meters, utilities, vessels</text>
+<text x="324" y="255" font-size="12.5" fill="#5a6472">densities, accuracies, geometry</text>
+<text x="324" y="274" font-size="12.5" fill="#5a6472">from the process description</text>
+<rect x="610" y="170" width="260" height="150" rx="10" fill="#edf6f0" stroke="#3a8a5f" stroke-width="1.5"/>
+<text x="624" y="196" font-size="15" font-weight="600" fill="#1f2933">3. Balance and reconcile</text>
+<text x="624" y="220" font-size="12.5" fill="#5a6472">every stream to kg/h</text>
+<text x="624" y="239" font-size="12.5" fill="#5a6472">level changes as inventory</text>
+<text x="624" y="258" font-size="12.5" fill="#5a6472">total and component balances</text>
+<text x="624" y="277" font-size="12.5" fill="#5a6472">reconciliation, GLR tests</text>
+<text x="624" y="296" font-size="12.5" fill="#5a6472">trailing reference, drift</text>
+<rect x="920" y="170" width="250" height="150" rx="10" fill="#f4f5f7" stroke="#5a6472" stroke-width="1.5"/>
+<text x="934" y="196" font-size="15" font-weight="600" fill="#1f2933">4. Report</text>
+<text x="934" y="220" font-size="12.5" fill="#5a6472">closure vs meter accuracy</text>
+<text x="934" y="239" font-size="12.5" fill="#5a6472">volume vs mass</text>
+<text x="934" y="258" font-size="12.5" fill="#5a6472">incidents: meter error or</text>
+<text x="934" y="277" font-size="12.5" fill="#5a6472">real loss, when and how big</text>
+<text x="934" y="296" font-size="12.5" fill="#5a6472">calibration priorities</text>
+<path d="M260,99 L306,99" stroke="#9aa5b1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M435,158 L435,182" stroke="#9aa5b1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M260,245 L306,245" stroke="#9aa5b1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M560,245 L606,245" stroke="#9aa5b1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M870,245 L916,245" stroke="#9aa5b1" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="372" width="16" height="16" rx="3" fill="#fdf1e9" stroke="#c2571a"/>
+<text x="54" y="385" font-size="13" fill="#5a6472">Claude does the reading and the judgement</text>
+<rect x="360" y="372" width="16" height="16" rx="3" fill="#edf6f0" stroke="#3a8a5f"/>
+<text x="384" y="385" font-size="13" fill="#5a6472">tested scripts do the arithmetic</text>
+<rect x="690" y="372" width="16" height="16" rx="3" fill="#eef3fa" stroke="#2f6db5"/>
+<text x="714" y="385" font-size="13" fill="#5a6472">your inputs</text>
+</svg>

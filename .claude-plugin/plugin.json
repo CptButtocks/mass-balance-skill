@@ -1,0 +1,8 @@
+{
+  "name": "mass-balance",
+  "version": "0.1.0",
+  "description": "Mass balance from plant historian data and process context: mass-basis conversion, inventories, data reconciliation, and detection of meter errors, analyzer drift and real losses. Bundles pid-to-kg to build the process knowledge graph from a P&ID PDF.",
+  "license": "MIT",
+  "keywords": ["mass-balance", "material-balance", "data-reconciliation", "gross-error-detection", "process-engineering", "chemical-engineering", "historian", "p&id", "knowledge-graph"],
+  "skills": ["skills/mass-balance", "skills/pid-to-kg"]
+}

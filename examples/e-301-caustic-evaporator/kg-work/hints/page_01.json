@@ -1,0 +1,2720 @@
+{
+ "page": 1,
+ "source": "text_layer",
+ "page_class": "vector_text",
+ "tag_candidates": [
+  {
+   "text": "E-301",
+   "bbox": [
+    0.0274,
+    0.0445,
+    0.1567,
+    0.0603
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r1c1"
+   ]
+  },
+  {
+   "text": "DIC-203",
+   "bbox": [
+    0.8946,
+    0.2095,
+    0.9054,
+    0.2321
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c4"
+   ]
+  },
+  {
+   "text": "PI-202",
+   "bbox": [
+    0.407,
+    0.2196,
+    0.4163,
+    0.2421
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c2"
+   ]
+  },
+  {
+   "text": "TI-501",
+   "bbox": [
+    0.06,
+    0.2216,
+    0.0685,
+    0.2441
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1"
+   ]
+  },
+  {
+   "text": "E-302",
+   "bbox": [
+    0.1661,
+    0.2378,
+    0.187,
+    0.2482
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r1c1"
+   ]
+  },
+  {
+   "text": "FIC-401",
+   "bbox": [
+    0.8185,
+    0.2895,
+    0.8285,
+    0.3121
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c4"
+   ]
+  },
+  {
+   "text": "LIC-302",
+   "bbox": [
+    0.3392,
+    0.3195,
+    0.3492,
+    0.3421
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1",
+    "r1c2"
+   ]
+  },
+  {
+   "text": "LT-302",
+   "bbox": [
+    0.2953,
+    0.3197,
+    0.3046,
+    0.3421
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1",
+    "r1c2"
+   ]
+  },
+  {
+   "text": "TI-302",
+   "bbox": [
+    0.12,
+    0.3596,
+    0.1293,
+    0.3821
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1"
+   ]
+  },
+  {
+   "text": "FT-401",
+   "bbox": [
+    0.8186,
+    0.3796,
+    0.8274,
+    0.4021
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c4"
+   ]
+  },
+  {
+   "text": "FI-302",
+   "bbox": [
+    0.0894,
+    0.3896,
+    0.0987,
+    0.4121
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1"
+   ]
+  },
+  {
+   "text": "D-302",
+   "bbox": [
+    0.277,
+    0.4032,
+    0.2953,
+    0.4121
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r1c1",
+    "r1c2"
+   ]
+  },
+  {
+   "text": "AI-302",
+   "bbox": [
+    0.0365,
+    0.4196,
+    0.0458,
+    0.4421
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1",
+    "r2c1"
+   ]
+  },
+  {
+   "text": "PI-402",
+   "bbox": [
+    0.9363,
+    0.4296,
+    0.9457,
+    0.4521
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c4",
+    "r2c4"
+   ]
+  },
+  {
+   "text": "LIC-201",
+   "bbox": [
+    0.545,
+    0.4595,
+    0.555,
+    0.4821
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c2",
+    "r1c3",
+    "r2c2",
+    "r2c3"
+   ]
+  },
+  {
+   "text": "PI-401",
+   "bbox": [
+    0.6657,
+    0.4596,
+    0.6744,
+    0.4821
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c3",
+    "r1c4",
+    "r2c3",
+    "r2c4"
+   ]
+  },
+  {
+   "text": "FT-302",
+   "bbox": [
+    0.0894,
+    0.4696,
+    0.0987,
+    0.4921
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1",
+    "r2c1"
+   ]
+  },
+  {
+   "text": "P-303",
+   "bbox": [
+    0.1867,
+    0.5087,
+    0.2017,
+    0.5161
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r1c1",
+    "r2c1"
+   ]
+  },
+  {
+   "text": "TI-202",
+   "bbox": [
+    0.3541,
+    0.5496,
+    0.3634,
+    0.5721
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c2",
+    "r2c2"
+   ]
+  },
+  {
+   "text": "LT-201",
+   "bbox": [
+    0.5305,
+    0.5497,
+    0.5391,
+    0.5721
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c2",
+    "r1c3",
+    "r2c2",
+    "r2c3"
+   ]
+  },
+  {
+   "text": "FIC-201",
+   "bbox": [
+    0.2833,
+    0.5545,
+    0.2933,
+    0.5771
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1",
+    "r1c2",
+    "r2c1",
+    "r2c2"
+   ]
+  },
+  {
+   "text": "AI-201",
+   "bbox": [
+    0.06,
+    0.5796,
+    0.0685,
+    0.6021
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1",
+    "r2c1"
+   ]
+  },
+  {
+   "text": "DI-201",
+   "bbox": [
+    0.1041,
+    0.5796,
+    0.1126,
+    0.6021
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1",
+    "r2c1"
+   ]
+  },
+  {
+   "text": "TI-201",
+   "bbox": [
+    0.1482,
+    0.5796,
+    0.1568,
+    0.6021
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r1c1",
+    "r2c1"
+   ]
+  },
+  {
+   "text": "FT-201",
+   "bbox": [
+    0.2835,
+    0.6296,
+    0.2922,
+    0.6521
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r2c1",
+    "r2c2"
+   ]
+  },
+  {
+   "text": "AI-402",
+   "bbox": [
+    0.7598,
+    0.6596,
+    0.7692,
+    0.6821
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r2c3",
+    "r2c4"
+   ]
+  },
+  {
+   "text": "E-301H",
+   "bbox": [
+    0.6475,
+    0.6662,
+    0.6704,
+    0.6751
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r2c3",
+    "r2c4"
+   ]
+  },
+  {
+   "text": "P-201",
+   "bbox": [
+    0.0265,
+    0.6839,
+    0.0573,
+    0.6921
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r2c1"
+   ]
+  },
+  {
+   "text": "FI-203",
+   "bbox": [
+    0.7187,
+    0.7296,
+    0.7281,
+    0.7521
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r2c3",
+    "r2c4"
+   ]
+  },
+  {
+   "text": "P-301",
+   "bbox": [
+    0.5337,
+    0.7787,
+    0.548,
+    0.7861
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r2c2",
+    "r2c3"
+   ]
+  },
+  {
+   "text": "FT-203",
+   "bbox": [
+    0.7423,
+    0.7996,
+    0.7516,
+    0.8221
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r2c3",
+    "r2c4"
+   ]
+  },
+  {
+   "text": "P-302",
+   "bbox": [
+    0.4631,
+    0.8387,
+    0.4781,
+    0.8461
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r2c2",
+    "r2c3"
+   ]
+  },
+  {
+   "text": "TI-203",
+   "bbox": [
+    0.8128,
+    0.8536,
+    0.8222,
+    0.8761
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r2c4"
+   ]
+  },
+  {
+   "text": "AI-203",
+   "bbox": [
+    0.8599,
+    0.8536,
+    0.8693,
+    0.8761
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": true,
+   "tiles": [
+    "r2c4"
+   ]
+  },
+  {
+   "text": "V-302",
+   "bbox": [
+    0.7074,
+    0.898,
+    0.7693,
+    0.907
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r2c3",
+    "r2c4"
+   ]
+  },
+  {
+   "text": "V-203",
+   "bbox": [
+    0.6659,
+    0.8981,
+    0.6871,
+    0.9063
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r2c3",
+    "r2c4"
+   ]
+  },
+  {
+   "text": "V-401",
+   "bbox": [
+    0.687,
+    0.8981,
+    0.704,
+    0.9063
+   ],
+   "conf": 1.0,
+   "isa": true,
+   "equipment_like": false,
+   "tiles": [
+    "r2c3",
+    "r2c4"
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "E-301 CAUSTIC SODA",
+   "bbox": [
+    0.0274,
+    0.0445,
+    0.1567,
+    0.0603
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "A EVA",
+   "bbox": [
+    0.1564,
+    0.0447,
+    0.1763,
+    0.06
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "VAPORAT",
+   "bbox": [
+    0.1754,
+    0.0445,
+    0.2199,
+    0.0602
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "AT",
+   "bbox": [
+    0.2194,
+    0.0447,
+    0.2264,
+    0.06
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "OR",
+   "bbox": [
+    0.2269,
+    0.0445,
+    0.2449,
+    0.0602
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Single-eff",
+   "bbox": [
+    0.0268,
+    0.0735,
+    0.0534,
+    0.0844
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "ffect forced-circulation vacuum evaporator",
+   "bbox": [
+    0.0531,
+    0.0735,
+    0.1771,
+    0.0843
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": ", 32 to 50 wt% NaOH | Product density cascaded onto steam flow",
+   "bbox": [
+    0.1773,
+    0.0735,
+    0.3723,
+    0.0844
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "N",
+   "bbox": [
+    0.8777,
+    0.051,
+    0.8814,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "O",
+   "bbox": [
+    0.8824,
+    0.0509,
+    0.8869,
+    0.0591
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "T",
+   "bbox": [
+    0.8875,
+    0.051,
+    0.8912,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "F",
+   "bbox": [
+    0.8941,
+    0.051,
+    0.8973,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "O",
+   "bbox": [
+    0.8981,
+    0.0509,
+    0.9026,
+    0.0591
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "R",
+   "bbox": [
+    0.9035,
+    0.051,
+    0.9077,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "C",
+   "bbox": [
+    0.9103,
+    0.0509,
+    0.9143,
+    0.0591
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "O",
+   "bbox": [
+    0.9152,
+    0.0509,
+    0.9197,
+    0.0591
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "N",
+   "bbox": [
+    0.9207,
+    0.051,
+    0.9243,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "S",
+   "bbox": [
+    0.9253,
+    0.0509,
+    0.9291,
+    0.0591
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "T",
+   "bbox": [
+    0.9298,
+    0.051,
+    0.9335,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "R",
+   "bbox": [
+    0.9343,
+    0.051,
+    0.9385,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "U",
+   "bbox": [
+    0.9392,
+    0.051,
+    0.9429,
+    0.0591
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "C",
+   "bbox": [
+    0.9439,
+    0.0509,
+    0.948,
+    0.0591
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "T",
+   "bbox": [
+    0.9487,
+    0.051,
+    0.9524,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "I",
+   "bbox": [
+    0.9532,
+    0.051,
+    0.9541,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "O",
+   "bbox": [
+    0.955,
+    0.0509,
+    0.9595,
+    0.0591
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "N",
+   "bbox": [
+    0.9605,
+    0.051,
+    0.9642,
+    0.059
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "N",
+   "bbox": [
+    0.4906,
+    0.4658,
+    0.4934,
+    0.472
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "L",
+   "bbox": [
+    0.4944,
+    0.4658,
+    0.4966,
+    0.472
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "water vapour",
+   "bbox": [
+    0.3107,
+    0.1642,
+    0.3482,
+    0.1742
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "to vacuum package (non-condensables)",
+   "bbox": [
+    0.3107,
+    0.1059,
+    0.4254,
+    0.1163
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "CW supply",
+   "bbox": [
+    0.0268,
+    0.1619,
+    0.0577,
+    0.1723
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "CW return",
+   "bbox": [
+    0.0356,
+    0.0919,
+    0.0643,
+    0.1001
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "process condensate",
+   "bbox": [
+    0.0269,
+    0.508,
+    0.0841,
+    0.5182
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "to cell room",
+   "bbox": [
+    0.0266,
+    0.522,
+    0.0595,
+    0.5301
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "cell liquor 32 % NaOH",
+   "bbox": [
+    0.0267,
+    0.6699,
+    0.0896,
+    0.6802
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "from P-201",
+   "bbox": [
+    0.0265,
+    0.6839,
+    0.0573,
+    0.6921
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "50 % caustic to storage",
+   "bbox": [
+    0.9065,
+    0.7879,
+    0.9731,
+    0.7983
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "steam header",
+   "bbox": [
+    0.9341,
+    0.352,
+    0.9735,
+    0.3601
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "steam condensate to boiler house",
+   "bbox": [
+    0.8765,
+    0.598,
+    0.9731,
+    0.6061
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "P-303",
+   "bbox": [
+    0.1867,
+    0.5087,
+    0.2017,
+    0.5161
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "P-301",
+   "bbox": [
+    0.5337,
+    0.7787,
+    0.548,
+    0.7861
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "P-302",
+   "bbox": [
+    0.4631,
+    0.8387,
+    0.4781,
+    0.8461
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "E-301",
+   "bbox": [
+    0.4366,
+    0.3348,
+    0.4567,
+    0.3452
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "E",
+   "bbox": [
+    0.4166,
+    0.3557,
+    0.4198,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "VA",
+   "bbox": [
+    0.4203,
+    0.3557,
+    0.4242,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "P",
+   "bbox": [
+    0.4286,
+    0.3557,
+    0.4319,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "O",
+   "bbox": [
+    0.4326,
+    0.3556,
+    0.4367,
+    0.3631
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "R",
+   "bbox": [
+    0.4376,
+    0.3557,
+    0.4413,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "AT",
+   "bbox": [
+    0.4416,
+    0.3557,
+    0.4456,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "O",
+   "bbox": [
+    0.4494,
+    0.3556,
+    0.4534,
+    0.3631
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "R",
+   "bbox": [
+    0.4544,
+    0.3557,
+    0.4581,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "B",
+   "bbox": [
+    0.4607,
+    0.3557,
+    0.4639,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "O",
+   "bbox": [
+    0.4647,
+    0.3556,
+    0.4687,
+    0.3631
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "D",
+   "bbox": [
+    0.4697,
+    0.3557,
+    0.4732,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Y",
+   "bbox": [
+    0.4737,
+    0.3557,
+    0.4776,
+    0.363
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "2.0 m dia, 7.8 kPa abs",
+   "bbox": [
+    0.4208,
+    0.3734,
+    0.4731,
+    0.3813
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "E-302",
+   "bbox": [
+    0.1661,
+    0.2378,
+    0.187,
+    0.2482
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "S",
+   "bbox": [
+    0.1412,
+    0.2586,
+    0.1446,
+    0.2661
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "U",
+   "bbox": [
+    0.1456,
+    0.2587,
+    0.1489,
+    0.2661
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "R",
+   "bbox": [
+    0.1501,
+    0.2587,
+    0.1538,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "F",
+   "bbox": [
+    0.1546,
+    0.2587,
+    0.1574,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "A",
+   "bbox": [
+    0.1576,
+    0.2587,
+    0.1615,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "C",
+   "bbox": [
+    0.162,
+    0.2586,
+    0.1658,
+    0.2661
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "E",
+   "bbox": [
+    0.1667,
+    0.2587,
+    0.1698,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "C",
+   "bbox": [
+    0.1725,
+    0.2586,
+    0.1763,
+    0.2661
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "O",
+   "bbox": [
+    0.177,
+    0.2586,
+    0.181,
+    0.2661
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "N",
+   "bbox": [
+    0.182,
+    0.2587,
+    0.1853,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "D",
+   "bbox": [
+    0.1865,
+    0.2587,
+    0.19,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "E",
+   "bbox": [
+    0.191,
+    0.2587,
+    0.1941,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "N",
+   "bbox": [
+    0.1951,
+    0.2587,
+    0.1984,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "S",
+   "bbox": [
+    0.1994,
+    0.2586,
+    0.2028,
+    0.2661
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "E",
+   "bbox": [
+    0.2038,
+    0.2587,
+    0.2069,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "R",
+   "bbox": [
+    0.2079,
+    0.2587,
+    0.2116,
+    0.266
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "E-301H",
+   "bbox": [
+    0.6475,
+    0.6662,
+    0.6704,
+    0.6751
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "HEAT",
+   "bbox": [
+    0.6474,
+    0.6835,
+    0.6579,
+    0.69
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "ATER",
+   "bbox": [
+    0.6576,
+    0.6835,
+    0.668,
+    0.69
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "D-302",
+   "bbox": [
+    0.277,
+    0.4032,
+    0.2953,
+    0.4121
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "RECEIVER",
+   "bbox": [
+    0.2769,
+    0.4193,
+    0.3034,
+    0.4261
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "AI",
+   "bbox": [
+    0.0613,
+    0.5796,
+    0.0676,
+    0.588
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "201",
+   "bbox": [
+    0.06,
+    0.5947,
+    0.0685,
+    0.6021
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "DI",
+   "bbox": [
+    0.1059,
+    0.5796,
+    0.1118,
+    0.588
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "201",
+   "bbox": [
+    0.1041,
+    0.5947,
+    0.1126,
+    0.6021
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "TI",
+   "bbox": [
+    0.1501,
+    0.5796,
+    0.1555,
+    0.588
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "201",
+   "bbox": [
+    0.1482,
+    0.5947,
+    0.1568,
+    0.6021
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "NaOH wt%",
+   "bbox": [
+    0.052,
+    0.5513,
+    0.0774,
+    0.5582
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "density",
+   "bbox": [
+    0.1006,
+    0.5515,
+    0.1171,
+    0.5599
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FV",
+   "bbox": [
+    0.207,
+    0.6724,
+    0.2144,
+    0.68
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "-201 (FC)",
+   "bbox": [
+    0.2144,
+    0.6722,
+    0.2402,
+    0.6822
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FT",
+   "bbox": [
+    0.2846,
+    0.6296,
+    0.2922,
+    0.638
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "201",
+   "bbox": [
+    0.2835,
+    0.6447,
+    0.292,
+    0.6521
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "magnetic",
+   "bbox": [
+    0.2778,
+    0.6715,
+    0.2989,
+    0.6799
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FIC",
+   "bbox": [
+    0.2833,
+    0.5545,
+    0.2933,
+    0.5631
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "201",
+   "bbox": [
+    0.2835,
+    0.5697,
+    0.292,
+    0.5771
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "PI",
+   "bbox": [
+    0.409,
+    0.2196,
+    0.4145,
+    0.228
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "202",
+   "bbox": [
+    0.407,
+    0.2347,
+    0.4163,
+    0.2421
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "TI",
+   "bbox": [
+    0.3559,
+    0.5496,
+    0.3613,
+    0.558
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "202",
+   "bbox": [
+    0.3541,
+    0.5647,
+    0.3634,
+    0.5721
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "LT",
+   "bbox": [
+    0.5319,
+    0.5497,
+    0.5353,
+    0.558
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "201",
+   "bbox": [
+    0.5305,
+    0.5647,
+    0.5391,
+    0.5721
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "radar",
+   "bbox": [
+    0.5294,
+    0.5875,
+    0.5415,
+    0.5941
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "LIC",
+   "bbox": [
+    0.545,
+    0.4595,
+    0.555,
+    0.4681
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "201",
+   "bbox": [
+    0.5452,
+    0.4747,
+    0.5538,
+    0.4821
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "LV",
+   "bbox": [
+    0.6601,
+    0.8424,
+    0.6632,
+    0.85
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "-203 (FC)",
+   "bbox": [
+    0.6671,
+    0.8422,
+    0.6928,
+    0.8522
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FT",
+   "bbox": [
+    0.7434,
+    0.7996,
+    0.751,
+    0.808
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "203",
+   "bbox": [
+    0.7423,
+    0.8147,
+    0.7516,
+    0.8221
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Coriolis: kg/h + kg/m3",
+   "bbox": [
+    0.7217,
+    0.8413,
+    0.7722,
+    0.8499
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "TI",
+   "bbox": [
+    0.8147,
+    0.8536,
+    0.8201,
+    0.862
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "203",
+   "bbox": [
+    0.8128,
+    0.8687,
+    0.8222,
+    0.8761
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "AI",
+   "bbox": [
+    0.8612,
+    0.8536,
+    0.8676,
+    0.862
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "203",
+   "bbox": [
+    0.8599,
+    0.8687,
+    0.8693,
+    0.8761
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "NaOH wt%",
+   "bbox": [
+    0.8519,
+    0.8953,
+    0.8774,
+    0.9022
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FI",
+   "bbox": [
+    0.7209,
+    0.7296,
+    0.726,
+    0.738
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "203",
+   "bbox": [
+    0.7187,
+    0.7447,
+    0.7281,
+    0.7521
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "PI",
+   "bbox": [
+    0.9384,
+    0.4296,
+    0.9438,
+    0.438
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "402",
+   "bbox": [
+    0.9363,
+    0.4447,
+    0.9457,
+    0.4521
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FT",
+   "bbox": [
+    0.8198,
+    0.3796,
+    0.8274,
+    0.388
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "401",
+   "bbox": [
+    0.8186,
+    0.3947,
+    0.8273,
+    0.4021
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FV",
+   "bbox": [
+    0.7187,
+    0.4224,
+    0.7261,
+    0.43
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "-401 (FC)",
+   "bbox": [
+    0.7261,
+    0.4222,
+    0.7519,
+    0.4322
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "vortex",
+   "bbox": [
+    0.8163,
+    0.4216,
+    0.8306,
+    0.4281
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FIC",
+   "bbox": [
+    0.8185,
+    0.2895,
+    0.8285,
+    0.2981
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "401",
+   "bbox": [
+    0.8186,
+    0.3047,
+    0.8273,
+    0.3121
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "DIC",
+   "bbox": [
+    0.8946,
+    0.2095,
+    0.9054,
+    0.2181
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "203",
+   "bbox": [
+    0.8952,
+    0.2247,
+    0.9046,
+    0.2321
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "remote SP",
+   "bbox": [
+    0.8297,
+    0.2053,
+    0.8541,
+    0.2121
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "density from FT",
+   "bbox": [
+    0.906,
+    0.2833,
+    0.9424,
+    0.2919
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "-203",
+   "bbox": [
+    0.9424,
+    0.2834,
+    0.9526,
+    0.2901
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "PI",
+   "bbox": [
+    0.6678,
+    0.4596,
+    0.6733,
+    0.468
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "401",
+   "bbox": [
+    0.6657,
+    0.4747,
+    0.6744,
+    0.4821
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "steam chest",
+   "bbox": [
+    0.6564,
+    0.4975,
+    0.6847,
+    0.5041
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "AI",
+   "bbox": [
+    0.7613,
+    0.6596,
+    0.7676,
+    0.668
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "402",
+   "bbox": [
+    0.7598,
+    0.6747,
+    0.7692,
+    0.6821
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "pH",
+   "bbox": [
+    0.7616,
+    0.6975,
+    0.7676,
+    0.7058
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "TI",
+   "bbox": [
+    0.0618,
+    0.2216,
+    0.0673,
+    0.23
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "501",
+   "bbox": [
+    0.06,
+    0.2367,
+    0.0685,
+    0.2441
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "LT",
+   "bbox": [
+    0.2966,
+    0.3197,
+    0.3,
+    0.328
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "302",
+   "bbox": [
+    0.2953,
+    0.3347,
+    0.3046,
+    0.3421
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "LIC",
+   "bbox": [
+    0.3392,
+    0.3195,
+    0.3492,
+    0.3281
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "302",
+   "bbox": [
+    0.3394,
+    0.3347,
+    0.3487,
+    0.3421
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "LV",
+   "bbox": [
+    0.1394,
+    0.4484,
+    0.1425,
+    0.456
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "-302 (FO)",
+   "bbox": [
+    0.1464,
+    0.4482,
+    0.1724,
+    0.4582
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FT",
+   "bbox": [
+    0.0905,
+    0.4696,
+    0.0981,
+    0.478
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "302",
+   "bbox": [
+    0.0894,
+    0.4847,
+    0.0987,
+    0.4921
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "FI",
+   "bbox": [
+    0.0916,
+    0.3896,
+    0.0967,
+    0.398
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "302",
+   "bbox": [
+    0.0894,
+    0.4047,
+    0.0987,
+    0.4121
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "AI",
+   "bbox": [
+    0.0378,
+    0.4196,
+    0.0441,
+    0.428
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "302",
+   "bbox": [
+    0.0365,
+    0.4347,
+    0.0458,
+    0.4421
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "conductivity",
+   "bbox": [
+    0.0275,
+    0.3915,
+    0.0549,
+    0.3999
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "TI",
+   "bbox": [
+    0.1218,
+    0.3596,
+    0.1272,
+    0.368
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "302",
+   "bbox": [
+    0.12,
+    0.3747,
+    0.1293,
+    0.3821
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Design basis: feed 10.0 m3/h (13.2 t/h, 32 wt%) | product 8.46 t/h at 50 wt% | evaporation 4.76 t/h | steam 5.23 t/h at 3.0 bar abs chest | body 7.8 kPa abs, 76 degC | FV",
+   "bbox": [
+    0.2307,
+    0.898,
+    0.6452,
+    0.907
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "-201, LV",
+   "bbox": [
+    0.6455,
+    0.8981,
+    0.6625,
+    0.9063
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "LV-",
+   "bbox": [
+    0.6623,
+    0.8981,
+    0.666,
+    0.905
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "V-203, FV-",
+   "bbox": [
+    0.6659,
+    0.8981,
+    0.6871,
+    0.9063
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "V-401, LV",
+   "bbox": [
+    0.687,
+    0.8981,
+    0.704,
+    0.9063
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "LV-",
+   "bbox": [
+    0.7038,
+    0.8981,
+    0.7075,
+    0.905
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "V-302 near 50 % at design",
+   "bbox": [
+    0.7074,
+    0.898,
+    0.7693,
+    0.907
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Conceptual drawing: relief devices, isolation and drain valves, vents, line numbers, insulation and equipment sizing are not shown.",
+   "bbox": [
+    0.3393,
+    0.918,
+    0.6602,
+    0.927
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Process liquid",
+   "bbox": [
+    0.0682,
+    0.9563,
+    0.111,
+    0.9674
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "W",
+   "bbox": [
+    0.203,
+    0.9563,
+    0.2095,
+    0.965
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "ater vapour",
+   "bbox": [
+    0.2096,
+    0.9565,
+    0.2451,
+    0.9674
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Steam / steam condensate",
+   "bbox": [
+    0.3385,
+    0.9561,
+    0.4218,
+    0.9651
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Cooling water",
+   "bbox": [
+    0.4876,
+    0.9561,
+    0.5305,
+    0.9675
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "DCS signal",
+   "bbox": [
+    0.6231,
+    0.9561,
+    0.6573,
+    0.9675
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "Rev",
+   "bbox": [
+    0.9538,
+    0.9585,
+    0.9628,
+    0.9651
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "A",
+   "bbox": [
+    0.964,
+    0.9585,
+    0.9676,
+    0.965
+   ],
+   "conf": 1.0,
+   "source": "text_layer"
+  },
+  {
+   "text": "AI-201",
+   "bbox": [
+    0.06,
+    0.5796,
+    0.0685,
+    0.6021
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "DI-201",
+   "bbox": [
+    0.1041,
+    0.5796,
+    0.1126,
+    0.6021
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "TI-201",
+   "bbox": [
+    0.1482,
+    0.5796,
+    0.1568,
+    0.6021
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "FT-201",
+   "bbox": [
+    0.2835,
+    0.6296,
+    0.2922,
+    0.6521
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "FIC-201",
+   "bbox": [
+    0.2833,
+    0.5545,
+    0.2933,
+    0.5771
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "PI-202",
+   "bbox": [
+    0.407,
+    0.2196,
+    0.4163,
+    0.2421
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "TI-202",
+   "bbox": [
+    0.3541,
+    0.5496,
+    0.3634,
+    0.5721
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "LT-201",
+   "bbox": [
+    0.5305,
+    0.5497,
+    0.5391,
+    0.5721
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "LIC-201",
+   "bbox": [
+    0.545,
+    0.4595,
+    0.555,
+    0.4821
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "FT-203",
+   "bbox": [
+    0.7423,
+    0.7996,
+    0.7516,
+    0.8221
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "TI-203",
+   "bbox": [
+    0.8128,
+    0.8536,
+    0.8222,
+    0.8761
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "AI-203",
+   "bbox": [
+    0.8599,
+    0.8536,
+    0.8693,
+    0.8761
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "FI-203",
+   "bbox": [
+    0.7187,
+    0.7296,
+    0.7281,
+    0.7521
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "PI-402",
+   "bbox": [
+    0.9363,
+    0.4296,
+    0.9457,
+    0.4521
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "FT-401",
+   "bbox": [
+    0.8186,
+    0.3796,
+    0.8274,
+    0.4021
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "FIC-401",
+   "bbox": [
+    0.8185,
+    0.2895,
+    0.8285,
+    0.3121
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "DIC-203",
+   "bbox": [
+    0.8946,
+    0.2095,
+    0.9054,
+    0.2321
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "PI-401",
+   "bbox": [
+    0.6657,
+    0.4596,
+    0.6744,
+    0.4821
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "AI-402",
+   "bbox": [
+    0.7598,
+    0.6596,
+    0.7692,
+    0.6821
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "TI-501",
+   "bbox": [
+    0.06,
+    0.2216,
+    0.0685,
+    0.2441
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "LT-302",
+   "bbox": [
+    0.2953,
+    0.3197,
+    0.3046,
+    0.3421
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "LIC-302",
+   "bbox": [
+    0.3392,
+    0.3195,
+    0.3492,
+    0.3421
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "FT-302",
+   "bbox": [
+    0.0894,
+    0.4696,
+    0.0987,
+    0.4921
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "FI-302",
+   "bbox": [
+    0.0894,
+    0.3896,
+    0.0987,
+    0.4121
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "AI-302",
+   "bbox": [
+    0.0365,
+    0.4196,
+    0.0458,
+    0.4421
+   ],
+   "conf": 1.0,
+   "joined": true
+  },
+  {
+   "text": "TI-302",
+   "bbox": [
+    0.12,
+    0.3596,
+    0.1293,
+    0.3821
+   ],
+   "conf": 1.0,
+   "joined": true
+  }
+ ]
+}

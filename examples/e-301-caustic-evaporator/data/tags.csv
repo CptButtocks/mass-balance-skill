@@ -1,0 +1,103 @@
+tag,description,units,range_lo,range_hi,instrument_class,role,loop,dcs_node,transport_lag_s,compression_deadband_pct,sensor_lag_s,update_period_s,unit
+AI-201,Feed NaOH concentration analyzer,wt%,20.0,45.0,analyzer,IND,,NODE-A,300.0,0.6,90.0,300.0,E-301
+AI-203,Product NaOH concentration analyzer,wt%,30.0,70.0,analyzer,IND,,NODE-B,360.0,0.6,90.0,300.0,E-301
+AI-302,Process condensate conductivity,uS/cm,0.0,100.0,electrochemical,IND,,NODE-C,60.0,0.5,30.0,10.0,E-301
+AI-402,Heater steam condensate pH,pH,0.0,14.0,electrochemical,IND,,NODE-B,120.0,0.5,30.0,10.0,E-301
+AIR-PIC-202.MODE,Instrument air pressure mode,-,0.0,2.0,status,MODE,AIR-PIC-202,NODE-F,0.0,0.0,0.0,10.0,IA-SKID
+AIR-PIC-202.OP,Instrument air pressure output,%,0.0,100.0,valve,OP,AIR-PIC-202,NODE-F,0.0,0.2,3.0,10.0,IA-SKID
+AIR-PIC-202.PV,Instrument air pressure,barg,0.0,20.0,pressure,PV,AIR-PIC-202,NODE-F,0.0,0.4,1.5,10.0,IA-SKID
+AIR-PIC-202.SP,Instrument air pressure setpoint,barg,0.0,20.0,status,SP,AIR-PIC-202,NODE-F,0.0,0.0,0.0,10.0,IA-SKID
+AIR-TIC-201.MODE,Instrument air temperature mode,-,0.0,2.0,status,MODE,AIR-TIC-201,NODE-E,0.0,0.0,0.0,10.0,IA-SKID
+AIR-TIC-201.OP,Instrument air temperature output,%,0.0,100.0,valve,OP,AIR-TIC-201,NODE-E,0.0,0.2,3.0,10.0,IA-SKID
+AIR-TIC-201.PV,Instrument air temperature,degC,0.0,150.0,temperature,PV,AIR-TIC-201,NODE-E,0.0,0.15,45.0,10.0,IA-SKID
+AIR-TIC-201.SP,Instrument air temperature setpoint,degC,0.0,150.0,status,SP,AIR-TIC-201,NODE-E,0.0,0.0,0.0,10.0,IA-SKID
+CALC-ECON,"Steam economy, condensate per kg of steam",kg/kg,0.0,2.0,calculated,CALC,,NODE-B,0.0,0.4,0.0,10.0,E-301
+CALC-VBAL,Liquid balance by volume: feed minus product minus condensate,m3/h,-5.0,5.0,calculated,CALC,,NODE-B,0.0,0.4,0.0,10.0,E-301
+CW-FIC-201.MODE,Cooling water skid flow mode,-,0.0,2.0,status,MODE,CW-FIC-201,NODE-D,0.0,0.0,0.0,10.0,CW-SKID
+CW-FIC-201.OP,Cooling water skid flow output,%,0.0,100.0,valve,OP,CW-FIC-201,NODE-D,0.0,0.2,3.0,10.0,CW-SKID
+CW-FIC-201.PV,Cooling water skid flow,m3/h,0.0,200.0,flow,PV,CW-FIC-201,NODE-D,0.0,0.4,2.0,10.0,CW-SKID
+CW-FIC-201.SP,Cooling water skid flow setpoint,m3/h,0.0,200.0,status,SP,CW-FIC-201,NODE-D,0.0,0.0,0.0,10.0,CW-SKID
+CW-FIC-205.MODE,Cooling water skid flow mode,-,0.0,2.0,status,MODE,CW-FIC-205,NODE-E,0.0,0.0,0.0,10.0,CW-SKID
+CW-FIC-205.OP,Cooling water skid flow output,%,0.0,100.0,valve,OP,CW-FIC-205,NODE-E,0.0,0.2,3.0,10.0,CW-SKID
+CW-FIC-205.PV,Cooling water skid flow,m3/h,0.0,200.0,flow,PV,CW-FIC-205,NODE-E,0.0,0.4,2.0,10.0,CW-SKID
+CW-FIC-205.SP,Cooling water skid flow setpoint,m3/h,0.0,200.0,status,SP,CW-FIC-205,NODE-E,0.0,0.0,0.0,10.0,CW-SKID
+CW-LIC-204.MODE,Cooling water skid level mode,-,0.0,2.0,status,MODE,CW-LIC-204,NODE-D,0.0,0.0,0.0,10.0,CW-SKID
+CW-LIC-204.OP,Cooling water skid level output,%,0.0,100.0,valve,OP,CW-LIC-204,NODE-D,0.0,0.2,3.0,10.0,CW-SKID
+CW-LIC-204.PV,Cooling water skid level,m,0.0,5.0,level,PV,CW-LIC-204,NODE-D,0.0,0.3,8.0,10.0,CW-SKID
+CW-LIC-204.SP,Cooling water skid level setpoint,m,0.0,5.0,status,SP,CW-LIC-204,NODE-D,0.0,0.0,0.0,10.0,CW-SKID
+CW-PIC-203.MODE,Cooling water skid pressure mode,-,0.0,2.0,status,MODE,CW-PIC-203,NODE-F,0.0,0.0,0.0,10.0,CW-SKID
+CW-PIC-203.OP,Cooling water skid pressure output,%,0.0,100.0,valve,OP,CW-PIC-203,NODE-F,0.0,0.2,3.0,10.0,CW-SKID
+CW-PIC-203.PV,Cooling water skid pressure,barg,0.0,20.0,pressure,PV,CW-PIC-203,NODE-F,0.0,0.4,1.5,10.0,CW-SKID
+CW-PIC-203.SP,Cooling water skid pressure setpoint,barg,0.0,20.0,status,SP,CW-PIC-203,NODE-F,0.0,0.0,0.0,10.0,CW-SKID
+CW-TIC-202.MODE,Cooling water skid temperature mode,-,0.0,2.0,status,MODE,CW-TIC-202,NODE-E,0.0,0.0,0.0,10.0,CW-SKID
+CW-TIC-202.OP,Cooling water skid temperature output,%,0.0,100.0,valve,OP,CW-TIC-202,NODE-E,0.0,0.2,3.0,10.0,CW-SKID
+CW-TIC-202.PV,Cooling water skid temperature,degC,0.0,150.0,temperature,PV,CW-TIC-202,NODE-E,0.0,0.15,45.0,10.0,CW-SKID
+CW-TIC-202.SP,Cooling water skid temperature setpoint,degC,0.0,150.0,status,SP,CW-TIC-202,NODE-E,0.0,0.0,0.0,10.0,CW-SKID
+DI-201,Feed density (inline densitometer),kg/m3,1200.0,1500.0,density,IND,,NODE-A,0.0,0.08,5.0,10.0,E-301
+DIC-203.MODE,Product density (Coriolis FT-203) controller mode,-,0.0,2.0,status,MODE,DIC-203,NODE-B,0.0,0.0,0.0,10.0,E-301
+DIC-203.OP,Product density controller output,%,0.0,100.0,valve,OP,DIC-203,NODE-B,0.0,0.2,3.0,10.0,E-301
+DIC-203.PV,Product density (Coriolis FT-203),kg/m3,1300.0,1700.0,density,PV,DIC-203,NODE-B,0.0,0.08,5.0,10.0,E-301
+DIC-203.SP,Product density setpoint,kg/m3,1300.0,1700.0,status,SP,DIC-203,NODE-B,0.0,0.0,0.0,10.0,E-301
+FI-203,Product mass flow (Coriolis FT-203),kg/h,0.0,20000.0,flow,IND,,NODE-B,30.0,0.4,2.0,10.0,E-301
+FI-302,Process condensate flow (magnetic flowmeter),m3/h,0.0,10.0,flow,IND,,NODE-C,0.0,0.4,2.0,10.0,E-301
+FIC-201.MODE,Feed flow to E-301 (magnetic flowmeter) controller mode,-,0.0,2.0,status,MODE,FIC-201,NODE-A,0.0,0.0,0.0,10.0,E-301
+FIC-201.OP,Feed valve demand,%,0.0,100.0,valve,OP,FIC-201,NODE-A,0.0,0.2,3.0,10.0,E-301
+FIC-201.PV,Feed flow to E-301 (magnetic flowmeter),m3/h,0.0,20.0,flow,PV,FIC-201,NODE-A,0.0,0.4,2.0,10.0,E-301
+FIC-201.SP,Feed flow setpoint,m3/h,0.0,20.0,status,SP,FIC-201,NODE-A,0.0,0.0,0.0,10.0,E-301
+FIC-401.MODE,Steam flow to heater (vortex meter) controller mode,-,0.0,2.0,status,MODE,FIC-401,NODE-B,0.0,0.0,0.0,10.0,E-301
+FIC-401.OP,Steam valve demand,%,0.0,100.0,valve,OP,FIC-401,NODE-B,0.0,0.2,3.0,10.0,E-301
+FIC-401.PV,Steam flow to heater (vortex meter),kg/h,0.0,10000.0,flow,PV,FIC-401,NODE-B,0.0,0.4,2.0,10.0,E-301
+FIC-401.SP,Steam flow setpoint,kg/h,0.0,10000.0,status,SP,FIC-401,NODE-B,0.0,0.2,0.0,10.0,E-301
+FV-201.POS,Feed valve position feedback,%,0.0,100.0,valve,IND,,NODE-A,0.0,0.2,3.0,10.0,E-301
+FV-401.POS,Steam valve position feedback,%,0.0,100.0,valve,IND,,NODE-B,0.0,0.2,3.0,10.0,E-301
+LIC-201.MODE,Evaporator body level (radar) controller mode,-,0.0,2.0,status,MODE,LIC-201,NODE-B,0.0,0.0,0.0,10.0,E-301
+LIC-201.OP,Product valve demand,%,0.0,100.0,valve,OP,LIC-201,NODE-B,0.0,0.2,3.0,10.0,E-301
+LIC-201.PV,Evaporator body level (radar),m,0.0,3.0,level,PV,LIC-201,NODE-B,0.0,0.3,8.0,10.0,E-301
+LIC-201.SP,Body level setpoint,m,0.0,3.0,status,SP,LIC-201,NODE-B,0.0,0.0,0.0,10.0,E-301
+LIC-302.MODE,Condensate receiver D-302 level controller mode,-,0.0,2.0,status,MODE,LIC-302,NODE-C,0.0,0.0,0.0,10.0,E-301
+LIC-302.OP,Condensate valve demand,%,0.0,100.0,valve,OP,LIC-302,NODE-C,0.0,0.2,3.0,10.0,E-301
+LIC-302.PV,Condensate receiver D-302 level,m,0.0,1.6,level,PV,LIC-302,NODE-C,0.0,0.3,8.0,10.0,E-301
+LIC-302.SP,Receiver level setpoint,m,0.0,1.6,status,SP,LIC-302,NODE-C,0.0,0.0,0.0,10.0,E-301
+LV-203.POS,Product valve position feedback,%,0.0,100.0,valve,IND,,NODE-B,0.0,0.2,3.0,10.0,E-301
+LV-302.POS,Condensate valve position feedback,%,0.0,100.0,valve,IND,,NODE-C,0.0,0.2,3.0,10.0,E-301
+N2-FIC-204.MODE,Nitrogen header flow mode,-,0.0,2.0,status,MODE,N2-FIC-204,NODE-F,0.0,0.0,0.0,10.0,N2-HDR
+N2-FIC-204.OP,Nitrogen header flow output,%,0.0,100.0,valve,OP,N2-FIC-204,NODE-F,0.0,0.2,3.0,10.0,N2-HDR
+N2-FIC-204.PV,Nitrogen header flow,m3/h,0.0,200.0,flow,PV,N2-FIC-204,NODE-F,0.0,0.4,2.0,10.0,N2-HDR
+N2-FIC-204.SP,Nitrogen header flow setpoint,m3/h,0.0,200.0,status,SP,N2-FIC-204,NODE-F,0.0,0.0,0.0,10.0,N2-HDR
+N2-LIC-203.MODE,Nitrogen header level mode,-,0.0,2.0,status,MODE,N2-LIC-203,NODE-E,0.0,0.0,0.0,10.0,N2-HDR
+N2-LIC-203.OP,Nitrogen header level output,%,0.0,100.0,valve,OP,N2-LIC-203,NODE-E,0.0,0.2,3.0,10.0,N2-HDR
+N2-LIC-203.PV,Nitrogen header level,m,0.0,5.0,level,PV,N2-LIC-203,NODE-E,0.0,0.3,8.0,10.0,N2-HDR
+N2-LIC-203.SP,Nitrogen header level setpoint,m,0.0,5.0,status,SP,N2-LIC-203,NODE-E,0.0,0.0,0.0,10.0,N2-HDR
+N2-PIC-202.MODE,Nitrogen header pressure mode,-,0.0,2.0,status,MODE,N2-PIC-202,NODE-D,0.0,0.0,0.0,10.0,N2-HDR
+N2-PIC-202.OP,Nitrogen header pressure output,%,0.0,100.0,valve,OP,N2-PIC-202,NODE-D,0.0,0.2,3.0,10.0,N2-HDR
+N2-PIC-202.PV,Nitrogen header pressure,barg,0.0,20.0,pressure,PV,N2-PIC-202,NODE-D,0.0,0.4,1.5,10.0,N2-HDR
+N2-PIC-202.SP,Nitrogen header pressure setpoint,barg,0.0,20.0,status,SP,N2-PIC-202,NODE-D,0.0,0.0,0.0,10.0,N2-HDR
+N2-TIC-201.MODE,Nitrogen header temperature mode,-,0.0,2.0,status,MODE,N2-TIC-201,NODE-F,0.0,0.0,0.0,10.0,N2-HDR
+N2-TIC-201.OP,Nitrogen header temperature output,%,0.0,100.0,valve,OP,N2-TIC-201,NODE-F,0.0,0.2,3.0,10.0,N2-HDR
+N2-TIC-201.PV,Nitrogen header temperature,degC,0.0,150.0,temperature,PV,N2-TIC-201,NODE-F,0.0,0.15,45.0,10.0,N2-HDR
+N2-TIC-201.SP,Nitrogen header temperature setpoint,degC,0.0,150.0,status,SP,N2-TIC-201,NODE-F,0.0,0.0,0.0,10.0,N2-HDR
+PI-202,Evaporator body pressure,kPa abs,0.0,20.0,pressure,IND,,NODE-B,0.0,0.4,1.5,10.0,E-301
+PI-401,Heater steam chest pressure,bar abs,0.0,6.0,pressure,IND,,NODE-B,0.0,0.4,1.5,10.0,E-301
+PI-402,Steam header pressure,bar abs,0.0,12.0,pressure,IND,,NODE-B,0.0,0.4,1.5,10.0,E-301
+SD-FIC-204.MODE,Surge drum flow mode,-,0.0,2.0,status,MODE,SD-FIC-204,NODE-D,0.0,0.0,0.0,10.0,SD-101
+SD-FIC-204.OP,Surge drum flow output,%,0.0,100.0,valve,OP,SD-FIC-204,NODE-D,0.0,0.2,3.0,10.0,SD-101
+SD-FIC-204.PV,Surge drum flow,m3/h,0.0,200.0,flow,PV,SD-FIC-204,NODE-D,0.0,0.4,2.0,10.0,SD-101
+SD-FIC-204.SP,Surge drum flow setpoint,m3/h,0.0,200.0,status,SP,SD-FIC-204,NODE-D,0.0,0.0,0.0,10.0,SD-101
+SD-LIC-203.MODE,Surge drum level mode,-,0.0,2.0,status,MODE,SD-LIC-203,NODE-F,0.0,0.0,0.0,10.0,SD-101
+SD-LIC-203.OP,Surge drum level output,%,0.0,100.0,valve,OP,SD-LIC-203,NODE-F,0.0,0.2,3.0,10.0,SD-101
+SD-LIC-203.PV,Surge drum level,m,0.0,5.0,level,PV,SD-LIC-203,NODE-F,0.0,0.3,8.0,10.0,SD-101
+SD-LIC-203.SP,Surge drum level setpoint,m,0.0,5.0,status,SP,SD-LIC-203,NODE-F,0.0,0.0,0.0,10.0,SD-101
+SD-PIC-202.MODE,Surge drum pressure mode,-,0.0,2.0,status,MODE,SD-PIC-202,NODE-E,0.0,0.0,0.0,10.0,SD-101
+SD-PIC-202.OP,Surge drum pressure output,%,0.0,100.0,valve,OP,SD-PIC-202,NODE-E,0.0,0.2,3.0,10.0,SD-101
+SD-PIC-202.PV,Surge drum pressure,barg,0.0,20.0,pressure,PV,SD-PIC-202,NODE-E,0.0,0.4,1.5,10.0,SD-101
+SD-PIC-202.SP,Surge drum pressure setpoint,barg,0.0,20.0,status,SP,SD-PIC-202,NODE-E,0.0,0.0,0.0,10.0,SD-101
+SD-TIC-201.MODE,Surge drum temperature mode,-,0.0,2.0,status,MODE,SD-TIC-201,NODE-D,0.0,0.0,0.0,10.0,SD-101
+SD-TIC-201.OP,Surge drum temperature output,%,0.0,100.0,valve,OP,SD-TIC-201,NODE-D,0.0,0.2,3.0,10.0,SD-101
+SD-TIC-201.PV,Surge drum temperature,degC,0.0,150.0,temperature,PV,SD-TIC-201,NODE-D,0.0,0.15,45.0,10.0,SD-101
+SD-TIC-201.SP,Surge drum temperature setpoint,degC,0.0,150.0,status,SP,SD-TIC-201,NODE-D,0.0,0.0,0.0,10.0,SD-101
+TI-201,Feed temperature,degC,0.0,120.0,temperature,IND,,NODE-A,0.0,0.15,45.0,10.0,E-301
+TI-202,Evaporator body liquor temperature,degC,0.0,150.0,temperature,IND,,NODE-B,0.0,0.15,45.0,10.0,E-301
+TI-203,Product line temperature at FT-203,degC,0.0,150.0,temperature,IND,,NODE-B,30.0,0.15,45.0,10.0,E-301
+TI-302,Process condensate temperature,degC,0.0,100.0,temperature,IND,,NODE-C,0.0,0.15,45.0,10.0,E-301
+TI-501,Cooling water supply temperature to E-302,degC,0.0,50.0,temperature,IND,,NODE-C,0.0,0.15,45.0,10.0,E-301
+TI-901,Ambient temperature,degC,-30.0,50.0,temperature,IND,,NODE-C,0.0,0.15,45.0,10.0,E-301

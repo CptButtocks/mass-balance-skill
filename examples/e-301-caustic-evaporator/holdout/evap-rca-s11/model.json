@@ -1,0 +1,429 @@
+{
+ "plant": "E-301 Caustic Soda Evaporator",
+ "data": {
+  "history": "<HistorianSim>/output/evap-rca-standard-s11-blind/historian_10s.parquet",
+  "tags": "<HistorianSim>/output/evap-rca-standard-s11-blind/tags.csv",
+  "kg": "kg-work/kg",
+  "grid": "1min"
+ },
+ "components": [
+  "NaOH"
+ ],
+ "streams": [
+  {
+   "id": "S01",
+   "name": "E-301 -> E-302",
+   "from": "E-301",
+   "to": "E-302",
+   "service": "water vapour",
+   "utility": false,
+   "include": true,
+   "kg_items": [],
+   "machines": [],
+   "flow": null,
+   "estimate": "internal",
+   "valves": []
+  },
+  {
+   "id": "S02",
+   "name": "E-301 -> E-301H",
+   "from": "E-301",
+   "to": "E-301H",
+   "service": "circulating liquor",
+   "utility": false,
+   "include": true,
+   "kg_items": [],
+   "machines": [
+    "P-301"
+   ],
+   "flow": null,
+   "estimate": "internal",
+   "valves": []
+  },
+  {
+   "id": "S03",
+   "name": "E-301 -> 50 % caustic to storage",
+   "from": "E-301",
+   "to": "BOUNDARY:50 CAUSTIC TO STORAGE",
+   "service": "50 % caustic",
+   "utility": false,
+   "include": true,
+   "kg_items": [
+    "LV-203",
+    "FT-203"
+   ],
+   "machines": [
+    "P-302"
+   ],
+   "flow": {
+    "tag": "FI-203",
+    "units": "kg/h",
+    "basis": "mass",
+    "meter": "coriolis",
+    "accuracy_pct": 0.15
+   },
+   "temperature": {
+    "tag": "TI-203",
+    "units": "degC"
+   },
+   "density_reading": {
+    "tag": "DIC-203.PV",
+    "units": "kg/m3"
+   },
+   "composition": {
+    "NaOH": {
+     "tag": "AI-203",
+     "units": "wt%",
+     "accuracy_abs": 0.3
+    }
+   },
+   "valves": [
+    {
+     "tag": "LV-203",
+     "position_tag": "LV-203.POS"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "name": "E-301H -> E-301",
+   "from": "E-301H",
+   "to": "E-301",
+   "service": "circulating liquor",
+   "utility": false,
+   "include": true,
+   "kg_items": [],
+   "machines": [],
+   "flow": null,
+   "estimate": "internal",
+   "valves": []
+  },
+  {
+   "id": "S05",
+   "name": "E-301H -> steam condensate to boiler house",
+   "from": "E-301H",
+   "to": "BOUNDARY:STEAM CONDENSATE TO BOILER HOUSE",
+   "service": "steam condensate",
+   "utility": true,
+   "include": false,
+   "kg_items": [
+    "P01.ST1"
+   ],
+   "machines": [],
+   "flow": null,
+   "valves": [],
+   "exclude_reason": "utility (confirm)"
+  },
+  {
+   "id": "S06",
+   "name": "E-302 -> to vacuum package (non-condensables)",
+   "from": "E-302",
+   "to": "BOUNDARY:TO VACUUM PACKAGE NON-CONDENSABLES",
+   "service": "non-condensables",
+   "utility": false,
+   "include": true,
+   "kg_items": [],
+   "machines": [],
+   "flow": null,
+   "estimate": {
+    "value_kgh": 19.0,
+    "sigma_kgh": 15.0,
+    "source": "PROCESS_DESCRIPTION 3: about 19 kg/h, roughly 0.4 % of vapour"
+   },
+   "valves": [],
+   "composition": {
+    "NaOH": {
+     "value": 0.0
+    }
+   }
+  },
+  {
+   "id": "S07",
+   "name": "E-302 -> CW return",
+   "from": "E-302",
+   "to": "BOUNDARY:CW RETURN",
+   "service": "cooling water return",
+   "utility": true,
+   "include": false,
+   "kg_items": [],
+   "machines": [],
+   "flow": null,
+   "valves": [],
+   "exclude_reason": "utility (confirm)"
+  },
+  {
+   "id": "S08",
+   "name": "E-302 -> D-302",
+   "from": "E-302",
+   "to": "D-302",
+   "service": "process condensate",
+   "utility": false,
+   "include": true,
+   "kg_items": [],
+   "machines": [],
+   "flow": null,
+   "estimate": "internal",
+   "valves": []
+  },
+  {
+   "id": "S09",
+   "name": "D-302 -> process condensate to cell room",
+   "from": "D-302",
+   "to": "BOUNDARY:PROCESS CONDENSATE TO CELL ROOM",
+   "service": "process condensate",
+   "utility": false,
+   "include": true,
+   "kg_items": [
+    "LV-302",
+    "FT-302"
+   ],
+   "machines": [
+    "P-303"
+   ],
+   "flow": {
+    "tag": "FI-302",
+    "units": "m3/h",
+    "basis": "volume",
+    "meter": "magnetic",
+    "accuracy_pct": 0.5
+   },
+   "temperature": {
+    "tag": "TI-302",
+    "units": "degC"
+   },
+   "density": {
+    "correlation": "linear_wT",
+    "params": {
+     "a": 1000.0,
+     "b": 1100.0,
+     "c": 0.00045,
+     "Tref": 20.0
+    },
+    "w": {
+     "value": 0.0
+    },
+    "T": {
+     "tag": "TI-302",
+     "units": "degC"
+    },
+    "accuracy_abs": 1.0
+   },
+   "valves": [
+    {
+     "tag": "LV-302",
+     "position_tag": "LV-302.POS"
+    }
+   ],
+   "composition": {
+    "NaOH": {
+     "value": 0.0,
+     "note": "trace entrainment only, a few ppm"
+    }
+   }
+  },
+  {
+   "id": "S10",
+   "name": "cell liquor 32 % NaOH from P-201 -> E-301",
+   "from": "BOUNDARY:CELL LIQUOR 32 NAOH FROM P-201",
+   "to": "E-301",
+   "service": "cell liquor 32 % NaOH",
+   "utility": false,
+   "include": true,
+   "kg_items": [
+    "FV-201",
+    "FT-201"
+   ],
+   "machines": [],
+   "flow": {
+    "tag": "FIC-201.PV",
+    "units": "m3/h",
+    "basis": "volume",
+    "meter": "magnetic",
+    "accuracy_pct": 0.5
+   },
+   "temperature": {
+    "tag": "TI-201",
+    "units": "degC"
+   },
+   "density": {
+    "tag": "DI-201",
+    "units": "kg/m3",
+    "accuracy_abs": 1.0
+   },
+   "composition": {
+    "NaOH": {
+     "tag": "AI-201",
+     "units": "wt%",
+     "accuracy_abs": 0.3
+    }
+   },
+   "density_check": {
+    "correlation": "linear_wT",
+    "params": {
+     "a": 1000.0,
+     "b": 1100.0,
+     "c": 0.00045,
+     "Tref": 20.0
+    },
+    "w": {
+     "tag": "AI-201",
+     "units": "wt%"
+    },
+    "T": {
+     "tag": "TI-201",
+     "units": "degC"
+    },
+    "accuracy_abs": 13.0,
+    "source": "PROCESS_DESCRIPTION 4.1: agrees with published tables to about 1 %"
+   },
+   "valves": [
+    {
+     "tag": "FV-201",
+     "position_tag": "FV-201.POS"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "name": "CW supply -> E-302",
+   "from": "BOUNDARY:CW SUPPLY",
+   "to": "E-302",
+   "service": "cooling water supply",
+   "utility": true,
+   "include": false,
+   "kg_items": [],
+   "machines": [],
+   "flow": null,
+   "temperature": {
+    "tag": "TI-501",
+    "units": "degC"
+   },
+   "valves": [],
+   "exclude_reason": "utility (confirm)"
+  },
+  {
+   "id": "S12",
+   "name": "steam header -> E-301H",
+   "from": "BOUNDARY:STEAM HEADER",
+   "to": "E-301H",
+   "service": "steam",
+   "utility": true,
+   "include": false,
+   "kg_items": [
+    "FT-401",
+    "FV-401"
+   ],
+   "machines": [],
+   "flow": {
+    "tag": "FIC-401.PV",
+    "units": "kg/h",
+    "basis": "mass",
+    "meter": "vortex",
+    "accuracy_pct": 1.0
+   },
+   "valves": [
+    {
+     "tag": "FV-401",
+     "position_tag": "FV-401.POS"
+    }
+   ],
+   "exclude_reason": "utility (confirm)"
+  }
+ ],
+ "inventories": [
+  {
+   "equipment": "E-301",
+   "level": {
+    "tag": "LIC-201.PV",
+    "units": "m",
+    "accuracy_abs": 0.005
+   },
+   "geometry": {
+    "type": "vertical_cylinder",
+    "diameter_m": 2.0,
+    "fixed_volume_m3": 2.0
+   },
+   "density": {
+    "correlation": "linear_wT",
+    "params": {
+     "a": 1000.0,
+     "b": 1100.0,
+     "c": 0.00045,
+     "Tref": 20.0
+    },
+    "w": {
+     "tag": "AI-203",
+     "units": "wt%"
+    },
+    "T": {
+     "tag": "TI-202",
+     "units": "degC"
+    },
+    "accuracy_abs": 13.0
+   },
+   "composition": {
+    "same_as_stream": "S03"
+   }
+  },
+  {
+   "equipment": "D-302",
+   "level": {
+    "tag": "LIC-302.PV",
+    "units": "m",
+    "accuracy_abs": 0.01
+   },
+   "geometry": {
+    "type": "vertical_cylinder",
+    "diameter_m": 1.2,
+    "fixed_volume_m3": 0.0
+   },
+   "density": {
+    "correlation": "linear_wT",
+    "params": {
+     "a": 1000.0,
+     "b": 1100.0,
+     "c": 0.00045,
+     "Tref": 20.0
+    },
+    "w": {
+     "value": 0.0
+    },
+    "T": {
+     "tag": "TI-302",
+     "units": "degC"
+    },
+    "accuracy_abs": 1.0
+   },
+   "composition": {
+    "NaOH": {
+     "value": 0.0
+    }
+   }
+  }
+ ],
+ "envelopes": [
+  {
+   "id": "overall",
+   "equipment": [
+    "D-302",
+    "E-301",
+    "E-301H",
+    "E-302"
+   ],
+   "watch_tags": [
+    "AI-402"
+   ],
+   "note": "every process item on the drawing; confirm"
+  }
+ ],
+ "windows": {
+  "balance": "1h",
+  "detect": "24h"
+ },
+ "baseline": {
+  "start": "2024-03-01 06:00:00+00:00",
+  "end": "2024-03-15 06:00:00+00:00",
+  "source": "PROCESS_DESCRIPTION: the first 14 days are normal, steady operation"
+ },
+ "notes": []
+}
