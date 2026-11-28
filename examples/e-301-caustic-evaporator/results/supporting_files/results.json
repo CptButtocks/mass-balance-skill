@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "tool": "mass-balance",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "plant": "E-301 Caustic Soda Evaporator",
   "inputs": {
     "history": "data/historian_10s.parquet",
@@ -459,6 +459,24 @@
     "balances_within_stated_accuracy": 3,
     "drift_significant": true
   },
+  "takeaways": [
+    "**In normal operation the plant balances:** total mass closes within 0.11 % and NaOH closes within 0.25 % of inflow, inside what the meter accuracies allow. Added up as volumes, the same meters miss by 3.5 %: that comes from the volume basis, not from a loss.",
+    "**Real loss of material:** about 127 kg/h (1.0 % of inflow) of liquid from E-301, Apr 10–15. No instrument saw where it went: a drain, vent, seal, sample point or spill.",
+    "**Real loss of material:** about 202 kg/h (1.5 % of inflow) of liquid from E-301, May 20–28. AI-402 (Heater steam condensate pH) moved sharply at the same time, so the material was probably getting into that utility stream.",
+    "**Instrument error:** flowmeter FI-203 on E-301 -> 50 % caustic to storage read 203 kg/h low (2.4 % of its reading), Mar 23–31.",
+    "**Instrument error:** density meter DI-201 on cell liquor 32 % NaOH from P-201 -> E-301 read 3.5 kg/m3 high (0.3 % of its reading), Apr 26 – May 2.",
+    "**Instrument error:** analyzer AI-203 on E-301 -> 50 % caustic to storage read 0.28 wt% high, May 12–18.",
+    "**Slow drift:** AI-203 (NaOH in E-301 -> 50 % caustic to storage) reading high by 2.55 wt% by the end of 89 days, growing steadily. Normal between calibrations, but worth checking first at the next calibration round.",
+    "**Data:** FI-203 did not change for 6 h or more (1 time): check the transmitter is not freezing."
+  ],
+  "actions": [
+    "Look for a leak from E-301 into the utility stream where AI-402 (Heater steam condensate pH) moved: trend it and take a sample of that stream. *(loss, May 20–28)*",
+    "Walk down E-301 for passing drains, vents, sample points, seals and relief valves. *(loss, Apr 10–15)*",
+    "Recalibrate AI-203: it is drifting high and also had a step error (May 12–18).",
+    "Confirm FI-203 was checked or recalibrated after its error (Mar 23–31). If not, check it against a reference.",
+    "Confirm DI-201 was checked or recalibrated after its error (Apr 26 – May 2). If not, check it against a reference."
+  ],
+  "engineer_notes": [],
   "findings": [
     {
       "id": "mass-balance-1",
@@ -535,8 +553,8 @@
         "Trend FI-203 against its valve position (LV-203.POS) over the incident."
       ],
       "plots": [
-        "chart_closure.png",
-        "chart_detection.png"
+        "supporting_files/chart_closure.png",
+        "supporting_files/chart_detection.png"
       ]
     },
     {
@@ -612,8 +630,8 @@
         "Check the utility-side measurements (AI-402) for process material, and take a sample of the utility return."
       ],
       "plots": [
-        "chart_closure.png",
-        "chart_detection.png"
+        "supporting_files/chart_closure.png",
+        "supporting_files/chart_detection.png"
       ]
     },
     {
@@ -684,8 +702,8 @@
         "Compare DI-201 (cell liquor 32 % NaOH from P-201 -> E-301) with a lab density on a sample taken at the same time."
       ],
       "plots": [
-        "chart_closure.png",
-        "chart_detection.png"
+        "supporting_files/chart_closure.png",
+        "supporting_files/chart_detection.png"
       ]
     },
     {
@@ -756,8 +774,8 @@
         "Take a lab sample at AI-203 (NaOH in E-301 -> 50 % caustic to storage) and compare it with the analyzer reading."
       ],
       "plots": [
-        "chart_closure.png",
-        "chart_detection.png"
+        "supporting_files/chart_closure.png",
+        "supporting_files/chart_detection.png"
       ]
     },
     {
@@ -832,8 +850,8 @@
         "Check the utility-side measurements (AI-402) for process material, and take a sample of the utility return."
       ],
       "plots": [
-        "chart_closure.png",
-        "chart_detection.png"
+        "supporting_files/chart_closure.png",
+        "supporting_files/chart_detection.png"
       ]
     },
     {
@@ -910,7 +928,7 @@
         "Take a lab sample at AI-203 (NaOH in E-301 -> 50 % caustic to storage) and compare it with the analyzer reading."
       ],
       "plots": [
-        "chart_closure.png"
+        "supporting_files/chart_closure.png"
       ]
     }
   ],
@@ -1209,6 +1227,22 @@
         }
       ],
       "persisting": false,
+      "ongoing_at_end_of_data": false,
+      "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
+      "variable": "S03.flow",
+      "stream": "E-301 -> 50 % caustic to storage",
+      "envelope": "overall",
+      "equipment": [
+        "D-302",
+        "E-301",
+        "E-301H",
+        "E-302"
+      ],
+      "size_pct": 2.400206259974606,
+      "size_pct_of": "reading",
+      "utility_tags_moved": [],
+      "utility_tag_descriptions": {},
+      "alternative_tags": [],
       "tags": [
         "FI-203",
         "LV-203.POS"
@@ -1275,6 +1309,22 @@
         }
       ],
       "persisting": false,
+      "ongoing_at_end_of_data": false,
+      "hypothesis": "unmetered loss of liquid from E-301",
+      "variable": null,
+      "stream": null,
+      "envelope": "overall",
+      "equipment": [
+        "D-302",
+        "E-301",
+        "E-301H",
+        "E-302"
+      ],
+      "size_pct": 0.9616044301962295,
+      "size_pct_of": "inflow",
+      "utility_tags_moved": [],
+      "utility_tag_descriptions": {},
+      "alternative_tags": [],
       "tags": [],
       "evidence": [
         "FI-203 changed by -133 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -0.77 and implies -120. Meter and valve agree: FI-203 reads the real flow.",
@@ -1337,6 +1387,22 @@
         }
       ],
       "persisting": false,
+      "ongoing_at_end_of_data": false,
+      "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: density (kg/m3)",
+      "variable": "S10.rho",
+      "stream": "cell liquor 32 % NaOH from P-201 -> E-301",
+      "envelope": "overall",
+      "equipment": [
+        "D-302",
+        "E-301",
+        "E-301H",
+        "E-302"
+      ],
+      "size_pct": 0.2676320330438517,
+      "size_pct_of": "reading",
+      "utility_tags_moved": [],
+      "utility_tag_descriptions": {},
+      "alternative_tags": [],
       "tags": [
         "DI-201"
       ],
@@ -1396,6 +1462,22 @@
         }
       ],
       "persisting": false,
+      "ongoing_at_end_of_data": false,
+      "hypothesis": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
+      "variable": "S03.w.NaOH",
+      "stream": "E-301 -> 50 % caustic to storage",
+      "envelope": "overall",
+      "equipment": [
+        "D-302",
+        "E-301",
+        "E-301H",
+        "E-302"
+      ],
+      "size_pct": null,
+      "size_pct_of": null,
+      "utility_tags_moved": [],
+      "utility_tag_descriptions": {},
+      "alternative_tags": [],
       "tags": [
         "AI-203"
       ],
@@ -1457,6 +1539,26 @@
         }
       ],
       "persisting": false,
+      "ongoing_at_end_of_data": false,
+      "hypothesis": "unmetered loss of liquid from E-301",
+      "variable": null,
+      "stream": null,
+      "envelope": "overall",
+      "equipment": [
+        "D-302",
+        "E-301",
+        "E-301H",
+        "E-302"
+      ],
+      "size_pct": 1.5251197442696633,
+      "size_pct_of": "inflow",
+      "utility_tags_moved": [
+        "AI-402"
+      ],
+      "utility_tag_descriptions": {
+        "AI-402": "Heater steam condensate pH"
+      },
+      "alternative_tags": [],
       "tags": [],
       "evidence": [
         "FI-203 changed by -198 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -1.18 and implies -182. Meter and valve agree: FI-203 reads the real flow.",
@@ -1526,15 +1628,16 @@
   },
   "notes": [],
   "files": [
-    "chart_closure.png",
-    "chart_detection.png",
-    "chart_volume_vs_mass.png",
-    "constraint_residuals_hourly.csv",
-    "detection.csv",
     "mass_balance_report.html",
-    "mass_balance_report.md",
-    "measured_variables_hourly.csv",
-    "results.json",
-    "stream_mass_flows_daily.csv"
+    "supporting_files/README.txt",
+    "supporting_files/chart_closure.png",
+    "supporting_files/chart_detection.png",
+    "supporting_files/chart_volume_vs_mass.png",
+    "supporting_files/constraint_residuals_hourly.csv",
+    "supporting_files/detection.csv",
+    "supporting_files/mass_balance_report.md",
+    "supporting_files/measured_variables_hourly.csv",
+    "supporting_files/results.json",
+    "supporting_files/stream_mass_flows_daily.csv"
   ]
 }

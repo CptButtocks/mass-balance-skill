@@ -50,7 +50,7 @@ The skill loads by itself. Claude installs the Python packages it needs the firs
 - what to assume for an unmetered vent;
 - where each density and meter accuracy came from.
 
-**5. Read the report.** `results/mass_balance_report.html` opens in any browser. It shows how well each balance closes against the meter accuracies, a reconciliation table, and every incident with its timing, size, explanation and the evidence behind it.
+**5. Open the report.** Claude opens `results/mass_balance_report.html` in your browser when it finishes; it is the only file at the top of the `results` folder. The first section is the key takeaways and a numbered list of actions. Incidents, closure, drift and the technical details follow. Everything else (data tables, charts, `results.json`) is in `results/supporting_files/` for anyone who wants the numbers.
 
 ## How it works
 
@@ -93,26 +93,38 @@ A check step refuses to run until nothing is left undecided.
 
 ### 4. The output
 
-Every run writes the same set of files, in the same format, to a `results` folder in your working folder:
+One file to open, everything else tucked away:
 
-| File | What it is |
-|---|---|
-| `mass_balance_report.html` | The report. Self-contained with the charts embedded, so it opens in any browser and can be emailed. `.md` copy alongside |
-| `results.json` | Everything in the report, machine-readable |
-| `chart_closure.png`, `chart_detection.png`, `chart_volume_vs_mass.png` | Balance residuals over time with incidents shaded; the detection statistic against its threshold; volume against mass |
-| CSV tables | Hourly balance residuals and measured values, daily mass flows, hourly detection statistics |
+```
+results/
+├── mass_balance_report.html     open this
+└── supporting_files/            the numbers behind it, for Excel or other tools
+    ├── results.json
+    ├── README.txt               what each file is
+    ├── mass_balance_report.md
+    ├── chart_closure.png, chart_detection.png, chart_volume_vs_mass.png
+    └── residuals, measured values, daily mass flows and detection statistics as CSV
+```
 
-The report always has the same sections, in the same order: balance envelopes, closure in normal operation, reconciled values, incidents, slow drift, charts, data quality and limits.
+The report is self-contained, with the charts embedded, so it opens in any browser and can be emailed. It always has the same sections, in the same order:
 
-**`results.json` has a fixed, validated format** (schema 1.0):
+1. **Key takeaways:** whether the plant balances in normal operation, each real loss and instrument error in plain words with its dates and size, slow drift, and data problems. Anything still happening at the end of the data is flagged.
+2. **Actions:** a numbered list, most urgent first: leaks to look for, instruments to check or recalibrate.
+3. **Incidents:** each one in detail, with the evidence that decided it, the alternatives, the field checks and the charts.
+4. **How well the plant balances in normal operation,** including volume against mass.
+5. **Slow drift between calibrations.**
+6. **Technical details:** what was balanced, the reconciliation table, statistical tests, data quality and limits.
+7. **Files:** what is in `supporting_files/`.
+
+The takeaways and actions are written by the script from the results by fixed rules, so the same data always gives the same summary. Claude copies them word for word into its answer. If its review finds something they miss, it adds a clearly marked engineer's note to the report.
+
+**`results.json` has a fixed, validated format** (schema 1.1):
 - Every key is always present, with `null` or an empty list when there is nothing to report.
 - Times are ISO 8601, numbers are plain JSON, and a run that would break the format fails instead.
-- It records the complete balance model the run used and checksums of the data and model files, so you can tell exactly why two runs differ.
+- It holds the takeaways and actions, the complete balance model the run used, and checksums of the data and model files, so you can tell exactly why two runs differ.
 - Each incident and drift result is also a **finding** with an id (`mass-balance-1`, ...), kind, category, times, severity, tags, a plain-language summary, evidence and field checks. These are the same fields the [process-data-analytics](https://github.com/ScottDuncanAI/process-data-analytics) skill uses, so one reader handles both.
 
-Claude's answer in the chat also follows a fixed layout: a bottom line, what was balanced, a closure table, an incident table citing finding ids, calibration priorities, and what would improve the balance.
-
-The full format is in [`references/output_format.md`](skills/mass-balance/references/output_format.md). An example is in [`examples/e-301-caustic-evaporator/results/`](examples/e-301-caustic-evaporator/results/).
+The full format is in [`references/output_format.md`](skills/mass-balance/references/output_format.md). See the [E-301 example report](examples/e-301-caustic-evaporator/results/supporting_files/mass_balance_report.md) (the Markdown copy, which GitHub displays; download the folder to open the HTML).
 
 ## Tested on a simulated evaporator
 

@@ -148,6 +148,7 @@ def test_report_is_written(tmp_path):
     m = _model(tmp_path, fault=None, days=15)
     res = run(m, tmp_path / "out", base_dir=tmp_path)
     md, html = write_report(res, tmp_path / "out")
+    assert html.parent == tmp_path / "out" and md.parent.name == "supporting_files"
     assert md.exists() and html.exists()
     assert "data:image/png;base64" in html.read_text(encoding="utf-8")
 
@@ -202,26 +203,31 @@ def test_a_long_change_is_capped_and_does_not_hide_the_next():
     assert any(54 <= s <= 57 for s in starts), starts
 
 
-# -- the results.json format ---------------------------------------------------
+# -- the output: results.json, the report, the folder ---------------------------
 
-def test_results_json_has_the_fixed_format(tmp_path):
+def _read(out):
     import json
 
+    def no_nan(x):
+        raise ValueError(f"non-standard JSON number {x}")
+
+    return json.loads((out / "supporting_files" / "results.json").read_text(encoding="utf-8"),
+                      parse_constant=no_nan)
+
+
+def test_results_json_has_the_fixed_format(tmp_path):
     from massbal import result as fmt
     from massbal.report import write_report
 
     m = _model(tmp_path, fault="product_meter_low", size=0.15)
     out = tmp_path / "out"
     out.mkdir()
-    (out / "chart_volume_vs_mass.png").write_bytes(b"stale")        # left over from an earlier run
+    (out / "results.json").write_text("stale")                       # 1.0 layout, from an earlier run
+    (out / "chart_detection.png").write_bytes(b"stale")
     res = run(m, out, base_dir=tmp_path)
     write_report(res, out)
-    fmt.write(res["summary"], out)
 
-    def no_nan(x):
-        raise ValueError(f"non-standard JSON number {x}")
-
-    r = json.loads((out / "results.json").read_text(encoding="utf-8"), parse_constant=no_nan)
+    r = _read(out)
     fmt.validate(r)
     assert r["schema_version"] == fmt.SCHEMA_VERSION and r["tool"] == "mass-balance"
     assert list(r)[:len(fmt.TOP_KEYS)] == list(fmt.TOP_KEYS)
@@ -234,18 +240,59 @@ def test_results_json_has_the_fixed_format(tmp_path):
     for t in (f["start"], f["end"], r["baseline"]["start"], r["data_quality"]["start"]):
         assert "T" in t and pd.Timestamp(t).tzinfo is not None
     assert set(r["drift"]) == set(fmt.DRIFT_KEYS)
+    # one file for people at the top, everything else underneath, nothing stale
+    top = sorted(x.name for x in out.iterdir())
+    assert top == ["mass_balance_report.html", "supporting_files"]
     assert set(r["files"]) <= set(fmt.OUTPUT_FILES) and "mass_balance_report.html" in r["files"]
-    if "chart_volume_vs_mass.png" in r["files"]:
-        assert (out / "chart_volume_vs_mass.png").read_bytes() != b"stale"
+    assert (out / "supporting_files" / "README.txt").is_file()
+
+
+def test_takeaways_name_the_instrument_and_the_action(tmp_path):
+    from massbal.report import write_report
+
+    m = _model(tmp_path, fault="product_meter_low", size=0.15)
+    out = tmp_path / "out"
+    write_report(run(m, out, base_dir=tmp_path), out)
+    r = _read(out)
+    assert r["takeaways"][0].startswith("**In normal operation")
+    err = [t for t in r["takeaways"] if t.startswith("**Instrument error")]
+    assert len(err) == 1 and "FI-103" in err[0] and " low " in err[0]
+    assert any("FI-103" in a for a in r["actions"])
+    html = (out / "mass_balance_report.html").read_text(encoding="utf-8")
+    assert html.index("Key takeaways") < html.index("Actions") < html.index("Incidents") < html.index("Technical details")
+
+
+def test_a_real_loss_leads_the_actions(tmp_path):
+    from massbal.report import write_report
+
+    m = _model(tmp_path, fault="leak", size=150.0)
+    out = tmp_path / "out"
+    write_report(run(m, out, base_dir=tmp_path), out)
+    r = _read(out)
+    assert any(t.startswith("**Real loss of material") for t in r["takeaways"])
+    assert r["actions"][0].startswith(("Walk down", "Look for a leak"))
 
 
 def test_a_clean_run_still_has_every_key(tmp_path):
-    import json
-
     from massbal import result as fmt
 
     m = _model(tmp_path, fault=None, days=15)
     run(m, tmp_path / "out", base_dir=tmp_path)
-    r = json.loads((tmp_path / "out" / "results.json").read_text(encoding="utf-8"))
+    r = _read(tmp_path / "out")
     fmt.validate(r)
     assert r["findings"] == [] and r["incidents"] == [] and r["summary"]["findings"] == 0
+    assert any(t.startswith("**No incidents") for t in r["takeaways"])
+    assert r["actions"]
+
+
+def test_an_engineers_note_is_added_to_the_report(tmp_path):
+    import mb
+    from massbal.report import write_report
+
+    m = _model(tmp_path, fault=None, days=15)
+    out = tmp_path / "out"
+    write_report(run(m, out, base_dir=tmp_path), out)
+    assert mb.main(["note", "--results", str(out), "The May 2 dip lines up with a planned rate change."]) == 0
+    r = _read(out)
+    assert r["engineer_notes"] == ["The May 2 dip lines up with a planned rate change."]
+    assert "Engineer&#x27;s note" in (out / "mass_balance_report.html").read_text(encoding="utf-8")

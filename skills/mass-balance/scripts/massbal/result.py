@@ -20,20 +20,25 @@ import pandas as pd
 
 from . import __version__
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 TOOL = "mass-balance"
+REPORT = "mass_balance_report.html"     # the one file people open, at the top of the output folder
+SUPPORT = "supporting_files"            # everything else
 
-# Files a run writes. Old copies are removed before a run, so the folder never
-# mixes results from two runs.
-OUTPUT_FILES = (
-    "results.json", "mass_balance_report.md", "mass_balance_report.html",
+# Files a run writes, relative to the output folder. Old copies (also from the
+# 1.0 layout, where everything sat at the top) are removed before a run, so the
+# folder never mixes results from two runs.
+_SUPPORT_NAMES = (
+    "README.txt", "results.json", "mass_balance_report.md",
     "chart_closure.png", "chart_detection.png", "chart_volume_vs_mass.png",
     "constraint_residuals_hourly.csv", "detection.csv",
     "measured_variables_hourly.csv", "stream_mass_flows_daily.csv",
 )
+OUTPUT_FILES = (REPORT,) + tuple(f"{SUPPORT}/{n}" for n in _SUPPORT_NAMES)
 
 TOP_KEYS = (
-    "schema_version", "tool", "version", "plant", "inputs", "model", "summary", "findings",
+    "schema_version", "tool", "version", "plant", "inputs", "model", "summary",
+    "takeaways", "actions", "engineer_notes", "findings",
     "data_quality", "envelopes", "constraints", "baseline", "baseline_closure", "volume_vs_mass",
     "reconciliation_baseline", "baseline_global_test", "detection", "incidents", "drift",
     "notes", "files",
@@ -46,6 +51,8 @@ INCIDENT_KEYS = (
     "id", "kind", "category", "severity", "start", "end", "onset_estimate", "peak_statistic",
     "verdict", "explained_by_verdict", "magnitude", "magnitude_units", "magnitude_text", "shape",
     "best_by_balance", "indistinguishable_by_balance", "alternatives", "ranking", "persisting",
+    "ongoing_at_end_of_data", "hypothesis", "variable", "stream", "envelope", "equipment",
+    "size_pct", "size_pct_of", "utility_tags_moved", "utility_tag_descriptions", "alternative_tags",
     "tags", "evidence", "checks",
 )
 DRIFT_KEYS = (
@@ -150,6 +157,12 @@ def validate(result: dict) -> None:
     miss = [k for k in DRIFT_KEYS if k not in result.get("drift", {})]
     if miss:
         problems.append(f"drift is missing {miss}")
+    for key in ("takeaways", "actions", "engineer_notes"):
+        v = result.get(key)
+        if not isinstance(v, list) or not all(isinstance(x, str) and x for x in v):
+            problems.append(f"{key} must be a list of non-empty strings")
+    if not result.get("takeaways"):
+        problems.append("takeaways is empty")
     ids = [f.get("id") for f in result.get("findings", [])]
     if len(ids) != len(set(ids)):
         problems.append("finding ids are not unique")
@@ -162,22 +175,48 @@ def validate(result: dict) -> None:
 
 
 def clear_outputs(out: Path) -> None:
-    for name in OUTPUT_FILES:
+    for name in OUTPUT_FILES + _SUPPORT_NAMES:
         f = out / name
         if f.is_file():
             f.unlink()
 
 
+README_TXT = """Supporting files for the mass balance report
+=============================================
+
+Open ../mass_balance_report.html for the results. These files are for anyone
+who wants the numbers behind it, in Excel or in their own tools.
+
+results.json                      Everything in the report, machine-readable (format: references/output_format.md in the skill)
+mass_balance_report.md            The report as Markdown
+chart_closure.png                 Each balance over time, with incidents shaded
+chart_detection.png               The detection statistic against its alarm threshold
+chart_volume_vs_mass.png          Volume against mass basis (only when volumetric meters are involved)
+constraint_residuals_hourly.csv   Each balance's residual, hourly
+measured_variables_hourly.csv     Every measured value used in the balance, hourly
+stream_mass_flows_daily.csv       Each stream in kg/h, daily averages
+detection.csv                     Hourly detection statistics
+"""
+
+
 def write(result: dict, out: Path) -> Path:
-    """Validate, list the files written, and write results.json."""
+    """Validate, list the files written, and write results.json (keys in the fixed order)."""
     out = Path(out)
-    names = set(x.name for x in out.iterdir() if x.name in OUTPUT_FILES) | {"results.json"}
-    result["files"] = sorted(names)
+    sup = out / SUPPORT
+    sup.mkdir(parents=True, exist_ok=True)
+    (sup / "README.txt").write_text(README_TXT, encoding="utf-8")
+    result.setdefault("engineer_notes", [])
+    result["files"] = sorted({n for n in OUTPUT_FILES if (out / n).is_file()} | {f"{SUPPORT}/results.json"})
+    result = {k: result[k] for k in TOP_KEYS if k in result} | {k: v for k, v in result.items() if k not in TOP_KEYS}
     result = clean(result)
     validate(result)
-    p = out / "results.json"
+    p = sup / "results.json"
     p.write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
     return p
+
+
+def read(out: Path) -> dict:
+    return json.loads((Path(out) / SUPPORT / "results.json").read_text(encoding="utf-8"))
 
 
 def header(model: dict, history, tags, model_path) -> dict:

@@ -12,6 +12,7 @@ from .data import flag_frozen, load_history, load_tags
 from .diagnose import detect, drift, utility_evidence, valve_evidence
 from .engine import FREE_SIGMA, build_problem
 from .model import check_model
+from .takeaways import build as build_takeaways
 from .reconcile import hypotheses, residual_series
 
 __all__ = ["run"]
@@ -329,12 +330,14 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None, model_pa
                     verdict_key = min(cands)[1]
         inc.alternatives = [k for k in remaining if k != verdict_key] if not decided else []
         inc.verdict_key = verdict_key
+        inc.utility_moved = []
         if hmap[verdict_key].kind == "loss":
             env = hmap[verdict_key].envelope
             e = next(x for x in model["envelopes"] if x["id"] == env)
             watch = {t: wide[t] for t in e.get("watch_tags", []) if t in wide.columns}
             for tag, z in utility_evidence(watch, baseline, inc.start, inc.end)[:3]:
                 if abs(z) > 4:
+                    inc.utility_moved.append(tag)
                     inc.evidence.append(f"{tag} moved {z:+.0f} standard deviations from baseline during the "
                                         f"incident: material may be leaving through that route.")
             if not any("standard deviations" in x for x in inc.evidence) and e.get("watch_tags"):
@@ -359,16 +362,23 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None, model_pa
                                 "instrument or route in the field.")
 
     # -- write ---------------------------------------------------------------
-    R.to_csv(out / "constraint_residuals_hourly.csv")
-    det.to_csv(out / "detection.csv")
-    prob.values.to_csv(out / "measured_variables_hourly.csv")
+    sup = out / fmt.SUPPORT
+    sup.mkdir(exist_ok=True)
+    R.to_csv(sup / "constraint_residuals_hourly.csv")
+    det.to_csv(sup / "detection.csv")
+    prob.values.to_csv(sup / "measured_variables_hourly.csv")
     mass_tbl = pd.DataFrame({sid: pd.Series(f["mass"], index=wide.index).resample("1D").mean()
                              for sid, f in flows.items() if f.get("mass") is not None})
-    mass_tbl.to_csv(out / "stream_mass_flows_daily.csv")
+    mass_tbl.to_csv(sup / "stream_mass_flows_daily.csv")
+    measured_mean = {r["variable"]: r["measured"] for r in recon}
+    inflow_of = {c["constraint"].split(": ")[0]: c["inflow"] for c in closure
+                 if c["constraint"].endswith("total mass") and c["inflow"]}
+    data_end = pd.Timestamp(info.end)
+    tag_info = tags                     # the tag dictionary; `tags` is reused below for a finding's tags
 
     # -- findings: one per incident, plus drift, in the shared finding format ---
     threshold = det.attrs.get("threshold")
-    plots = [f for f in ("chart_closure.png", "chart_detection.png")]
+    plots = [f"{fmt.SUPPORT}/{f}" for f in ("chart_closure.png", "chart_detection.png")]
     inc_rows, findings = [], []
     for n, i in enumerate(incidents, 1):
         h = hmap[i.verdict_key]
@@ -381,6 +391,19 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None, model_pa
         sev = fmt.severity(i.peak_stat, threshold)
         fid = f"{fmt.TOOL}-{n}"
         hours = (i.end - i.start) / pd.Timedelta("1h")
+        # size as a share of what it is measured against: the reading for an
+        # instrument, the envelope's inflow for a loss; none for a mass fraction
+        if h.kind == "loss":
+            ref = inflow_of.get(h.envelope)
+        elif i.magnitude_units != "mass fraction":
+            ref = measured_mean.get(h.variable)
+        else:
+            ref = None
+        size_pct = 100.0 * abs(i.magnitude) / abs(ref) if ref else None
+        env_id = h.envelope if h.kind == "loss" else d["unit"]
+        env = next((e for e in model["envelopes"] if e["id"] == env_id), {})
+        sid = h.variable.split(".")[0] if h.variable else None
+        ongoing = bool(i.persisting or (data_end - i.end) <= pd.Timedelta("3h"))
         row = {
             "id": fid, "kind": d["kind"], "category": category, "severity": sev,
             "start": fmt.iso(i.start), "end": fmt.iso(i.end), "onset_estimate": fmt.iso(i.onset),
@@ -392,6 +415,17 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None, model_pa
             "alternatives": [hmap[k].label for k in i.alternatives],
             "ranking": [{"hypothesis": hmap[k].label, "mean_glr": t, "size": b} for k, t, b in i.ranking],
             "persisting": i.persisting,
+            "ongoing_at_end_of_data": ongoing,
+            "hypothesis": h.label,
+            "variable": h.variable,
+            "stream": smodel[sid].get("name", sid) if sid in smodel else None,
+            "envelope": env_id,
+            "equipment": env.get("equipment", []),
+            "size_pct": size_pct,
+            "size_pct_of": None if size_pct is None else ("inflow" if h.kind == "loss" else "reading"),
+            "utility_tags_moved": i.utility_moved,
+            "utility_tag_descriptions": {t: getattr(tag_info.get(t), "description", None) or None for t in i.utility_moved},
+            "alternative_tags": [t for a in alt_desc for t in a["tags"]],
             "tags": tags,
             "evidence": i.evidence,
             "checks": checks,
@@ -402,8 +436,8 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None, model_pa
                 f"({i.shape}).")
         if i.explained is not None:
             text += f" This explanation accounts for {i.explained * 100:.0f} % of the change in the balances."
-        if i.persisting:
-            text += " The change was still present when the alarm ended."
+        if ongoing:
+            text += " It was still present at the end of the data."
         findings.append({
             "id": fid, "kind": d["kind"], "category": category, "unit": d["unit"],
             "start": row["start"], "end": row["end"], "hours": hours, "severity": sev,
@@ -434,7 +468,7 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None, model_pa
                                                    "ranking", "runner_up")},
             "context_changes": [],
             "checks": d["checks"],
-            "plots": ["chart_closure.png"],
+            "plots": [f"{fmt.SUPPORT}/chart_closure.png"],
         })
     by_cat, by_kind = {}, {}
     for f in findings:
@@ -469,6 +503,7 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None, model_pa
         "files": [],
     }
     summary = fmt.clean(summary)
+    summary["takeaways"], summary["actions"] = build_takeaways(summary)
     fmt.write(summary, out)
     return {"summary": summary, "R": R, "det": det, "flows": flows, "invs": invs, "wide": wide,
             "prob": prob, "incidents": incidents}

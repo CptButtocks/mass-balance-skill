@@ -10,7 +10,7 @@ A complete run of the mass balance skill, from a PDF of the PFD to the final rep
 | `data/tags.csv` | Tag dictionary with units and ranges |
 | `data/PROCESS_DESCRIPTION.md` | The plant as an engineer would describe it: equipment, geometry, density relation, meter accuracies |
 | `model.json` | The balance model: drafted from the graph by `mb.py draft`, completed from the process description. Every value carries its source. |
-| `results/` | The report (`mass_balance_report.html` and `.md`), charts, `results.json` and CSV tables |
+| `results/` | The report, `mass_balance_report.html`. Charts, `results.json` and CSV tables are in `results/supporting_files/` |
 | `holdout/` | Blind runs on other HistorianSim datasets of the same plant |
 | `run_holdout.py` | Runs the skill on another HistorianSim dataset, giving it only the blind files |
 | `score_against_key.py` | Scores a run against HistorianSim's answer key, after the run |

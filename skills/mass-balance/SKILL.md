@@ -22,9 +22,10 @@ The people using this are usually process engineers. Talk in engineering terms, 
 - [ ] 3. Draft:     python scripts/mb.py draft --kg <graph> --tags <tags> --data <history> --out model.json
 - [ ] 4. Complete:  fill every TODO from the process description, data sheets or the user; record the source
 - [ ] 5. Check:     python scripts/mb.py check --model model.json
-- [ ] 6. Run:       python scripts/mb.py run --model model.json --out <job folder>/results
-- [ ] 7. Review:    read results/results.json and the charts; test every finding against the physics
-- [ ] 8. Report:    answer in the fixed layout in step 8, citing finding ids
+- [ ] 6. Run:       python scripts/mb.py run --model model.json --out <job folder>/results --open
+- [ ] 7. Review:    read results/supporting_files/results.json and the charts; test every finding against the physics;
+                    add an engineer's note only if the review finds something the takeaways miss
+- [ ] 8. Report:    answer in the fixed layout in step 8: the takeaways and actions first, then the details
 ```
 
 ### 0. Inputs
@@ -72,16 +73,24 @@ Ask the user only for what the documents do not give, in one short message.
 
 `mb.py check` refuses to run while a TODO remains or a tag is missing from the data. `mb.py run` clears its own earlier files from the output folder, then writes:
 
-- `results.json`: everything, machine-readable, in a fixed and validated format (schema 1.0, `references/output_format.md`);
-- `mass_balance_report.md` and `mass_balance_report.html` (self-contained, charts embedded);
-- `chart_closure.png`, `chart_detection.png`, and `chart_volume_vs_mass.png` when volumetric meters are involved;
-- hourly constraint residuals, measured variables, daily stream mass flows, and the detection statistics as CSV.
+```
+results/
+├── mass_balance_report.html     the report: the one file the user opens
+└── supporting_files/
+    ├── results.json             everything, machine-readable (schema 1.1, references/output_format.md)
+    ├── README.txt               what each supporting file is
+    ├── mass_balance_report.md   the report as Markdown
+    ├── chart_*.png              the charts (also embedded in the HTML)
+    └── *.csv                    residuals, measured values, daily mass flows, detection statistics
+```
+
+The report opens with **Key takeaways** and **Actions**, written by the script from the results by fixed rules: the same results always give the same bullets. They are also in `results.json` as `takeaways` and `actions`. `--open` opens the report in the user's browser when the session runs on their computer; it does nothing harmful elsewhere.
 
 Never edit `results.json` or the report by hand. If something in them is wrong, fix the model and run again.
 
 ### 7. Review before you report
 
-Read `results.json` and look at the charts. Start with `summary` and `findings`: one finding per incident, plus one for significant drift, each with an `id` (`mass-balance-1`, ...), `kind`, `category`, times, `severity`, `tags`, `summary`, `evidence` and `checks`. The balance-specific detail is in `baseline_closure`, `volume_vs_mass`, `reconciliation_baseline`, `incidents` and `drift`. For each item, check it against the process:
+Read `supporting_files/results.json` and look at the charts. Start with `takeaways`, `actions` and `findings`: one finding per incident, plus one for significant drift, each with an `id` (`mass-balance-1`, ...), `kind`, `category`, times, `severity`, `tags`, `summary`, `evidence` and `checks`. The balance-specific detail is in `baseline_closure`, `volume_vs_mass`, `reconciliation_baseline`, `incidents` and `drift`. For each item, check it against the process:
 
 - **Baseline closure.** Is each balance's mean gap within about twice the uncertainty implied by the meter accuracies? If not, there is a standing problem even in normal operation: look at the reconciliation table. A meter with a mean normalised adjustment above about 2 disagrees with the others.
 - **Volume versus mass.** If volumetric meters are involved, quote both gaps. A large volumetric gap that disappears on a mass basis is expected; it is a basis effect, not a loss.
@@ -90,39 +99,40 @@ Read `results.json` and look at the charts. Start with `summary` and `findings`:
 - **Transients.** Rate changes and setpoint moves shift inventories. The balance includes level changes, so a correct transient does not alarm. If an incident lines up exactly with a setpoint change, look at the setpoint tags before believing it.
 - **Things outside the balance.** A change in heat transfer, vacuum or steam demand does not open a mass balance. If the user asks about such an event, say the mass balance is not the tool and suggest a process-data analysis.
 
+**Engineer's note.** If the review turns up something the takeaways do not say, such as an incident that lines up with a setpoint change, a finding the trends do not support, or a default value that matters, add it to the top of the report:
+
+```
+python scripts/mb.py note --results <job folder>/results "One or two plain sentences."
+```
+
+The note appears in the key takeaways, marked as an engineer's note, and in `results.json` as `engineer_notes`. Keep it to what changes the reader's conclusion or actions. Do not restate the takeaways. `--clear` removes earlier notes.
+
 ### 8. Report to the user
 
-Always answer in this layout, with these headings in this order, so every run reads the same. Plain engineering language; take every number from `results.json`, never recompute it. Keep a heading even when its section is empty, and say so in one line.
+Always answer in this layout, so every run reads the same. Plain engineering language; take every number from `results.json`, never recompute it.
 
 ```
 ## Mass balance: <plant>
 
-**Bottom line:** <one or two sentences: does the plant balance in normal operation, and what went wrong when>
+**Key takeaways**
+<every entry of `takeaways`, as bullets, word for word, in order; then each engineer's note>
 
-### What was balanced
-<envelope and equipment; streams in and out; inventories; basis (mass, and components);
- baseline period; values that are defaults or assumptions, each with its source>
+**Actions**
+<every entry of `actions`, numbered, word for word, in order>
 
-### How well it closes in normal operation
-| Balance | Gap | % of inflow | Allowed by meter accuracy (1σ) | Within accuracy? |
-<one row per entry in baseline_closure>
-<volume versus mass, one sentence with both gaps, when volume_vs_mass is not empty>
+**Open the report:** <absolute path to mass_balance_report.html>
 
-### Incidents
-| Id | When (onset) | Most likely | Size | Category | Severity |
-<one row per incident>
-<then, for each incident, one short paragraph headed by its id: the evidence that decided it,
- the alternatives that could not be ruled out, and the field checks from its `checks`>
+### Details
+<only what the user needs beyond the takeaways, briefly: what was balanced and which values
+ were defaults or assumptions; for each incident that needs more than its bullet, the
+ evidence that decided it and the alternatives that could not be ruled out, citing its id
+ (mass-balance-1, ...); what would make the balance more decisive (a meter, a density
+ meter, an analyzer)>
 
-### Calibration priorities
-<the drift finding and runner-up, and any meter with a mean normalised adjustment above about 2; or "None.">
-
-### What would improve the balance
-<missing meters, density meters or analyzers that would make a balance testable or decisive>
-
-**Report:** <absolute path to mass_balance_report.html>
 These are statistical signatures in plant data. Confirm them in the field before acting.
 ```
+
+Do not reword, reorder or drop the takeaways and actions: the user sees the same bullets at the top of the report. If you disagree with one, say why in an engineer's note (step 7).
 
 ## Method references
 

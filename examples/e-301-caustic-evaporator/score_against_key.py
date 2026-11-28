@@ -1,6 +1,6 @@
 """Score a mass balance run against the HistorianSim answer key for E-301.
 
-    python score_against_key.py <results.json> <HistorianSim dataset folder>
+    python score_against_key.py <results/supporting_files/results.json> <HistorianSim dataset folder>
 
 Run it only after the mass balance has been run blind. The skill never reads
 the answer key; this script does, afterwards, to measure the skill.

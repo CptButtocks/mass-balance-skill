@@ -4,7 +4,8 @@
     python mb.py streams  --kg <graph.json | kg dir | .graphml>
     python mb.py draft    --kg <...> --tags <tags.csv> --data <history> --out model.json
     python mb.py check    --model model.json
-    python mb.py run      --model model.json --out <results dir>
+    python mb.py run      --model model.json --out <results dir> [--open]
+    python mb.py note     --results <results dir> "text"
 
 Paths inside model.json are relative to the model file's folder.
 """
@@ -126,21 +127,49 @@ def _run(a):
 
     path = Path(a.model).resolve()
     m = load_model(path)
-    from massbal.result import write as write_result
-
-    res = run(m, a.out, base_dir=path.parent, model_path=path)
-    md, html = write_report(res, a.out)
+    out = Path(a.out).resolve()
+    res = run(m, out, base_dir=path.parent, model_path=path)
+    md, html = write_report(res, out)
     s = res["summary"]
-    write_result(s, Path(a.out))        # again, now that the report and charts exist
-    print(f"results in {Path(a.out).resolve()}")
-    for c in s["baseline_closure"]:
-        pct = f"{c['baseline_closure_pct']:+.2f} %" if c["baseline_closure_pct"] is not None else ""
-        print(f"  baseline {c['constraint']}: {c['baseline_mean']:+.1f} {c['units']} {pct} "
-              f"(1 sigma from accuracy {c['stated_uncertainty_1sigma']:.1f})")
-    print(f"  {len(s['incidents'])} incidents")
+    print(f"{len(s['incidents'])} incidents")
     for i in s["incidents"]:
-        print(f"    {i['id']}  {i['start'][:16]} -> {i['end'][:16]}  {i['verdict']}  {i['magnitude_text']}")
-    print(f"report: {html}")
+        print(f"  {i['id']}  {i['start'][:16]} -> {i['end'][:16]}  {i['verdict']}  {i['magnitude_text']}")
+    print("\nKey takeaways:")
+    for t in s["takeaways"]:
+        print(f"  - {t}")
+    print("Actions:")
+    for k, t in enumerate(s["actions"], 1):
+        print(f"  {k}. {t}")
+    print(f"\nOpen this file: {html}")
+    print(f"(supporting files: {out / 'supporting_files'})")
+    if a.open:
+        _open(html)
+    return 0
+
+
+def _open(html):
+    import webbrowser
+
+    try:
+        webbrowser.open(Path(html).resolve().as_uri())
+    except Exception:            # no browser here (a remote session): the path above is enough
+        pass
+
+
+def _note(a):
+    """Add an engineer's note to a finished run, and rewrite the report with it."""
+    from massbal.report import render
+    from massbal.result import read, write
+
+    out = Path(a.results).resolve()
+    r = read(out)
+    if a.clear:
+        r["engineer_notes"] = []
+    if a.text:
+        r["engineer_notes"] = r.get("engineer_notes", []) + [a.text.strip()]
+    write(r, out)
+    _, html = render(out)
+    print(f"{len(r['engineer_notes'])} engineer's note(s). Open this file: {html}")
     return 0
 
 
@@ -161,8 +190,14 @@ def main(argv=None):
     r = sub.add_parser("run")
     r.add_argument("--model", required=True)
     r.add_argument("--out", default="mass_balance_results")
+    r.add_argument("--open", action="store_true", help="Open the report in the default browser when done")
+    nt = sub.add_parser("note", help="Add an engineer's note to the key takeaways of a finished run")
+    nt.add_argument("--results", required=True, help="The run's output folder")
+    nt.add_argument("text", nargs="?", default="")
+    nt.add_argument("--clear", action="store_true", help="Remove earlier notes first")
     a = ap.parse_args(argv)
-    return {"doctor": _doctor, "streams": _streams, "draft": _draft, "check": _check, "run": _run}[a.cmd](a)
+    return {"doctor": _doctor, "streams": _streams, "draft": _draft, "check": _check, "run": _run,
+            "note": _note}[a.cmd](a)
 
 
 if __name__ == "__main__":

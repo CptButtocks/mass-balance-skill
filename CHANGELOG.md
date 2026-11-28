@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+A report you can read in a minute, and one file to open.
+
+- The report opens with **Key takeaways** and numbered **Actions**: whether the plant balances, each loss and instrument error in plain words with dates and size (and its share of the reading or inflow), drift, data problems, and what to do first. Anything still happening at the end of the data is flagged. Written by the script by fixed rules (`scripts/massbal/takeaways.py`), stored in `results.json` as `takeaways` and `actions`.
+- Report sections reordered: takeaways and actions, incidents with their charts, closure, drift, then technical details and a list of the supporting files.
+- Output folder: only `mass_balance_report.html` at the top; everything else in `supporting_files/`, with a `README.txt`.
+- `mb.py run --open` opens the report in the browser. `mb.py run` prints the takeaways, actions and the file to open.
+- `mb.py note` adds an engineer's note from Claude's review to the top of the report and to `results.json` (`engineer_notes`).
+- Incidents gain `ongoing_at_end_of_data`, the stream, equipment, size as a share of the reading or inflow, and the utility tags that moved, with their descriptions.
+- A drift that is the same change as an incident still present at the end of the data is reported once, as the incident.
+- `results.json` schema 1.1, now at `supporting_files/results.json`.
+- SKILL.md: Claude's answer starts with the takeaways and actions word for word, then the path to the report.
+
 ## 0.2.0
 
 Consistent output on every run.
