@@ -2,6 +2,8 @@
 
 ## results.json
 
+The full format, with every key, is in `output_format.md`. The balance-specific sections:
+
 | key | what it says |
 |---|---|
 | `baseline_closure` | For each balance: mean gap in normal operation, its day-to-day spread, what the meter accuracies allow (1 sigma), the gap as % of inflow, and whether it is within twice the allowed uncertainty |

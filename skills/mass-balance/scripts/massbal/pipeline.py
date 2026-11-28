@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from . import result as fmt
 from .data import flag_frozen, load_history, load_tags
 from .diagnose import detect, drift, utility_evidence, valve_evidence
 from .engine import FREE_SIGMA, build_problem
@@ -15,6 +15,58 @@ from .model import check_model
 from .reconcile import hypotheses, residual_series
 
 __all__ = ["run"]
+
+
+def _stream_envelope(sid, model):
+    for e in model["envelopes"]:
+        res = e.get("_resolved", {})
+        if sid in res.get("in", []) + res.get("out", []):
+            return e["id"]
+    return None
+
+
+def _describe(h, model) -> dict:
+    """Kind, tags, envelope and field checks for one hypothesis."""
+    smodel = {s["id"]: s for s in model["streams"]}
+    if h.kind == "loss":
+        e = next((x for x in model["envelopes"] if x["id"] == h.envelope), {})
+        equip = ", ".join(e.get("equipment", [])) or h.envelope
+        checks = [f"Walk down {equip}: drains, vents, sample points, seals and relief valves."]
+        if e.get("watch_tags"):
+            checks.append(f"Check the utility-side measurements ({', '.join(e['watch_tags'])}) for process "
+                          "material, and take a sample of the utility return.")
+        return {"kind": "unmetered_loss", "tags": [], "unit": h.envelope, "checks": checks}
+    sid, _, rest = h.variable.partition(".")
+    s = smodel.get(sid, {})
+    name = s.get("name", sid)
+    unit = _stream_envelope(sid, model)
+    if rest == "flow":
+        tag = (s.get("flow") or {}).get("tag", h.variable)
+        valves = [v.get("position_tag") for v in s.get("valves", []) if v.get("position_tag")]
+        checks = [f"Check {tag} ({name}) against its last calibration, a clamp-on meter or a tank gauge."]
+        if valves:
+            checks.append(f"Trend {tag} against its valve position ({', '.join(valves)}) over the incident.")
+        return {"kind": "meter_bias", "tags": [tag] + valves, "unit": unit, "checks": checks}
+    if rest == "rho":
+        spec = s.get("density") or {}
+        dtag = (spec.get("tag") if isinstance(spec, dict) else None) or (s.get("density_reading") or {}).get("tag")
+        if dtag:
+            return {"kind": "density_meter_bias", "tags": [dtag], "unit": unit,
+                    "checks": [f"Compare {dtag} ({name}) with a lab density on a sample taken at the same time."]}
+        ttag = (s.get("temperature") or {}).get("tag")
+        return {"kind": "density_relation_error", "tags": [ttag] if ttag else [], "unit": unit,
+                "checks": [f"Check the density relation used for {name}, its composition inputs"
+                           + (f" and the temperature from {ttag}." if ttag else ".")]}
+    if rest.startswith("w."):
+        comp = rest[2:]
+        tag = ((s.get("composition") or {}).get(comp) or {}).get("tag", comp)
+        return {"kind": "analyzer_bias", "tags": [tag], "unit": unit,
+                "checks": [f"Take a lab sample at {tag} ({comp} in {name}) and compare it with the analyzer reading."]}
+    return {"kind": "meter_bias", "tags": [], "unit": unit, "checks": [f"Check {h.label}."]}
+
+
+def _fmt_time(t) -> str:
+    return pd.Timestamp(t).strftime("%b %d at %H:%M").replace(" 0", " ")
 
 
 def _model_tags(model) -> set[str]:
@@ -68,9 +120,10 @@ def _fmt_mag(v, units):
     return f"{v:+,.1f} {units}"
 
 
-def run(model: dict, out_dir: str | Path, base_dir: Path | None = None) -> dict:
+def run(model: dict, out_dir: str | Path, base_dir: Path | None = None, model_path: str | Path | None = None) -> dict:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    fmt.clear_outputs(out)
     base_dir = base_dir or Path(".")
 
     def p(x):
@@ -88,12 +141,12 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None) -> dict:
     # -- data quality --------------------------------------------------------
     frozen = flag_frozen(wide, min_hours=6.0)
     quality = {
-        "source": info.source, "shape": info.shape, "start": str(info.start), "end": str(info.end),
+        "source": model["data"]["history"], "shape": info.shape, "start": fmt.iso(info.start), "end": fmt.iso(info.end),
         "grid": info.grid, "tags_loaded": info.n_tags,
         "bad_fraction": {k: round(v, 4) for k, v in info.bad_fraction.items() if v > 0},
         "missing_fraction": {c: round(float(wide[c].isna().mean()), 4) for c in wide.columns
                              if wide[c].isna().mean() > 0.001},
-        "frozen_stretches": {k: [(str(a), str(b)) for a, b in v] for k, v in frozen.items()},
+        "frozen_stretches": {k: [[fmt.iso(a), fmt.iso(b)] for a, b in v] for k, v in frozen.items()},
     }
 
     # -- balances -----------------------------------------------------------
@@ -313,13 +366,95 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None) -> dict:
                              for sid, f in flows.items() if f.get("mass") is not None})
     mass_tbl.to_csv(out / "stream_mass_flows_daily.csv")
 
-    summary = {
-        "plant": model.get("plant"),
+    # -- findings: one per incident, plus drift, in the shared finding format ---
+    threshold = det.attrs.get("threshold")
+    plots = [f for f in ("chart_closure.png", "chart_detection.png")]
+    inc_rows, findings = [], []
+    for n, i in enumerate(incidents, 1):
+        h = hmap[i.verdict_key]
+        d = _describe(h, model)
+        alt_desc = [_describe(hmap[k], model) for k in i.alternatives]
+        tags = list(dict.fromkeys(d["tags"] + [t for a in alt_desc for t in a["tags"]]))
+        checks = list(dict.fromkeys(d["checks"] + [c for a in alt_desc for c in a["checks"]]))
+        category = ("Unresolved" if i.alternatives else
+                    "Material loss" if d["kind"] == "unmetered_loss" else "Instrument error")
+        sev = fmt.severity(i.peak_stat, threshold)
+        fid = f"{fmt.TOOL}-{n}"
+        hours = (i.end - i.start) / pd.Timedelta("1h")
+        row = {
+            "id": fid, "kind": d["kind"], "category": category, "severity": sev,
+            "start": fmt.iso(i.start), "end": fmt.iso(i.end), "onset_estimate": fmt.iso(i.onset),
+            "peak_statistic": i.peak_stat, "verdict": i.verdict, "explained_by_verdict": i.explained,
+            "magnitude": i.magnitude, "magnitude_units": i.magnitude_units,
+            "magnitude_text": _fmt_mag(i.magnitude, i.magnitude_units), "shape": i.shape,
+            "best_by_balance": i.best_label,
+            "indistinguishable_by_balance": [hmap[k].label for k in i.equivalent],
+            "alternatives": [hmap[k].label for k in i.alternatives],
+            "ranking": [{"hypothesis": hmap[k].label, "mean_glr": t, "size": b} for k, t, b in i.ranking],
+            "persisting": i.persisting,
+            "tags": tags,
+            "evidence": i.evidence,
+            "checks": checks,
+        }
+        inc_rows.append(row)
+        text = (f"{i.verdict}. The balances left normal from {_fmt_time(i.start)} to {_fmt_time(i.end)} "
+                f"({hours:.0f} h), with the onset estimated at {_fmt_time(i.onset)}. Size {row['magnitude_text']} "
+                f"({i.shape}).")
+        if i.explained is not None:
+            text += f" This explanation accounts for {i.explained * 100:.0f} % of the change in the balances."
+        if i.persisting:
+            text += " The change was still present when the alarm ended."
+        findings.append({
+            "id": fid, "kind": d["kind"], "category": category, "unit": d["unit"],
+            "start": row["start"], "end": row["end"], "hours": hours, "severity": sev,
+            "tags": tags, "summary": text,
+            "statistic": {"name": "peak detection statistic (GLR)",
+                          "value": i.peak_stat, "limit": threshold},
+            "evidence": {k: row[k] for k in ("onset_estimate", "verdict", "magnitude", "magnitude_units", "shape",
+                                             "explained_by_verdict", "best_by_balance",
+                                             "indistinguishable_by_balance", "alternatives", "ranking",
+                                             "persisting")} | {"notes": i.evidence},
+            "context_changes": [],
+            "checks": checks,
+            "plots": plots,
+        })
+    drift_out = fmt.normalise_drift(drift_result)
+    if drift_out["significant"] and drift_result.get("ranking"):
+        h = hmap[drift_result["ranking"][0]["key"]]
+        d = _describe(h, model)
+        findings.append({
+            "id": f"{fmt.TOOL}-{len(findings) + 1}", "kind": "calibration_drift", "category": "Calibration drift",
+            "unit": d["unit"], "start": quality["start"], "end": quality["end"],
+            "hours": (drift_result.get("days") or 0) * 24, "severity": None, "tags": d["tags"],
+            "summary": (f"Slow drift over the record, outside the incidents. Best explanation: "
+                        f"{drift_result['finding']}. Next best: {drift_result.get('runner_up') or 'none'}. "
+                        "A candidate for the next calibration round, not a fault."),
+            "statistic": {"name": "drift likelihood ratio", "value": drift_result.get("statistic"), "limit": None},
+            "evidence": {k: drift_out[k] for k in ("explained_by_best", "slopes_per_day", "change_over_record",
+                                                   "ranking", "runner_up")},
+            "context_changes": [],
+            "checks": d["checks"],
+            "plots": ["chart_closure.png"],
+        })
+    by_cat, by_kind = {}, {}
+    for f in findings:
+        by_cat[f["category"]] = by_cat.get(f["category"], 0) + 1
+        by_kind[f["kind"]] = by_kind.get(f["kind"], 0) + 1
+    within = [c["within_stated_accuracy"] for c in closure if c["within_stated_accuracy"] is not None]
+
+    summary = fmt.header(model, p(model["data"]["history"]), p(model["data"]["tags"]), model_path) | {
+        "summary": {"findings": len(findings), "incidents": len(inc_rows), "by_category": by_cat,
+                    "by_kind": by_kind, "balances": len(closure),
+                    "balances_within_stated_accuracy": sum(bool(x) for x in within),
+                    "drift_significant": drift_out["significant"]},
+        "findings": findings,
         "data_quality": quality,
-        "envelopes": [{"id": e["id"], "equipment": e["equipment"], **{k: v for k, v in e.get("_resolved", {}).items()}}
+        "envelopes": [{"id": e["id"], "equipment": e.get("equipment", []),
+                       "in": e.get("_resolved", {}).get("in", []), "out": e.get("_resolved", {}).get("out", []),
+                       "inventories": e.get("_resolved", {}).get("inventories", [])}
                       for e in model["envelopes"]],
         "constraints": cons,
-        "baseline": {"start": str(b0), "end": str(b1)},
+        "baseline": {"start": fmt.iso(b0), "end": fmt.iso(b1)},
         "baseline_closure": closure,
         "volume_vs_mass": vol_check,
         "reconciliation_baseline": recon,
@@ -328,21 +463,12 @@ def run(model: dict, out_dir: str | Path, base_dir: Path | None = None) -> dict:
                                  "share_of_windows_failing_at_5pct": float(np.mean(np.array(pvals) < 0.05)) if pvals else None},
         "detection": {"window": model.get("windows", {}).get("detect", "24h"),
                       "threshold": det.attrs.get("threshold"), "dof": det.attrs.get("dof")},
-        "incidents": [{
-            "start": str(i.start), "end": str(i.end), "onset_estimate": str(i.onset),
-            "peak_statistic": i.peak_stat, "verdict": i.verdict, "explained_by_verdict": i.explained,
-            "magnitude": i.magnitude, "magnitude_units": i.magnitude_units,
-            "magnitude_text": _fmt_mag(i.magnitude, i.magnitude_units), "shape": i.shape,
-            "best_by_balance": i.best_label,
-            "indistinguishable_by_balance": [hmap[k].label for k in i.equivalent],
-            "ranking": [{"hypothesis": hmap[k].label, "mean_glr": t, "size": b} for k, t, b in i.ranking],
-            "persisting": i.persisting,
-            "evidence": i.evidence,
-        } for i in incidents],
-        "drift": drift_result,
-        "notes": prob.notes,
-        "files": sorted(x.name for x in out.iterdir()),
+        "incidents": inc_rows,
+        "drift": drift_out,
+        "notes": list(prob.notes),
+        "files": [],
     }
-    (out / "results.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
+    summary = fmt.clean(summary)
+    fmt.write(summary, out)
     return {"summary": summary, "R": R, "det": det, "flows": flows, "invs": invs, "wide": wide,
             "prob": prob, "incidents": incidents}

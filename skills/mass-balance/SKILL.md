@@ -7,7 +7,7 @@ description: Performs a mass balance on a chemical or process plant from histori
 
 The scripts do the arithmetic: unit conversion, the volume-to-mass basis, inventories, reconciliation, gross error tests, detection and charts. You do the engineering judgement: which streams cross the balance boundary, which are utilities, where densities and accuracies come from, and whether the findings make physical sense. Show the user every judgement call and ask them to confirm the ones that matter.
 
-All scripts live in `scripts/` next to this file. Run them with full paths. Work in a folder in the user's directory, for example `mass_balance/<plant>`.
+All scripts live in `scripts/` next to this file. Run them with full paths. Work in a folder in the user's directory, for example `mass_balance/<plant>`, and give every `--out` as an absolute path inside that folder, so nothing is written into the skill's own folder.
 
 **Setup (do it yourself, silently unless something is missing).** Python 3.10 or newer, then `pip install -r <this skill>/scripts/requirements.txt` in a virtual environment. Check with `python scripts/mb.py doctor`. If Python is missing, ask the user to install it from python.org and stop.
 
@@ -22,9 +22,9 @@ The people using this are usually process engineers. Talk in engineering terms, 
 - [ ] 3. Draft:     python scripts/mb.py draft --kg <graph> --tags <tags> --data <history> --out model.json
 - [ ] 4. Complete:  fill every TODO from the process description, data sheets or the user; record the source
 - [ ] 5. Check:     python scripts/mb.py check --model model.json
-- [ ] 6. Run:       python scripts/mb.py run --model model.json --out results
+- [ ] 6. Run:       python scripts/mb.py run --model model.json --out <job folder>/results
 - [ ] 7. Review:    read results/results.json and the charts; test every finding against the physics
-- [ ] 8. Report:    tell the user, in plain language, what closes, what does not, and what to check
+- [ ] 8. Report:    answer in the fixed layout in step 8, citing finding ids
 ```
 
 ### 0. Inputs
@@ -70,16 +70,18 @@ Ask the user only for what the documents do not give, in one short message.
 
 ### 5–6. Check and run
 
-`mb.py check` refuses to run while a TODO remains or a tag is missing from the data. `mb.py run` writes to the output folder:
+`mb.py check` refuses to run while a TODO remains or a tag is missing from the data. `mb.py run` clears its own earlier files from the output folder, then writes:
 
-- `results.json`: everything below, machine-readable;
+- `results.json`: everything, machine-readable, in a fixed and validated format (schema 1.0, `references/output_format.md`);
 - `mass_balance_report.md` and `mass_balance_report.html` (self-contained, charts embedded);
-- `chart_closure.png`, `chart_detection.png`, `chart_volume_vs_mass.png`;
+- `chart_closure.png`, `chart_detection.png`, and `chart_volume_vs_mass.png` when volumetric meters are involved;
 - hourly constraint residuals, measured variables, daily stream mass flows, and the detection statistics as CSV.
+
+Never edit `results.json` or the report by hand. If something in them is wrong, fix the model and run again.
 
 ### 7. Review before you report
 
-Read `results.json` and look at the charts. For each item, check it against the process:
+Read `results.json` and look at the charts. Start with `summary` and `findings`: one finding per incident, plus one for significant drift, each with an `id` (`mass-balance-1`, ...), `kind`, `category`, times, `severity`, `tags`, `summary`, `evidence` and `checks`. The balance-specific detail is in `baseline_closure`, `volume_vs_mass`, `reconciliation_baseline`, `incidents` and `drift`. For each item, check it against the process:
 
 - **Baseline closure.** Is each balance's mean gap within about twice the uncertainty implied by the meter accuracies? If not, there is a standing problem even in normal operation: look at the reconciliation table. A meter with a mean normalised adjustment above about 2 disagrees with the others.
 - **Volume versus mass.** If volumetric meters are involved, quote both gaps. A large volumetric gap that disappears on a mass basis is expected; it is a basis effect, not a loss.
@@ -90,15 +92,37 @@ Read `results.json` and look at the charts. For each item, check it against the 
 
 ### 8. Report to the user
 
-In plain engineering language:
+Always answer in this layout, with these headings in this order, so every run reads the same. Plain engineering language; take every number from `results.json`, never recompute it. Keep a heading even when its section is empty, and say so in one line.
 
-1. What was balanced: the envelope, the streams in and out, the inventories, the basis, and which values were defaults or assumptions.
-2. How well it closes in normal operation, by mass and by component, against what the meter accuracies allow. Include the volume-versus-mass comparison when it applies.
-3. Each incident: when, what it most likely was, how big, the evidence, and the alternatives that could not be ruled out.
-4. Slow drift and standing biases: which instruments to check at the next calibration.
-5. What would improve the balance: a meter on an unmetered stream, a density meter, an analyzer.
+```
+## Mass balance: <plant>
 
-Link the HTML report. State plainly that the findings are statistical signatures in plant data and need confirmation in the field before anyone acts on them.
+**Bottom line:** <one or two sentences: does the plant balance in normal operation, and what went wrong when>
+
+### What was balanced
+<envelope and equipment; streams in and out; inventories; basis (mass, and components);
+ baseline period; values that are defaults or assumptions, each with its source>
+
+### How well it closes in normal operation
+| Balance | Gap | % of inflow | Allowed by meter accuracy (1σ) | Within accuracy? |
+<one row per entry in baseline_closure>
+<volume versus mass, one sentence with both gaps, when volume_vs_mass is not empty>
+
+### Incidents
+| Id | When (onset) | Most likely | Size | Category | Severity |
+<one row per incident>
+<then, for each incident, one short paragraph headed by its id: the evidence that decided it,
+ the alternatives that could not be ruled out, and the field checks from its `checks`>
+
+### Calibration priorities
+<the drift finding and runner-up, and any meter with a mean normalised adjustment above about 2; or "None.">
+
+### What would improve the balance
+<missing meters, density meters or analyzers that would make a balance testable or decisive>
+
+**Report:** <absolute path to mass_balance_report.html>
+These are statistical signatures in plant data. Confirm them in the field before acting.
+```
 
 ## Method references
 
@@ -107,6 +131,7 @@ Link the HTML report. State plainly that the findings are statistical signatures
 - `references/meter_uncertainty.md`: default accuracies by meter type and how to treat them.
 - `references/properties.md`: density relations and how to fit one from a property table.
 - `references/interpreting_results.md`: what each result means and common pitfalls.
+- `references/output_format.md`: every output file and the `results.json` schema.
 
 ## Limits
 

@@ -126,9 +126,12 @@ def _run(a):
 
     path = Path(a.model).resolve()
     m = load_model(path)
-    res = run(m, a.out, base_dir=path.parent)
+    from massbal.result import write as write_result
+
+    res = run(m, a.out, base_dir=path.parent, model_path=path)
     md, html = write_report(res, a.out)
     s = res["summary"]
+    write_result(s, Path(a.out))        # again, now that the report and charts exist
     print(f"results in {Path(a.out).resolve()}")
     for c in s["baseline_closure"]:
         pct = f"{c['baseline_closure_pct']:+.2f} %" if c["baseline_closure_pct"] is not None else ""
@@ -136,7 +139,7 @@ def _run(a):
               f"(1 sigma from accuracy {c['stated_uncertainty_1sigma']:.1f})")
     print(f"  {len(s['incidents'])} incidents")
     for i in s["incidents"]:
-        print(f"    {i['start'][:16]} -> {i['end'][:16]}  {i['verdict']}  {i['magnitude_text']}")
+        print(f"    {i['id']}  {i['start'][:16]} -> {i['end'][:16]}  {i['verdict']}  {i['magnitude_text']}")
     print(f"report: {html}")
     return 0
 

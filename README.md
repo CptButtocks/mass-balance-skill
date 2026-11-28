@@ -91,11 +91,28 @@ A check step refuses to run until nothing is left undecided.
 | Explanation | Generalised likelihood ratio (GLR) tests rank every meter bias and every unmetered loss. Where the balances cannot tell two explanations apart, valve positions and utility-side analyzers decide. |
 | Drift | Slow trends in normal operation are attributed to the meter most likely responsible and reported as calibration priorities. |
 
-### 4. The report
+### 4. The output
 
-- `mass_balance_report.md` and `.html` (self-contained, with charts)
-- `results.json`, for other tools
-- CSV tables: hourly residuals, mass flows, reconciled values, detection statistics
+Every run writes the same set of files, in the same format, to a `results` folder in your working folder:
+
+| File | What it is |
+|---|---|
+| `mass_balance_report.html` | The report. Self-contained with the charts embedded, so it opens in any browser and can be emailed. `.md` copy alongside |
+| `results.json` | Everything in the report, machine-readable |
+| `chart_closure.png`, `chart_detection.png`, `chart_volume_vs_mass.png` | Balance residuals over time with incidents shaded; the detection statistic against its threshold; volume against mass |
+| CSV tables | Hourly balance residuals and measured values, daily mass flows, hourly detection statistics |
+
+The report always has the same sections, in the same order: balance envelopes, closure in normal operation, reconciled values, incidents, slow drift, charts, data quality and limits.
+
+**`results.json` has a fixed, validated format** (schema 1.0):
+- Every key is always present, with `null` or an empty list when there is nothing to report.
+- Times are ISO 8601, numbers are plain JSON, and a run that would break the format fails instead.
+- It records the complete balance model the run used and checksums of the data and model files, so you can tell exactly why two runs differ.
+- Each incident and drift result is also a **finding** with an id (`mass-balance-1`, ...), kind, category, times, severity, tags, a plain-language summary, evidence and field checks. These are the same fields the [process-data-analytics](https://github.com/ScottDuncanAI/process-data-analytics) skill uses, so one reader handles both.
+
+Claude's answer in the chat also follows a fixed layout: a bottom line, what was balanced, a closure table, an incident table citing finding ids, calibration priorities, and what would improve the balance.
+
+The full format is in [`references/output_format.md`](skills/mass-balance/references/output_format.md). An example is in [`examples/e-301-caustic-evaporator/results/`](examples/e-301-caustic-evaporator/results/).
 
 ## Tested on a simulated evaporator
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+Consistent output on every run.
+
+- `results.json` has a fixed, validated format (schema 1.0, `references/output_format.md`): `schema_version`, `tool` and `version`; every key always present; ISO 8601 times; `null` instead of `NaN`; the run fails rather than write anything else.
+- New `findings` list in the same format as the process-data-analytics skill: one per incident and one for significant drift, each with an id, kind, category, severity, tags, summary, evidence and field checks. Incidents carry the same id, kind, category, severity, tags and checks.
+- `results.json` records the complete model the run used and SHA-256 checksums of the data, tag list and model, with paths as written in the model rather than absolute paths.
+- A run removes its own files from an earlier run first, so the output folder never mixes two runs. `chart_volume_vs_mass.png` is written only when volumetric meters are involved.
+- The report shows each incident's id, category, severity and field checks.
+- SKILL.md: `--out` is an absolute path in the user's working folder; Claude reports in a fixed layout that cites finding ids.
+- Example results for E-301 regenerated in the new format. Verdicts are unchanged.
+
 ## 0.1.0 (unreleased)
 
 First release.

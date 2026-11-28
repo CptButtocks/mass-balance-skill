@@ -1,6 +1,6 @@
 # Mass balance: E-301 Caustic Soda Evaporator
 
-Data: `historian_10s.parquet` (long format), 2024-03-01 06:00:00+00:00 to 2024-05-30 06:00:00+00:00, 20 tags used, resampled to 1min. Baseline (normal operation): 2024-03-01 06:00:00+00:00 to 2024-03-15 06:00:00+00:00.
+Data: `historian_10s.parquet` (long format), 2024-03-01 06:00 to 2024-05-30 06:00, 20 tags used, resampled to 1min. Baseline (normal operation): 2024-03-01 06:00 to 2024-03-15 06:00.
 
 ## Balance envelopes
 
@@ -41,43 +41,53 @@ Global test in the baseline: mean statistic 2.9 on 3 degrees of freedom; 6 % of 
 
 ### 1. Meter error: FI-203 (E-301 -> 50 % caustic to storage) reading low by 203 kg/h
 
-- **When:** alarm 2024-03-24 07:00:00+00:00 to 2024-03-31 03:00:00+00:00; estimated onset 2024-03-23 18:00:00+00:00.
+- **Finding:** `mass-balance-1`, instrument error, severity strong.
+- **When:** alarm 2024-03-24 07:00 to 2024-03-31 03:00; estimated onset 2024-03-23 18:00.
 - **Size:** -203.3 kg/h (step). The finding explains 100 % of the change in the balances.
 - **Same signature in the balances:** bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h).
 - FI-203 changed by -263 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -0.50 and implies -77.1. Meter and valve disagree: the reading is not following the flow the valve passes.
 - The balance alone could not separate unmetered loss of liquid from E-301 from bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h); the evidence above decided it.
+- **Field checks:** Check FI-203 (E-301 -> 50 % caustic to storage) against its last calibration, a clamp-on meter or a tank gauge. Trend FI-203 against its valve position (LV-203.POS) over the incident.
 - **Other explanations, by likelihood ratio:** unmetered loss of liquid from E-301 (248); bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) (248); bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h) (204); bias on D-302 -> process condensate to cell room: FI-302 (m3/h) (103)
 
 ### 2. Real loss of about 127 kg/h of liquid from E-301 (not metered)
 
-- **When:** alarm 2024-04-11 06:00:00+00:00 to 2024-04-15 23:00:00+00:00; estimated onset 2024-04-10 11:00:00+00:00.
+- **Finding:** `mass-balance-2`, material loss, severity moderate.
+- **When:** alarm 2024-04-11 06:00 to 2024-04-15 23:00; estimated onset 2024-04-10 11:00.
 - **Size:** +127.2 kg/h (step). The finding explains 100 % of the change in the balances.
 - **Same signature in the balances:** unmetered loss of liquid from E-301.
 - FI-203 changed by -133 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -0.77 and implies -120. Meter and valve agree: FI-203 reads the real flow.
 - No utility-side measurement moved: the loss is to a route with no instrument (drain, vent, seal, spill).
 - The balance alone could not separate bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) from unmetered loss of liquid from E-301; the evidence above decided it.
-- **Other explanations, by likelihood ratio:** bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) (93); unmetered loss of liquid from E-301 (93); bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h) (80); bias on D-302 -> process condensate to cell room: density (kg/m3) (43)
+- **Field checks:** Walk down D-302, E-301, E-301H, E-302: drains, vents, sample points, seals and relief valves. Check the utility-side measurements (AI-402) for process material, and take a sample of the utility return.
+- **Other explanations, by likelihood ratio:** bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) (93); unmetered loss of liquid from E-301 (93); bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h) (80); bias on D-302 -> process condensate to cell room: FI-302 (m3/h) (43)
 
 ### 3. Meter error: density DI-201 (cell liquor 32 % NaOH from P-201 -> E-301) reading high by 3.54 kg/m3
 
-- **When:** alarm 2024-04-28 06:00:00+00:00 to 2024-05-02 01:00:00+00:00; estimated onset 2024-04-26 20:00:00+00:00.
+- **Finding:** `mass-balance-3`, instrument error, severity moderate.
+- **When:** alarm 2024-04-28 06:00 to 2024-05-02 01:00; estimated onset 2024-04-26 20:00.
 - **Size:** +3.5 kg/m3 (growing). The finding explains 100 % of the change in the balances.
+- **Field checks:** Compare DI-201 (cell liquor 32 % NaOH from P-201 -> E-301) with a lab density on a sample taken at the same time.
 - **Other explanations, by likelihood ratio:** bias on cell liquor 32 % NaOH from P-201 -> E-301: density (kg/m3) (53); bias on cell liquor 32 % NaOH from P-201 -> E-301: NaOH (AI-201, mass fraction) (19); unmetered loss of liquid from E-301 (4); bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) (4)
 
 ### 4. Analyzer error: AI-203 (NaOH in E-301 -> 50 % caustic to storage) reading high by 0.28 wt%
 
-- **When:** alarm 2024-05-14 23:00:00+00:00 to 2024-05-18 07:00:00+00:00; estimated onset 2024-05-12 03:00:00+00:00.
+- **Finding:** `mass-balance-4`, instrument error, severity moderate.
+- **When:** alarm 2024-05-14 23:00 to 2024-05-18 07:00; estimated onset 2024-05-12 03:00.
 - **Size:** +0.28 wt% (growing). The finding explains 100 % of the change in the balances.
-- **Other explanations, by likelihood ratio:** bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction) (27); bias on D-302 -> process condensate to cell room: density (kg/m3) (17); bias on D-302 -> process condensate to cell room: FI-302 (m3/h) (17); unmetered loss of liquid from D-302 (17)
+- **Field checks:** Take a lab sample at AI-203 (NaOH in E-301 -> 50 % caustic to storage) and compare it with the analyzer reading.
+- **Other explanations, by likelihood ratio:** bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction) (27); bias on D-302 -> process condensate to cell room: FI-302 (m3/h) (17); bias on D-302 -> process condensate to cell room: density (kg/m3) (17); unmetered loss of liquid from D-302 (17)
 
 ### 5. Real loss of about 202 kg/h of liquid from E-301 (not metered)
 
-- **When:** alarm 2024-05-21 01:00:00+00:00 to 2024-05-28 01:00:00+00:00; estimated onset 2024-05-20 13:00:00+00:00.
+- **Finding:** `mass-balance-5`, material loss, severity strong.
+- **When:** alarm 2024-05-21 01:00 to 2024-05-28 01:00; estimated onset 2024-05-20 13:00.
 - **Size:** +201.7 kg/h (step). The finding explains 100 % of the change in the balances.
 - **Same signature in the balances:** bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h).
 - FI-203 changed by -198 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -1.18 and implies -182. Meter and valve agree: FI-203 reads the real flow.
 - AI-402 moved +41 standard deviations from baseline during the incident: material may be leaving through that route.
-- **Other explanations, by likelihood ratio:** unmetered loss of liquid from E-301 (242); bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) (242); bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h) (199); bias on D-302 -> process condensate to cell room: density (kg/m3) (100)
+- **Field checks:** Walk down D-302, E-301, E-301H, E-302: drains, vents, sample points, seals and relief valves. Check the utility-side measurements (AI-402) for process material, and take a sample of the utility return.
+- **Other explanations, by likelihood ratio:** unmetered loss of liquid from E-301 (242); bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) (242); bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h) (199); bias on D-302 -> process condensate to cell room: FI-302 (m3/h) (100)
 
 ## Slow drift between calibrations
 

@@ -1,0 +1,81 @@
+# Output format
+
+`mb.py run --model model.json --out <folder>` first removes its own files from an earlier run in that folder, then writes the files below. Other files in the folder are left alone.
+
+| File | Contents |
+|---|---|
+| `results.json` | Everything, machine-readable, in the format below |
+| `mass_balance_report.html` | The report, self-contained with the charts embedded. Opens in any browser, works offline |
+| `mass_balance_report.md` | The same report as Markdown |
+| `chart_closure.png` | Each balance's hourly residual over the record, with the baseline and incidents shaded |
+| `chart_detection.png` | The detection statistic against its alarm threshold |
+| `chart_volume_vs_mass.png` | The volumetric gap against the mass gap. Only written when volumetric meters are involved |
+| `constraint_residuals_hourly.csv` | Each balance's residual, hourly |
+| `measured_variables_hourly.csv` | Every measured variable, hourly |
+| `stream_mass_flows_daily.csv` | Each stream in kg/h, daily averages |
+| `detection.csv` | Hourly detection statistics: global statistic, alarm state, reference and deviation per balance, GLR per hypothesis |
+
+The CSV columns depend on the plant (one per balance, stream or hypothesis); their layout does not.
+
+## results.json (schema 1.0)
+
+The structure is the same on every run. It is checked before it is written, and a run that would produce anything else fails instead.
+
+- Every key is always present. A section with nothing in it is `[]`, `{}` or `null`, never missing.
+- Times are ISO 8601 with the data's UTC offset, for example `2024-03-24T07:00:00+00:00`.
+- Numbers are plain JSON. A value that cannot be computed is `null`, never `NaN`.
+- Keys come in the order below.
+
+| Key | Contents |
+|---|---|
+| `schema_version` | `"1.0"`. Changes only when the format changes |
+| `tool` | `"mass-balance"` |
+| `version` | Version of the skill's scripts |
+| `plant` | Plant name from the model |
+| `inputs` | `history`, `tags` and `model` as written in the model, each with its SHA-256 checksum. Two runs with the same checksums used the same data and the same model |
+| `model` | The complete model the run used, as written. Every density, accuracy and estimate, with its `source` note |
+| `summary` | Counts: `findings`, `incidents`, `by_category`, `by_kind`, `balances`, `balances_within_stated_accuracy`, `drift_significant` |
+| `findings` | One finding per incident, plus one for significant drift. Same fields as the process-data-analytics skill (below) |
+| `data_quality` | `source`, `shape`, `start`, `end`, `grid`, `tags_loaded`, and per tag `bad_fraction`, `missing_fraction` and `frozen_stretches` |
+| `envelopes` | Each envelope: `id`, `equipment`, `in`, `out`, `inventories` |
+| `constraints` | The balances, by name |
+| `baseline` | `start` and `end` of the normal period |
+| `baseline_closure` | Per balance: `constraint`, `baseline_mean`, `baseline_sd`, `stated_uncertainty_1sigma`, `inflow`, `baseline_closure_pct`, `within_stated_accuracy`, `units` |
+| `volume_vs_mass` | Per envelope with volumetric meters: volume and mass in and out, and both gaps in % |
+| `reconciliation_baseline` | Per variable: `variable`, `description`, `measured`, `reconciled`, `sigma`, `mean_normalised_adjustment` |
+| `baseline_global_test` | `mean_statistic`, `dof`, `share_of_windows_failing_at_5pct` |
+| `detection` | `window`, `threshold`, `dof` |
+| `incidents` | The full detail of each incident (below) |
+| `drift` | Always the same keys (below) |
+| `notes` | Notes from building the balance |
+| `files` | The files this run wrote |
+
+### A finding
+
+| Field | Example | Meaning |
+|---|---|---|
+| `id` | `mass-balance-1` | Stable within one result. Cite it in the report |
+| `kind` | `meter_bias` | `meter_bias`, `density_meter_bias`, `density_relation_error`, `analyzer_bias`, `unmetered_loss` or `calibration_drift` |
+| `category` | `Instrument error` | `Instrument error`, `Material loss`, `Unresolved` (the data cannot separate two or more explanations) or `Calibration drift` |
+| `unit` | `overall` | The balance envelope |
+| `start`, `end`, `hours` | `2024-03-24T07:00:00+00:00` | The alarm window. The estimated onset is in `evidence` |
+| `severity` | `strong` | Peak detection statistic over its threshold: 10 times or more is `strong`, 3 times or more `moderate`, otherwise `weak`. How far beyond normal, not how dangerous. `null` for drift |
+| `tags` | `["FI-203", "LV-203.POS"]` | The instruments involved, including those of explanations that could not be ruled out. Can be empty for a loss to an uninstrumented route |
+| `summary` | "Meter error: FI-203 ... reading low by 203 kg/h. The balances left normal from Mar 24 at 7:00 ..." | One plain-language paragraph |
+| `statistic` | `{"name": "peak detection statistic (GLR)", "value": 316.6, "limit": 16.3}` | The headline number against its limit |
+| `evidence` | | Onset, verdict, magnitude and units, shape, share explained, the explanations with the same signature, alternatives, the likelihood ranking, `persisting`, and `notes` with the valve and utility checks |
+| `context_changes` | `[]` | Always empty here. Kept so findings match the analytics format |
+| `checks` | "Check FI-203 ... against its last calibration, a clamp-on meter or a tank gauge." | Field checks that would confirm or refute it |
+| `plots` | `["chart_closure.png", "chart_detection.png"]` | Charts that show it |
+
+### An incident
+
+`id` (same as its finding), `kind`, `category`, `severity`, `start`, `end`, `onset_estimate`, `peak_statistic`, `verdict`, `explained_by_verdict`, `magnitude`, `magnitude_units`, `magnitude_text`, `shape` (`step` or `ramp`), `best_by_balance`, `indistinguishable_by_balance`, `alternatives`, `ranking` (`hypothesis`, `mean_glr`, `size`), `persisting`, `tags`, `evidence` (sentences), `checks`.
+
+### Drift
+
+`assessed` (false when there was too little normal operation to judge), `significant`, `statistic`, `days`, `explained_by_best`, `slopes_per_day` and `change_over_record` per balance, `ranking`, `finding` and `runner_up` (sentences, `null` when not significant).
+
+## Changing the format
+
+Add keys rather than rename or remove them. A rename, a removal or a change of meaning raises `schema_version`. The format is defined in `scripts/massbal/result.py`, and `tests/mass_balance/test_mass_balance.py` checks it.

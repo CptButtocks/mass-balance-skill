@@ -200,3 +200,52 @@ def test_a_long_change_is_capped_and_does_not_hide_the_next():
     assert inc[0].persisting
     starts = [(i.start - idx[0]) / pd.Timedelta("1D") for i in inc]
     assert any(54 <= s <= 57 for s in starts), starts
+
+
+# -- the results.json format ---------------------------------------------------
+
+def test_results_json_has_the_fixed_format(tmp_path):
+    import json
+
+    from massbal import result as fmt
+    from massbal.report import write_report
+
+    m = _model(tmp_path, fault="product_meter_low", size=0.15)
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "chart_volume_vs_mass.png").write_bytes(b"stale")        # left over from an earlier run
+    res = run(m, out, base_dir=tmp_path)
+    write_report(res, out)
+    fmt.write(res["summary"], out)
+
+    def no_nan(x):
+        raise ValueError(f"non-standard JSON number {x}")
+
+    r = json.loads((out / "results.json").read_text(encoding="utf-8"), parse_constant=no_nan)
+    fmt.validate(r)
+    assert r["schema_version"] == fmt.SCHEMA_VERSION and r["tool"] == "mass-balance"
+    assert list(r)[:len(fmt.TOP_KEYS)] == list(fmt.TOP_KEYS)
+    assert r["model"]["plant"] == m["plant"] and r["inputs"]["history_sha256"]
+    assert r["summary"]["incidents"] == 1
+    f = r["findings"][0]
+    assert f["id"] == r["incidents"][0]["id"] == "mass-balance-1"
+    assert f["kind"] == "meter_bias" and f["category"] == "Instrument error"
+    assert "FI-103" in f["tags"] and f["checks"]
+    for t in (f["start"], f["end"], r["baseline"]["start"], r["data_quality"]["start"]):
+        assert "T" in t and pd.Timestamp(t).tzinfo is not None
+    assert set(r["drift"]) == set(fmt.DRIFT_KEYS)
+    assert set(r["files"]) <= set(fmt.OUTPUT_FILES) and "mass_balance_report.html" in r["files"]
+    if "chart_volume_vs_mass.png" in r["files"]:
+        assert (out / "chart_volume_vs_mass.png").read_bytes() != b"stale"
+
+
+def test_a_clean_run_still_has_every_key(tmp_path):
+    import json
+
+    from massbal import result as fmt
+
+    m = _model(tmp_path, fault=None, days=15)
+    run(m, tmp_path / "out", base_dir=tmp_path)
+    r = json.loads((tmp_path / "out" / "results.json").read_text(encoding="utf-8"))
+    fmt.validate(r)
+    assert r["findings"] == [] and r["incidents"] == [] and r["summary"]["findings"] == 0

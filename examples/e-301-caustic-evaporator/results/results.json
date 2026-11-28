@@ -1,10 +1,924 @@
 {
+  "schema_version": "1.0",
+  "tool": "mass-balance",
+  "version": "0.2.0",
   "plant": "E-301 Caustic Soda Evaporator",
+  "inputs": {
+    "history": "data/historian_10s.parquet",
+    "history_sha256": "43c6e125b2e14ba66ea4586d7488754f8386f80457a03bea5299b0fc1571de78",
+    "tags": "data/tags.csv",
+    "tags_sha256": "64c168f0b59189a5b72d0c0e70c9e0ae863e1d34d06f383d1c26343b270a0a6f",
+    "model": "model.json",
+    "model_sha256": "73529678d62f62901c5bb0eab3d03c40fd45864cbebbdd40e6446aac81a8955f"
+  },
+  "model": {
+    "plant": "E-301 Caustic Soda Evaporator",
+    "data": {
+      "history": "data/historian_10s.parquet",
+      "tags": "data/tags.csv",
+      "kg": "kg-work/kg",
+      "grid": "1min"
+    },
+    "components": [
+      "NaOH"
+    ],
+    "streams": [
+      {
+        "id": "S01",
+        "name": "E-301 -> E-302",
+        "from": "E-301",
+        "to": "E-302",
+        "service": "water vapour",
+        "utility": false,
+        "include": true,
+        "kg_items": [],
+        "machines": [],
+        "flow": null,
+        "estimate": "internal",
+        "valves": []
+      },
+      {
+        "id": "S02",
+        "name": "E-301 -> E-301H",
+        "from": "E-301",
+        "to": "E-301H",
+        "service": "circulating liquor",
+        "utility": false,
+        "include": true,
+        "kg_items": [],
+        "machines": [
+          "P-301"
+        ],
+        "flow": null,
+        "estimate": "internal",
+        "valves": []
+      },
+      {
+        "id": "S03",
+        "name": "E-301 -> 50 % caustic to storage",
+        "from": "E-301",
+        "to": "BOUNDARY:50 CAUSTIC TO STORAGE",
+        "service": "50 % caustic",
+        "utility": false,
+        "include": true,
+        "kg_items": [
+          "LV-203",
+          "FT-203"
+        ],
+        "machines": [
+          "P-302"
+        ],
+        "flow": {
+          "tag": "FI-203",
+          "units": "kg/h",
+          "basis": "mass",
+          "meter": "coriolis",
+          "accuracy_pct": 0.15
+        },
+        "temperature": {
+          "tag": "TI-203",
+          "units": "degC"
+        },
+        "density_reading": {
+          "tag": "DIC-203.PV",
+          "units": "kg/m3"
+        },
+        "composition": {
+          "NaOH": {
+            "tag": "AI-203",
+            "units": "wt%",
+            "accuracy_abs": 0.3
+          }
+        },
+        "valves": [
+          {
+            "tag": "LV-203",
+            "position_tag": "LV-203.POS"
+          }
+        ]
+      },
+      {
+        "id": "S04",
+        "name": "E-301H -> E-301",
+        "from": "E-301H",
+        "to": "E-301",
+        "service": "circulating liquor",
+        "utility": false,
+        "include": true,
+        "kg_items": [],
+        "machines": [],
+        "flow": null,
+        "estimate": "internal",
+        "valves": []
+      },
+      {
+        "id": "S05",
+        "name": "E-301H -> steam condensate to boiler house",
+        "from": "E-301H",
+        "to": "BOUNDARY:STEAM CONDENSATE TO BOILER HOUSE",
+        "service": "steam condensate",
+        "utility": true,
+        "include": false,
+        "kg_items": [
+          "P01.ST1"
+        ],
+        "machines": [],
+        "flow": null,
+        "valves": [],
+        "exclude_reason": "utility (confirm)"
+      },
+      {
+        "id": "S06",
+        "name": "E-302 -> to vacuum package (non-condensables)",
+        "from": "E-302",
+        "to": "BOUNDARY:TO VACUUM PACKAGE NON-CONDENSABLES",
+        "service": "non-condensables",
+        "utility": false,
+        "include": true,
+        "kg_items": [],
+        "machines": [],
+        "flow": null,
+        "estimate": {
+          "value_kgh": 19.0,
+          "sigma_kgh": 15.0,
+          "source": "PROCESS_DESCRIPTION 3: about 19 kg/h, roughly 0.4 % of vapour"
+        },
+        "valves": [],
+        "composition": {
+          "NaOH": {
+            "value": 0.0
+          }
+        }
+      },
+      {
+        "id": "S07",
+        "name": "E-302 -> CW return",
+        "from": "E-302",
+        "to": "BOUNDARY:CW RETURN",
+        "service": "cooling water return",
+        "utility": true,
+        "include": false,
+        "kg_items": [],
+        "machines": [],
+        "flow": null,
+        "valves": [],
+        "exclude_reason": "utility (confirm)"
+      },
+      {
+        "id": "S08",
+        "name": "E-302 -> D-302",
+        "from": "E-302",
+        "to": "D-302",
+        "service": "process condensate",
+        "utility": false,
+        "include": true,
+        "kg_items": [],
+        "machines": [],
+        "flow": null,
+        "estimate": "internal",
+        "valves": []
+      },
+      {
+        "id": "S09",
+        "name": "D-302 -> process condensate to cell room",
+        "from": "D-302",
+        "to": "BOUNDARY:PROCESS CONDENSATE TO CELL ROOM",
+        "service": "process condensate",
+        "utility": false,
+        "include": true,
+        "kg_items": [
+          "LV-302",
+          "FT-302"
+        ],
+        "machines": [
+          "P-303"
+        ],
+        "flow": {
+          "tag": "FI-302",
+          "units": "m3/h",
+          "basis": "volume",
+          "meter": "magnetic",
+          "accuracy_pct": 0.5
+        },
+        "temperature": {
+          "tag": "TI-302",
+          "units": "degC"
+        },
+        "density": {
+          "correlation": "linear_wT",
+          "params": {
+            "a": 1000.0,
+            "b": 1100.0,
+            "c": 0.00045,
+            "Tref": 20.0
+          },
+          "w": {
+            "value": 0.0
+          },
+          "T": {
+            "tag": "TI-302",
+            "units": "degC"
+          },
+          "accuracy_abs": 1.0
+        },
+        "valves": [
+          {
+            "tag": "LV-302",
+            "position_tag": "LV-302.POS"
+          }
+        ],
+        "composition": {
+          "NaOH": {
+            "value": 0.0,
+            "note": "trace entrainment only, a few ppm"
+          }
+        }
+      },
+      {
+        "id": "S10",
+        "name": "cell liquor 32 % NaOH from P-201 -> E-301",
+        "from": "BOUNDARY:CELL LIQUOR 32 NAOH FROM P-201",
+        "to": "E-301",
+        "service": "cell liquor 32 % NaOH",
+        "utility": false,
+        "include": true,
+        "kg_items": [
+          "FV-201",
+          "FT-201"
+        ],
+        "machines": [],
+        "flow": {
+          "tag": "FIC-201.PV",
+          "units": "m3/h",
+          "basis": "volume",
+          "meter": "magnetic",
+          "accuracy_pct": 0.5
+        },
+        "temperature": {
+          "tag": "TI-201",
+          "units": "degC"
+        },
+        "density": {
+          "tag": "DI-201",
+          "units": "kg/m3",
+          "accuracy_abs": 1.0
+        },
+        "composition": {
+          "NaOH": {
+            "tag": "AI-201",
+            "units": "wt%",
+            "accuracy_abs": 0.3
+          }
+        },
+        "density_check": {
+          "correlation": "linear_wT",
+          "params": {
+            "a": 1000.0,
+            "b": 1100.0,
+            "c": 0.00045,
+            "Tref": 20.0
+          },
+          "w": {
+            "tag": "AI-201",
+            "units": "wt%"
+          },
+          "T": {
+            "tag": "TI-201",
+            "units": "degC"
+          },
+          "accuracy_abs": 13.0,
+          "source": "PROCESS_DESCRIPTION 4.1: agrees with published tables to about 1 %"
+        },
+        "valves": [
+          {
+            "tag": "FV-201",
+            "position_tag": "FV-201.POS"
+          }
+        ]
+      },
+      {
+        "id": "S11",
+        "name": "CW supply -> E-302",
+        "from": "BOUNDARY:CW SUPPLY",
+        "to": "E-302",
+        "service": "cooling water supply",
+        "utility": true,
+        "include": false,
+        "kg_items": [],
+        "machines": [],
+        "flow": null,
+        "temperature": {
+          "tag": "TI-501",
+          "units": "degC"
+        },
+        "valves": [],
+        "exclude_reason": "utility (confirm)"
+      },
+      {
+        "id": "S12",
+        "name": "steam header -> E-301H",
+        "from": "BOUNDARY:STEAM HEADER",
+        "to": "E-301H",
+        "service": "steam",
+        "utility": true,
+        "include": false,
+        "kg_items": [
+          "FT-401",
+          "FV-401"
+        ],
+        "machines": [],
+        "flow": {
+          "tag": "FIC-401.PV",
+          "units": "kg/h",
+          "basis": "mass",
+          "meter": "vortex",
+          "accuracy_pct": 1.0
+        },
+        "valves": [
+          {
+            "tag": "FV-401",
+            "position_tag": "FV-401.POS"
+          }
+        ],
+        "exclude_reason": "utility (confirm)"
+      }
+    ],
+    "inventories": [
+      {
+        "equipment": "E-301",
+        "level": {
+          "tag": "LIC-201.PV",
+          "units": "m",
+          "accuracy_abs": 0.005
+        },
+        "geometry": {
+          "type": "vertical_cylinder",
+          "diameter_m": 2.0,
+          "fixed_volume_m3": 2.0
+        },
+        "density": {
+          "correlation": "linear_wT",
+          "params": {
+            "a": 1000.0,
+            "b": 1100.0,
+            "c": 0.00045,
+            "Tref": 20.0
+          },
+          "w": {
+            "tag": "AI-203",
+            "units": "wt%"
+          },
+          "T": {
+            "tag": "TI-202",
+            "units": "degC"
+          },
+          "accuracy_abs": 13.0
+        },
+        "composition": {
+          "same_as_stream": "S03"
+        }
+      },
+      {
+        "equipment": "D-302",
+        "level": {
+          "tag": "LIC-302.PV",
+          "units": "m",
+          "accuracy_abs": 0.01
+        },
+        "geometry": {
+          "type": "vertical_cylinder",
+          "diameter_m": 1.2,
+          "fixed_volume_m3": 0.0
+        },
+        "density": {
+          "correlation": "linear_wT",
+          "params": {
+            "a": 1000.0,
+            "b": 1100.0,
+            "c": 0.00045,
+            "Tref": 20.0
+          },
+          "w": {
+            "value": 0.0
+          },
+          "T": {
+            "tag": "TI-302",
+            "units": "degC"
+          },
+          "accuracy_abs": 1.0
+        },
+        "composition": {
+          "NaOH": {
+            "value": 0.0
+          }
+        }
+      }
+    ],
+    "envelopes": [
+      {
+        "id": "overall",
+        "equipment": [
+          "D-302",
+          "E-301",
+          "E-301H",
+          "E-302"
+        ],
+        "watch_tags": [
+          "AI-402"
+        ],
+        "note": "every process item on the drawing; confirm"
+      }
+    ],
+    "windows": {
+      "balance": "1h",
+      "detect": "24h"
+    },
+    "baseline": {
+      "start": "2024-03-01 06:00:00+00:00",
+      "end": "2024-03-15 06:00:00+00:00",
+      "source": "PROCESS_DESCRIPTION: the first 14 days are normal, steady operation"
+    },
+    "notes": []
+  },
+  "summary": {
+    "findings": 6,
+    "incidents": 5,
+    "by_category": {
+      "Instrument error": 3,
+      "Material loss": 2,
+      "Calibration drift": 1
+    },
+    "by_kind": {
+      "meter_bias": 1,
+      "unmetered_loss": 2,
+      "density_meter_bias": 1,
+      "analyzer_bias": 1,
+      "calibration_drift": 1
+    },
+    "balances": 3,
+    "balances_within_stated_accuracy": 3,
+    "drift_significant": true
+  },
+  "findings": [
+    {
+      "id": "mass-balance-1",
+      "kind": "meter_bias",
+      "category": "Instrument error",
+      "unit": "overall",
+      "start": "2024-03-24T07:00:00+00:00",
+      "end": "2024-03-31T03:00:00+00:00",
+      "hours": 164.0,
+      "severity": "strong",
+      "tags": [
+        "FI-203",
+        "LV-203.POS"
+      ],
+      "summary": "Meter error: FI-203 (E-301 -> 50 % caustic to storage) reading low by 203 kg/h. The balances left normal from Mar 24 at 7:00 to Mar 31 at 3:00 (164 h), with the onset estimated at Mar 23 at 18:00. Size -203.3 kg/h (step). This explanation accounts for 100 % of the change in the balances.",
+      "statistic": {
+        "name": "peak detection statistic (GLR)",
+        "value": 316.6438192715783,
+        "limit": 16.26623619623813
+      },
+      "evidence": {
+        "onset_estimate": "2024-03-23T18:00:00+00:00",
+        "verdict": "Meter error: FI-203 (E-301 -> 50 % caustic to storage) reading low by 203 kg/h",
+        "magnitude": -203.25104752075035,
+        "magnitude_units": "kg/h",
+        "shape": "step",
+        "explained_by_verdict": 0.9991116479201072,
+        "best_by_balance": "unmetered loss of liquid from E-301",
+        "indistinguishable_by_balance": [
+          "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)"
+        ],
+        "alternatives": [],
+        "ranking": [
+          {
+            "hypothesis": "unmetered loss of liquid from E-301",
+            "mean_glr": 247.97129895205495,
+            "size": 203.25684088904762
+          },
+          {
+            "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
+            "mean_glr": 247.97012370892858,
+            "size": -203.2564150121802
+          },
+          {
+            "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
+            "mean_glr": 204.15932622878412,
+            "size": 0.12773344877797937
+          },
+          {
+            "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
+            "mean_glr": 102.61952279000042,
+            "size": -0.0869484794715005
+          },
+          {
+            "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
+            "mean_glr": 102.61952279000042,
+            "size": -17.930505514304677
+          },
+          {
+            "hypothesis": "unmetered loss of liquid from D-302",
+            "mean_glr": 102.61952279000042,
+            "size": 86.15515788452491
+          }
+        ],
+        "persisting": false,
+        "notes": [
+          "FI-203 changed by -263 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -0.50 and implies -77.1. Meter and valve disagree: the reading is not following the flow the valve passes.",
+          "The balance alone could not separate unmetered loss of liquid from E-301 from bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h); the evidence above decided it."
+        ]
+      },
+      "context_changes": [],
+      "checks": [
+        "Check FI-203 (E-301 -> 50 % caustic to storage) against its last calibration, a clamp-on meter or a tank gauge.",
+        "Trend FI-203 against its valve position (LV-203.POS) over the incident."
+      ],
+      "plots": [
+        "chart_closure.png",
+        "chart_detection.png"
+      ]
+    },
+    {
+      "id": "mass-balance-2",
+      "kind": "unmetered_loss",
+      "category": "Material loss",
+      "unit": "overall",
+      "start": "2024-04-11T06:00:00+00:00",
+      "end": "2024-04-15T23:00:00+00:00",
+      "hours": 113.0,
+      "severity": "moderate",
+      "tags": [],
+      "summary": "Real loss of about 127 kg/h of liquid from E-301 (not metered). The balances left normal from Apr 11 at 6:00 to Apr 15 at 23:00 (113 h), with the onset estimated at Apr 10 at 11:00. Size +127.2 kg/h (step). This explanation accounts for 100 % of the change in the balances.",
+      "statistic": {
+        "name": "peak detection statistic (GLR)",
+        "value": 137.3262496165888,
+        "limit": 16.26623619623813
+      },
+      "evidence": {
+        "onset_estimate": "2024-04-10T11:00:00+00:00",
+        "verdict": "Real loss of about 127 kg/h of liquid from E-301 (not metered)",
+        "magnitude": 127.18298957012216,
+        "magnitude_units": "kg/h",
+        "shape": "step",
+        "explained_by_verdict": 0.9988942534596046,
+        "best_by_balance": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
+        "indistinguishable_by_balance": [
+          "unmetered loss of liquid from E-301"
+        ],
+        "alternatives": [],
+        "ranking": [
+          {
+            "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
+            "mean_glr": 92.74921337771674,
+            "size": -127.46415108178974
+          },
+          {
+            "hypothesis": "unmetered loss of liquid from E-301",
+            "mean_glr": 92.74896233207053,
+            "size": 127.46337086430209
+          },
+          {
+            "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
+            "mean_glr": 79.55583148185868,
+            "size": 0.08218740866553352
+          },
+          {
+            "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
+            "mean_glr": 42.85997494486466,
+            "size": -0.058090760903502896
+          },
+          {
+            "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
+            "mean_glr": 42.85997494486466,
+            "size": -11.97947008437131
+          },
+          {
+            "hypothesis": "unmetered loss of liquid from D-302",
+            "mean_glr": 42.85997494486466,
+            "size": 57.56073835556758
+          }
+        ],
+        "persisting": false,
+        "notes": [
+          "FI-203 changed by -133 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -0.77 and implies -120. Meter and valve agree: FI-203 reads the real flow.",
+          "No utility-side measurement moved: the loss is to a route with no instrument (drain, vent, seal, spill).",
+          "The balance alone could not separate bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) from unmetered loss of liquid from E-301; the evidence above decided it."
+        ]
+      },
+      "context_changes": [],
+      "checks": [
+        "Walk down D-302, E-301, E-301H, E-302: drains, vents, sample points, seals and relief valves.",
+        "Check the utility-side measurements (AI-402) for process material, and take a sample of the utility return."
+      ],
+      "plots": [
+        "chart_closure.png",
+        "chart_detection.png"
+      ]
+    },
+    {
+      "id": "mass-balance-3",
+      "kind": "density_meter_bias",
+      "category": "Instrument error",
+      "unit": "overall",
+      "start": "2024-04-28T06:00:00+00:00",
+      "end": "2024-05-02T01:00:00+00:00",
+      "hours": 91.0,
+      "severity": "moderate",
+      "tags": [
+        "DI-201"
+      ],
+      "summary": "Meter error: density DI-201 (cell liquor 32 % NaOH from P-201 -> E-301) reading high by 3.54 kg/m3. The balances left normal from Apr 28 at 6:00 to May 2 at 1:00 (91 h), with the onset estimated at Apr 26 at 20:00. Size +3.5 kg/m3 (growing). This explanation accounts for 100 % of the change in the balances.",
+      "statistic": {
+        "name": "peak detection statistic (GLR)",
+        "value": 108.5368373331413,
+        "limit": 16.26623619623813
+      },
+      "evidence": {
+        "onset_estimate": "2024-04-26T20:00:00+00:00",
+        "verdict": "Meter error: density DI-201 (cell liquor 32 % NaOH from P-201 -> E-301) reading high by 3.54 kg/m3",
+        "magnitude": 3.5366209503884054,
+        "magnitude_units": "kg/m3",
+        "shape": "growing",
+        "explained_by_verdict": 0.9952982883467699,
+        "best_by_balance": "bias on cell liquor 32 % NaOH from P-201 -> E-301: density (kg/m3)",
+        "indistinguishable_by_balance": [],
+        "alternatives": [],
+        "ranking": [
+          {
+            "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: density (kg/m3)",
+            "mean_glr": 53.451786199888424,
+            "size": 3.5654292550101125
+          },
+          {
+            "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: NaOH (AI-201, mass fraction)",
+            "mean_glr": 18.792789535914668,
+            "size": -0.0014832449780745282
+          },
+          {
+            "hypothesis": "unmetered loss of liquid from E-301",
+            "mean_glr": 4.081010175875201,
+            "size": 23.228252618548275
+          },
+          {
+            "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
+            "mean_glr": 4.080694740786555,
+            "size": -23.22790817888267
+          },
+          {
+            "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
+            "mean_glr": 2.2947981533534474,
+            "size": 0.011367235470904818
+          },
+          {
+            "hypothesis": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
+            "mean_glr": 1.8130633393933466,
+            "size": -0.0006015965495811352
+          }
+        ],
+        "persisting": false,
+        "notes": []
+      },
+      "context_changes": [],
+      "checks": [
+        "Compare DI-201 (cell liquor 32 % NaOH from P-201 -> E-301) with a lab density on a sample taken at the same time."
+      ],
+      "plots": [
+        "chart_closure.png",
+        "chart_detection.png"
+      ]
+    },
+    {
+      "id": "mass-balance-4",
+      "kind": "analyzer_bias",
+      "category": "Instrument error",
+      "unit": "overall",
+      "start": "2024-05-14T23:00:00+00:00",
+      "end": "2024-05-18T07:00:00+00:00",
+      "hours": 80.0,
+      "severity": "moderate",
+      "tags": [
+        "AI-203"
+      ],
+      "summary": "Analyzer error: AI-203 (NaOH in E-301 -> 50 % caustic to storage) reading high by 0.28 wt%. The balances left normal from May 14 at 23:00 to May 18 at 7:00 (80 h), with the onset estimated at May 12 at 3:00. Size +0.28 wt% (growing). This explanation accounts for 100 % of the change in the balances.",
+      "statistic": {
+        "name": "peak detection statistic (GLR)",
+        "value": 58.71658858365647,
+        "limit": 16.26623619623813
+      },
+      "evidence": {
+        "onset_estimate": "2024-05-12T03:00:00+00:00",
+        "verdict": "Analyzer error: AI-203 (NaOH in E-301 -> 50 % caustic to storage) reading high by 0.28 wt%",
+        "magnitude": 0.0027817976825728376,
+        "magnitude_units": "mass fraction",
+        "shape": "growing",
+        "explained_by_verdict": 0.9954627092389637,
+        "best_by_balance": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
+        "indistinguishable_by_balance": [],
+        "alternatives": [],
+        "ranking": [
+          {
+            "hypothesis": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
+            "mean_glr": 27.33550257519029,
+            "size": 0.0029510894369882143
+          },
+          {
+            "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
+            "mean_glr": 17.330571436295834,
+            "size": -0.029751219810503028
+          },
+          {
+            "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
+            "mean_glr": 17.330571436295834,
+            "size": -6.135293154199067
+          },
+          {
+            "hypothesis": "unmetered loss of liquid from D-302",
+            "mean_glr": 17.330571436295834,
+            "size": 29.47976842851234
+          },
+          {
+            "hypothesis": "unmetered loss of component-free material (e.g. vapour or water) from overall",
+            "mean_glr": 17.330571436295834,
+            "size": 29.47976842851234
+          },
+          {
+            "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: NaOH (AI-201, mass fraction)",
+            "mean_glr": 13.400973072879427,
+            "size": -0.0012641531567311407
+          }
+        ],
+        "persisting": false,
+        "notes": []
+      },
+      "context_changes": [],
+      "checks": [
+        "Take a lab sample at AI-203 (NaOH in E-301 -> 50 % caustic to storage) and compare it with the analyzer reading."
+      ],
+      "plots": [
+        "chart_closure.png",
+        "chart_detection.png"
+      ]
+    },
+    {
+      "id": "mass-balance-5",
+      "kind": "unmetered_loss",
+      "category": "Material loss",
+      "unit": "overall",
+      "start": "2024-05-21T01:00:00+00:00",
+      "end": "2024-05-28T01:00:00+00:00",
+      "hours": 168.0,
+      "severity": "strong",
+      "tags": [],
+      "summary": "Real loss of about 202 kg/h of liquid from E-301 (not metered). The balances left normal from May 21 at 1:00 to May 28 at 1:00 (168 h), with the onset estimated at May 20 at 13:00. Size +201.7 kg/h (step). This explanation accounts for 100 % of the change in the balances.",
+      "statistic": {
+        "name": "peak detection statistic (GLR)",
+        "value": 314.9139092581736,
+        "limit": 16.26623619623813
+      },
+      "evidence": {
+        "onset_estimate": "2024-05-20T13:00:00+00:00",
+        "verdict": "Real loss of about 202 kg/h of liquid from E-301 (not metered)",
+        "magnitude": 201.71422098071412,
+        "magnitude_units": "kg/h",
+        "shape": "step",
+        "explained_by_verdict": 0.9989280993279488,
+        "best_by_balance": "unmetered loss of liquid from E-301",
+        "indistinguishable_by_balance": [
+          "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)"
+        ],
+        "alternatives": [],
+        "ranking": [
+          {
+            "hypothesis": "unmetered loss of liquid from E-301",
+            "mean_glr": 241.97154640410236,
+            "size": 201.7369423161513
+          },
+          {
+            "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
+            "mean_glr": 241.97038637194433,
+            "size": -201.7360267429489
+          },
+          {
+            "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
+            "mean_glr": 199.20484240123034,
+            "size": 0.12484303096903271
+          },
+          {
+            "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
+            "mean_glr": 100.21733881012364,
+            "size": -0.08429177052084814
+          },
+          {
+            "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
+            "mean_glr": 100.21733881012364,
+            "size": -17.382639297677063
+          },
+          {
+            "hypothesis": "unmetered loss of liquid from D-302",
+            "mean_glr": 100.21733881012364,
+            "size": 83.52268885817801
+          }
+        ],
+        "persisting": false,
+        "notes": [
+          "FI-203 changed by -198 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -1.18 and implies -182. Meter and valve agree: FI-203 reads the real flow.",
+          "AI-402 moved +41 standard deviations from baseline during the incident: material may be leaving through that route."
+        ]
+      },
+      "context_changes": [],
+      "checks": [
+        "Walk down D-302, E-301, E-301H, E-302: drains, vents, sample points, seals and relief valves.",
+        "Check the utility-side measurements (AI-402) for process material, and take a sample of the utility return."
+      ],
+      "plots": [
+        "chart_closure.png",
+        "chart_detection.png"
+      ]
+    },
+    {
+      "id": "mass-balance-6",
+      "kind": "calibration_drift",
+      "category": "Calibration drift",
+      "unit": "overall",
+      "start": "2024-03-01T06:00:00+00:00",
+      "end": "2024-05-30T06:00:00+00:00",
+      "hours": 2143.0,
+      "severity": null,
+      "tags": [
+        "AI-203"
+      ],
+      "summary": "Slow drift over the record, outside the incidents. Best explanation: Analyzer error: AI-203 (NaOH in E-301 -> 50 % caustic to storage) reading high by 2.55 wt% by the end of 89 days, growing steadily. Next best: Analyzer error: AI-201 (NaOH in cell liquor 32 % NaOH from P-201 -> E-301) reading low by 1.42 wt%. A candidate for the next calibration round, not a fault.",
+      "statistic": {
+        "name": "drift likelihood ratio",
+        "value": 1847.615194494655,
+        "limit": null
+      },
+      "evidence": {
+        "explained_by_best": 0.8204938316652028,
+        "slopes_per_day": {
+          "overall: total mass": 0.010498446506673245,
+          "overall: NaOH": -0.047848848407038534,
+          "S10: measured density vs relation": 0.09915355105119704
+        },
+        "change_over_record": {
+          "overall: total mass": 0.9374237859916985,
+          "overall: NaOH": -4.2725034223451495,
+          "S10: measured density vs relation": 8.853585829279803
+        },
+        "ranking": [
+          {
+            "key": "bias:S03.w.NaOH",
+            "hypothesis": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
+            "glr": 1515.9568703737682,
+            "rate_per_day": 0.00028564543000349706,
+            "units": "mass fraction"
+          },
+          {
+            "key": "bias:S10.w.NaOH",
+            "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: NaOH (AI-201, mass fraction)",
+            "glr": 1401.564391615611,
+            "rate_per_day": -0.00015877170073641409,
+            "units": "mass fraction"
+          },
+          {
+            "key": "loss:overall:D-302",
+            "hypothesis": "unmetered loss of liquid from D-302",
+            "glr": 1227.3573437381035,
+            "rate_per_day": 3.1459581495339264,
+            "units": "kg/h"
+          },
+          {
+            "key": "loss_solvent:overall",
+            "hypothesis": "unmetered loss of component-free material (e.g. vapour or water) from overall",
+            "glr": 1227.3573437381035,
+            "rate_per_day": 3.1459581495339264,
+            "units": "kg/h"
+          },
+          {
+            "key": "bias:S09.flow",
+            "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
+            "glr": 1227.357343738103,
+            "rate_per_day": -0.003174926310849261,
+            "units": "m3/h"
+          }
+        ],
+        "runner_up": "Analyzer error: AI-201 (NaOH in cell liquor 32 % NaOH from P-201 -> E-301) reading low by 1.42 wt%"
+      },
+      "context_changes": [],
+      "checks": [
+        "Take a lab sample at AI-203 (NaOH in E-301 -> 50 % caustic to storage) and compare it with the analyzer reading."
+      ],
+      "plots": [
+        "chart_closure.png"
+      ]
+    }
+  ],
   "data_quality": {
     "source": "data/historian_10s.parquet",
     "shape": "long",
-    "start": "2024-03-01 06:00:00+00:00",
-    "end": "2024-05-30 06:00:00+00:00",
+    "start": "2024-03-01T06:00:00+00:00",
+    "end": "2024-05-30T06:00:00+00:00",
     "grid": "1min",
     "tags_loaded": 20,
     "bad_fraction": {
@@ -39,8 +953,8 @@
     "frozen_stretches": {
       "FI-203": [
         [
-          "2024-05-29 00:38:00+00:00",
-          "2024-05-29 08:26:00+00:00"
+          "2024-05-29T00:38:00+00:00",
+          "2024-05-29T08:26:00+00:00"
         ]
       ]
     }
@@ -74,8 +988,8 @@
     "S10: measured density vs relation"
   ],
   "baseline": {
-    "start": "2024-03-01 06:00:00+00:00",
-    "end": "2024-03-15 06:00:00+00:00"
+    "start": "2024-03-01T06:00:00+00:00",
+    "end": "2024-03-15T06:00:00+00:00"
   },
   "baseline_closure": [
     {
@@ -130,109 +1044,109 @@
       "variable": "S03.flow",
       "description": "E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
       "measured": 8468.06588709175,
-      "reconciled": 8468.135172270271,
+      "reconciled": 8468.135172270604,
       "sigma": 6.3512081579022075,
-      "mean_normalised_adjustment": -0.0692056067220366
+      "mean_normalised_adjustment": -0.06920560702990856
     },
     {
       "variable": "S03.w.NaOH",
       "description": "E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
       "measured": 0.4987988644422966,
-      "reconciled": 0.49842673942236393,
+      "reconciled": 0.49842673942225496,
       "sigma": 0.0014999999999999996,
-      "mean_normalised_adjustment": 0.4989540730007136
+      "mean_normalised_adjustment": 0.4989540731448742
     },
     {
       "variable": "S06.flow",
       "description": "E-302 -> to vacuum package (non-condensables): estimated, unmetered (kg/h)",
       "measured": 19.0,
-      "reconciled": 21.587027283024486,
+      "reconciled": 21.5870272673903,
       "sigma": 15.0,
-      "mean_normalised_adjustment": -0.4714189729557563
+      "mean_normalised_adjustment": -0.47141897011680894
     },
     {
       "variable": "S09.flow",
       "description": "D-302 -> process condensate to cell room: FI-302 (m3/h)",
       "measured": 4.750382110422992,
-      "reconciled": 4.751989585873862,
+      "reconciled": 4.751989585875317,
       "sigma": 0.011875446812819669,
-      "mean_normalised_adjustment": -0.4714467046282466
+      "mean_normalised_adjustment": -0.4714467050624084
     },
     {
       "variable": "S09.rho",
       "description": "D-302 -> process condensate to cell room: density (kg/m3)",
       "measured": 992.550419665872,
-      "reconciled": 992.564084009194,
+      "reconciled": 992.5640840092065,
       "sigma": 0.5,
-      "mean_normalised_adjustment": -0.4721019702186505
+      "mean_normalised_adjustment": -0.4721019706568399
     },
     {
       "variable": "S10.flow",
       "description": "cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
       "measured": 10.00100802037085,
-      "reconciled": 9.99667115059362,
+      "reconciled": 9.996671150586177,
       "sigma": 0.025002580370531827,
-      "mean_normalised_adjustment": 0.22166445057999729
+      "mean_normalised_adjustment": 0.2216644509647803
     },
     {
       "variable": "S10.rho",
       "description": "cell liquor 32 % NaOH from P-201 -> E-301: density (kg/m3)",
       "measured": 1321.4490470985318,
-      "reconciled": 1321.4363966405024,
+      "reconciled": 1321.4363966404812,
       "sigma": 0.5,
-      "mean_normalised_adjustment": 0.1783269499223242
+      "mean_normalised_adjustment": 0.1783269502239113
     },
     {
       "variable": "S10.rho_rel_err",
       "description": "cell liquor 32 % NaOH from P-201 -> E-301: density relation error (kg/m3)",
       "measured": 0.0,
-      "reconciled": -0.04598660840682991,
+      "reconciled": -0.04598660859581024,
       "sigma": 6.5,
-      "mean_normalised_adjustment": 0.007189753408279072
+      "mean_normalised_adjustment": 0.007189753437825323
     },
     {
       "variable": "S10.w.NaOH",
       "description": "cell liquor 32 % NaOH from P-201 -> E-301: NaOH (AI-201, mass fraction)",
       "measured": 0.3188095630877009,
-      "reconciled": 0.3193891607056304,
+      "reconciled": 0.31938916070578616,
       "sigma": 0.0014999999999999996,
-      "mean_normalised_adjustment": -0.5021624586779846
+      "mean_normalised_adjustment": -0.5021624588136764
     },
     {
       "variable": "E-301.acc",
       "description": "E-301: accumulation (kg/h)",
       "measured": -0.33563616775361504,
-      "reconciled": 2.937523944349423,
+      "reconciled": 2.9375239474176555,
       "sigma": 16.872303517697247,
-      "mean_normalised_adjustment": -0.4714189527004235
+      "mean_normalised_adjustment": -0.4714189531407743
     },
     {
       "variable": "E-301.acc.NaOH",
       "description": "E-301: NaOH accumulation (kg/h)",
       "measured": -0.0182650223686478,
-      "reconciled": -1.4520508111035912,
+      "reconciled": -1.452050811497238,
       "sigma": 8.569188604484628,
-      "mean_normalised_adjustment": 0.49909863765215856
+      "mean_normalised_adjustment": 0.4990986377896185
     },
     {
       "variable": "D-302.acc",
       "description": "D-302: accumulation (kg/h)",
       "measured": 0.0032684079574873746,
-      "reconciled": 0.7251867593345805,
+      "reconciled": 0.7251867599998346,
       "sigma": 7.923823537382531,
-      "mean_normalised_adjustment": -0.4714189526025044
+      "mean_normalised_adjustment": -0.4714189530353566
     },
     {
       "variable": "D-302.acc.NaOH",
       "description": "D-302: NaOH accumulation (kg/h)",
       "measured": 0.0,
-      "reconciled": -1.952562158843597e-14,
+      "reconciled": -1.952562159393398e-14,
       "sigma": 1.0000000000000002e-06,
-      "mean_normalised_adjustment": 0.49909863762324713
+      "mean_normalised_adjustment": 0.4990986377641908
     }
   ],
   "baseline_global_test": {
-    "mean_statistic": 2.9281141180233266,
+    "mean_statistic": 2.928114118023327,
     "dof": 3,
     "share_of_windows_failing_at_5pct": 0.05952380952380952
   },
@@ -243,13 +1157,17 @@
   },
   "incidents": [
     {
-      "start": "2024-03-24 07:00:00+00:00",
-      "end": "2024-03-31 03:00:00+00:00",
-      "onset_estimate": "2024-03-23 18:00:00+00:00",
-      "peak_statistic": 316.64381927157865,
+      "id": "mass-balance-1",
+      "kind": "meter_bias",
+      "category": "Instrument error",
+      "severity": "strong",
+      "start": "2024-03-24T07:00:00+00:00",
+      "end": "2024-03-31T03:00:00+00:00",
+      "onset_estimate": "2024-03-23T18:00:00+00:00",
+      "peak_statistic": 316.6438192715783,
       "verdict": "Meter error: FI-203 (E-301 -> 50 % caustic to storage) reading low by 203 kg/h",
-      "explained_by_verdict": 0.9991116479201073,
-      "magnitude": -203.25104752075043,
+      "explained_by_verdict": 0.9991116479201072,
+      "magnitude": -203.25104752075035,
       "magnitude_units": "kg/h",
       "magnitude_text": "-203.3 kg/h",
       "shape": "step",
@@ -257,52 +1175,65 @@
       "indistinguishable_by_balance": [
         "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)"
       ],
+      "alternatives": [],
       "ranking": [
         {
           "hypothesis": "unmetered loss of liquid from E-301",
-          "mean_glr": 247.97129895205512,
-          "size": 203.25684088904777
+          "mean_glr": 247.97129895205495,
+          "size": 203.25684088904762
         },
         {
           "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
-          "mean_glr": 247.97012370892878,
-          "size": -203.25641501218036
+          "mean_glr": 247.97012370892858,
+          "size": -203.2564150121802
         },
         {
           "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
-          "mean_glr": 204.15932622878447,
-          "size": 0.12773344877797957
+          "mean_glr": 204.15932622878412,
+          "size": 0.12773344877797937
         },
         {
           "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
-          "mean_glr": 102.61952279000077,
-          "size": -0.08694847947150078
+          "mean_glr": 102.61952279000042,
+          "size": -0.0869484794715005
         },
         {
           "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
-          "mean_glr": 102.61952279000077,
-          "size": -17.93050551430474
+          "mean_glr": 102.61952279000042,
+          "size": -17.930505514304677
         },
         {
           "hypothesis": "unmetered loss of liquid from D-302",
-          "mean_glr": 102.61952279000077,
-          "size": 86.1551578845252
+          "mean_glr": 102.61952279000042,
+          "size": 86.15515788452491
         }
       ],
       "persisting": false,
+      "tags": [
+        "FI-203",
+        "LV-203.POS"
+      ],
       "evidence": [
         "FI-203 changed by -263 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -0.50 and implies -77.1. Meter and valve disagree: the reading is not following the flow the valve passes.",
         "The balance alone could not separate unmetered loss of liquid from E-301 from bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h); the evidence above decided it."
+      ],
+      "checks": [
+        "Check FI-203 (E-301 -> 50 % caustic to storage) against its last calibration, a clamp-on meter or a tank gauge.",
+        "Trend FI-203 against its valve position (LV-203.POS) over the incident."
       ]
     },
     {
-      "start": "2024-04-11 06:00:00+00:00",
-      "end": "2024-04-15 23:00:00+00:00",
-      "onset_estimate": "2024-04-10 11:00:00+00:00",
-      "peak_statistic": 137.326249616589,
+      "id": "mass-balance-2",
+      "kind": "unmetered_loss",
+      "category": "Material loss",
+      "severity": "moderate",
+      "start": "2024-04-11T06:00:00+00:00",
+      "end": "2024-04-15T23:00:00+00:00",
+      "onset_estimate": "2024-04-10T11:00:00+00:00",
+      "peak_statistic": 137.3262496165888,
       "verdict": "Real loss of about 127 kg/h of liquid from E-301 (not metered)",
       "explained_by_verdict": 0.9988942534596046,
-      "magnitude": 127.1829895701222,
+      "magnitude": 127.18298957012216,
       "magnitude_units": "kg/h",
       "magnitude_text": "+127.2 kg/h",
       "shape": "step",
@@ -310,50 +1241,60 @@
       "indistinguishable_by_balance": [
         "unmetered loss of liquid from E-301"
       ],
+      "alternatives": [],
       "ranking": [
         {
           "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
-          "mean_glr": 92.74921337771677,
-          "size": -127.46415108178975
+          "mean_glr": 92.74921337771674,
+          "size": -127.46415108178974
         },
         {
           "hypothesis": "unmetered loss of liquid from E-301",
-          "mean_glr": 92.74896233207056,
-          "size": 127.4633708643021
+          "mean_glr": 92.74896233207053,
+          "size": 127.46337086430209
         },
         {
           "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
-          "mean_glr": 79.55583148185875,
-          "size": 0.08218740866553355
+          "mean_glr": 79.55583148185868,
+          "size": 0.08218740866553352
+        },
+        {
+          "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
+          "mean_glr": 42.85997494486466,
+          "size": -0.058090760903502896
         },
         {
           "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
-          "mean_glr": 42.85997494486475,
-          "size": -11.979470084371327
+          "mean_glr": 42.85997494486466,
+          "size": -11.97947008437131
         },
         {
           "hypothesis": "unmetered loss of liquid from D-302",
-          "mean_glr": 42.85997494486475,
-          "size": 57.56073835556764
-        },
-        {
-          "hypothesis": "unmetered loss of component-free material (e.g. vapour or water) from overall",
-          "mean_glr": 42.85997494486475,
-          "size": 57.56073835556764
+          "mean_glr": 42.85997494486466,
+          "size": 57.56073835556758
         }
       ],
       "persisting": false,
+      "tags": [],
       "evidence": [
         "FI-203 changed by -133 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -0.77 and implies -120. Meter and valve agree: FI-203 reads the real flow.",
         "No utility-side measurement moved: the loss is to a route with no instrument (drain, vent, seal, spill).",
         "The balance alone could not separate bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h) from unmetered loss of liquid from E-301; the evidence above decided it."
+      ],
+      "checks": [
+        "Walk down D-302, E-301, E-301H, E-302: drains, vents, sample points, seals and relief valves.",
+        "Check the utility-side measurements (AI-402) for process material, and take a sample of the utility return."
       ]
     },
     {
-      "start": "2024-04-28 06:00:00+00:00",
-      "end": "2024-05-02 01:00:00+00:00",
-      "onset_estimate": "2024-04-26 20:00:00+00:00",
-      "peak_statistic": 108.53683733314135,
+      "id": "mass-balance-3",
+      "kind": "density_meter_bias",
+      "category": "Instrument error",
+      "severity": "moderate",
+      "start": "2024-04-28T06:00:00+00:00",
+      "end": "2024-05-02T01:00:00+00:00",
+      "onset_estimate": "2024-04-26T20:00:00+00:00",
+      "peak_statistic": 108.5368373331413,
       "verdict": "Meter error: density DI-201 (cell liquor 32 % NaOH from P-201 -> E-301) reading high by 3.54 kg/m3",
       "explained_by_verdict": 0.9952982883467699,
       "magnitude": 3.5366209503884054,
@@ -362,97 +1303,119 @@
       "shape": "growing",
       "best_by_balance": "bias on cell liquor 32 % NaOH from P-201 -> E-301: density (kg/m3)",
       "indistinguishable_by_balance": [],
+      "alternatives": [],
       "ranking": [
         {
           "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: density (kg/m3)",
-          "mean_glr": 53.45178619988846,
-          "size": 3.5654292550101117
+          "mean_glr": 53.451786199888424,
+          "size": 3.5654292550101125
         },
         {
           "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: NaOH (AI-201, mass fraction)",
-          "mean_glr": 18.79278953591471,
-          "size": -0.0014832449780745295
+          "mean_glr": 18.792789535914668,
+          "size": -0.0014832449780745282
         },
         {
           "hypothesis": "unmetered loss of liquid from E-301",
-          "mean_glr": 4.081010175875206,
-          "size": 23.228252618548268
+          "mean_glr": 4.081010175875201,
+          "size": 23.228252618548275
         },
         {
           "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
-          "mean_glr": 4.080694740786561,
-          "size": -23.227908178882664
+          "mean_glr": 4.080694740786555,
+          "size": -23.22790817888267
         },
         {
           "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
-          "mean_glr": 2.294798153353455,
-          "size": 0.011367235470904843
+          "mean_glr": 2.2947981533534474,
+          "size": 0.011367235470904818
         },
         {
           "hypothesis": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
-          "mean_glr": 1.81306333939334,
+          "mean_glr": 1.8130633393933466,
           "size": -0.0006015965495811352
         }
       ],
       "persisting": false,
-      "evidence": []
+      "tags": [
+        "DI-201"
+      ],
+      "evidence": [],
+      "checks": [
+        "Compare DI-201 (cell liquor 32 % NaOH from P-201 -> E-301) with a lab density on a sample taken at the same time."
+      ]
     },
     {
-      "start": "2024-05-14 23:00:00+00:00",
-      "end": "2024-05-18 07:00:00+00:00",
-      "onset_estimate": "2024-05-12 03:00:00+00:00",
-      "peak_statistic": 58.716588583656275,
+      "id": "mass-balance-4",
+      "kind": "analyzer_bias",
+      "category": "Instrument error",
+      "severity": "moderate",
+      "start": "2024-05-14T23:00:00+00:00",
+      "end": "2024-05-18T07:00:00+00:00",
+      "onset_estimate": "2024-05-12T03:00:00+00:00",
+      "peak_statistic": 58.71658858365647,
       "verdict": "Analyzer error: AI-203 (NaOH in E-301 -> 50 % caustic to storage) reading high by 0.28 wt%",
       "explained_by_verdict": 0.9954627092389637,
-      "magnitude": 0.0027817976825728393,
+      "magnitude": 0.0027817976825728376,
       "magnitude_units": "mass fraction",
       "magnitude_text": "+0.28 wt%",
       "shape": "growing",
       "best_by_balance": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
       "indistinguishable_by_balance": [],
+      "alternatives": [],
       "ranking": [
         {
           "hypothesis": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
-          "mean_glr": 27.33550257519022,
-          "size": 0.002951089436988215
-        },
-        {
-          "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
-          "mean_glr": 17.330571436295745,
-          "size": -6.135293154199057
+          "mean_glr": 27.33550257519029,
+          "size": 0.0029510894369882143
         },
         {
           "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
-          "mean_glr": 17.33057143629574,
-          "size": -0.029751219810502973
+          "mean_glr": 17.330571436295834,
+          "size": -0.029751219810503028
+        },
+        {
+          "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
+          "mean_glr": 17.330571436295834,
+          "size": -6.135293154199067
         },
         {
           "hypothesis": "unmetered loss of liquid from D-302",
-          "mean_glr": 17.33057143629574,
-          "size": 29.479768428512287
+          "mean_glr": 17.330571436295834,
+          "size": 29.47976842851234
         },
         {
           "hypothesis": "unmetered loss of component-free material (e.g. vapour or water) from overall",
-          "mean_glr": 17.33057143629574,
-          "size": 29.479768428512287
+          "mean_glr": 17.330571436295834,
+          "size": 29.47976842851234
         },
         {
           "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: NaOH (AI-201, mass fraction)",
-          "mean_glr": 13.40097307287939,
-          "size": -0.001264153156731139
+          "mean_glr": 13.400973072879427,
+          "size": -0.0012641531567311407
         }
       ],
       "persisting": false,
-      "evidence": []
+      "tags": [
+        "AI-203"
+      ],
+      "evidence": [],
+      "checks": [
+        "Take a lab sample at AI-203 (NaOH in E-301 -> 50 % caustic to storage) and compare it with the analyzer reading."
+      ]
     },
     {
-      "start": "2024-05-21 01:00:00+00:00",
-      "end": "2024-05-28 01:00:00+00:00",
-      "onset_estimate": "2024-05-20 13:00:00+00:00",
-      "peak_statistic": 314.91390925817365,
+      "id": "mass-balance-5",
+      "kind": "unmetered_loss",
+      "category": "Material loss",
+      "severity": "strong",
+      "start": "2024-05-21T01:00:00+00:00",
+      "end": "2024-05-28T01:00:00+00:00",
+      "onset_estimate": "2024-05-20T13:00:00+00:00",
+      "peak_statistic": 314.9139092581736,
       "verdict": "Real loss of about 202 kg/h of liquid from E-301 (not metered)",
       "explained_by_verdict": 0.9989280993279488,
-      "magnitude": 201.71422098071415,
+      "magnitude": 201.71422098071412,
       "magnitude_units": "kg/h",
       "magnitude_text": "+201.7 kg/h",
       "shape": "step",
@@ -460,95 +1423,102 @@
       "indistinguishable_by_balance": [
         "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)"
       ],
+      "alternatives": [],
       "ranking": [
         {
           "hypothesis": "unmetered loss of liquid from E-301",
-          "mean_glr": 241.97154640410247,
-          "size": 201.73694231615121
+          "mean_glr": 241.97154640410236,
+          "size": 201.7369423161513
         },
         {
           "hypothesis": "bias on E-301 -> 50 % caustic to storage: FI-203 (kg/h)",
-          "mean_glr": 241.97038637194441,
-          "size": -201.7360267429488
+          "mean_glr": 241.97038637194433,
+          "size": -201.7360267429489
         },
         {
           "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: FIC-201.PV (m3/h)",
-          "mean_glr": 199.2048424012305,
-          "size": 0.12484303096903283
-        },
-        {
-          "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
-          "mean_glr": 100.21733881012383,
-          "size": -17.3826392976771
+          "mean_glr": 199.20484240123034,
+          "size": 0.12484303096903271
         },
         {
           "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
-          "mean_glr": 100.2173388101238,
-          "size": -0.08429177052084831
+          "mean_glr": 100.21733881012364,
+          "size": -0.08429177052084814
+        },
+        {
+          "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
+          "mean_glr": 100.21733881012364,
+          "size": -17.382639297677063
         },
         {
           "hypothesis": "unmetered loss of liquid from D-302",
-          "mean_glr": 100.21733881012379,
-          "size": 83.52268885817819
+          "mean_glr": 100.21733881012364,
+          "size": 83.52268885817801
         }
       ],
       "persisting": false,
+      "tags": [],
       "evidence": [
         "FI-203 changed by -198 against the two days before the onset; its valve LV-203 (LV-203.POS) moved -1.18 and implies -182. Meter and valve agree: FI-203 reads the real flow.",
         "AI-402 moved +41 standard deviations from baseline during the incident: material may be leaving through that route."
+      ],
+      "checks": [
+        "Walk down D-302, E-301, E-301H, E-302: drains, vents, sample points, seals and relief valves.",
+        "Check the utility-side measurements (AI-402) for process material, and take a sample of the utility return."
       ]
     }
   ],
   "drift": {
+    "assessed": true,
     "significant": true,
-    "statistic": 1847.6151944946519,
+    "statistic": 1847.615194494655,
     "days": 89.29166666666667,
-    "explained_by_best": 0.8204938316652025,
+    "explained_by_best": 0.8204938316652028,
     "slopes_per_day": {
-      "overall: total mass": 0.010498446506673248,
-      "overall: NaOH": -0.04784884840703852,
-      "S10: measured density vs relation": 0.099153551051197
+      "overall: total mass": 0.010498446506673245,
+      "overall: NaOH": -0.047848848407038534,
+      "S10: measured density vs relation": 0.09915355105119704
     },
     "change_over_record": {
-      "overall: total mass": 0.9374237859916988,
-      "overall: NaOH": -4.272503422345148,
-      "S10: measured density vs relation": 8.8535858292798
+      "overall: total mass": 0.9374237859916985,
+      "overall: NaOH": -4.2725034223451495,
+      "S10: measured density vs relation": 8.853585829279803
     },
     "ranking": [
       {
         "key": "bias:S03.w.NaOH",
         "hypothesis": "bias on E-301 -> 50 % caustic to storage: NaOH (AI-203, mass fraction)",
-        "glr": 1515.956870373765,
-        "rate_per_day": 0.000285645430003497,
+        "glr": 1515.9568703737682,
+        "rate_per_day": 0.00028564543000349706,
         "units": "mass fraction"
       },
       {
         "key": "bias:S10.w.NaOH",
         "hypothesis": "bias on cell liquor 32 % NaOH from P-201 -> E-301: NaOH (AI-201, mass fraction)",
-        "glr": 1401.5643916156089,
-        "rate_per_day": -0.00015877170073641395,
+        "glr": 1401.564391615611,
+        "rate_per_day": -0.00015877170073641409,
         "units": "mass fraction"
-      },
-      {
-        "key": "bias:S09.flow",
-        "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
-        "glr": 1227.357343738099,
-        "rate_per_day": -0.0031749263108492576,
-        "units": "m3/h"
-      },
-      {
-        "key": "bias:S09.rho",
-        "hypothesis": "bias on D-302 -> process condensate to cell room: density (kg/m3)",
-        "glr": 1227.357343738099,
-        "rate_per_day": -0.654732941509957,
-        "units": "kg/m3"
       },
       {
         "key": "loss:overall:D-302",
         "hypothesis": "unmetered loss of liquid from D-302",
-        "glr": 1227.357343738099,
-        "rate_per_day": 3.1459581495339233,
+        "glr": 1227.3573437381035,
+        "rate_per_day": 3.1459581495339264,
         "units": "kg/h"
+      },
+      {
+        "key": "loss_solvent:overall",
+        "hypothesis": "unmetered loss of component-free material (e.g. vapour or water) from overall",
+        "glr": 1227.3573437381035,
+        "rate_per_day": 3.1459581495339264,
+        "units": "kg/h"
+      },
+      {
+        "key": "bias:S09.flow",
+        "hypothesis": "bias on D-302 -> process condensate to cell room: FI-302 (m3/h)",
+        "glr": 1227.357343738103,
+        "rate_per_day": -0.003174926310849261,
+        "units": "m3/h"
       }
     ],
     "finding": "Analyzer error: AI-203 (NaOH in E-301 -> 50 % caustic to storage) reading high by 2.55 wt% by the end of 89 days, growing steadily",

@@ -110,6 +110,11 @@ def _charts(run, out: Path) -> list[tuple[str, str]]:
     return charts
 
 
+def _t(s) -> str:
+    """An ISO time as 2024-03-24 07:00."""
+    return str(s)[:16].replace("T", " ") if s else "-"
+
+
 def _md(run, charts) -> str:
     s = run["summary"]
     L = []
@@ -117,9 +122,9 @@ def _md(run, charts) -> str:
     w(f"# Mass balance: {s['plant']}")
     w("")
     q = s["data_quality"]
-    w(f"Data: `{Path(q['source']).name}` ({q['shape']} format), {q['start']} to {q['end']}, "
+    w(f"Data: `{Path(q['source']).name}` ({q['shape']} format), {_t(q['start'])} to {_t(q['end'])}, "
       f"{q['tags_loaded']} tags used, resampled to {q['grid']}. Baseline (normal operation): "
-      f"{s['baseline']['start']} to {s['baseline']['end']}.")
+      f"{_t(s['baseline']['start'])} to {_t(s['baseline']['end'])}.")
     w("")
     w("## Balance envelopes")
     w("")
@@ -171,7 +176,8 @@ def _md(run, charts) -> str:
     for i, inc in enumerate(s["incidents"], 1):
         w(f"### {i}. {inc['verdict']}")
         w("")
-        w(f"- **When:** alarm {inc['start']} to {inc['end']}; estimated onset {inc['onset_estimate']}.")
+        w(f"- **Finding:** `{inc['id']}`, {inc['category'].lower()}, severity {inc['severity'] or 'not rated'}.")
+        w(f"- **When:** alarm {_t(inc['start'])} to {_t(inc['end'])}; estimated onset {_t(inc['onset_estimate'])}.")
         if inc.get("persisting"):
             w("- **Still present when the alarm ended.** The change lasted long enough to be taken as the "
               "plant's present state, and the reference restarted from the new level. Confirm it was corrected.")
@@ -181,18 +187,20 @@ def _md(run, charts) -> str:
             w(f"- **Same signature in the balances:** {'; '.join(inc['indistinguishable_by_balance'])}.")
         for e in inc["evidence"]:
             w(f"- {e}")
+        if inc.get("checks"):
+            w("- **Field checks:** " + " ".join(inc["checks"]))
         w("- **Other explanations, by likelihood ratio:** " + "; ".join(
             f"{r['hypothesis']} ({r['mean_glr']:.0f})" for r in inc["ranking"][:4]))
         w("")
     d = s.get("drift")
     w("## Slow drift between calibrations")
     w("")
-    if d and d.get("significant"):
+    if d["significant"]:
         w(f"Outside the incidents, the balances drift steadily over the record. The single explanation "
           f"that fits best: **{d['finding']}** (it accounts for {d['explained_by_best'] * 100:.0f} % of the "
           f"drift). Next best: {d['runner_up']}. Slow drift like this is normal between calibrations; "
           "it is the instrument to check first at the next calibration round.")
-    elif d:
+    elif d["assessed"]:
         w("No significant drift: the balances close as well at the end of the record as at the start.")
     else:
         w("Not enough normal operation outside incidents to judge drift.")
